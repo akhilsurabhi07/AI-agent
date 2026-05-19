@@ -42,7 +42,7 @@ input,textarea,select { font-family: 'DM Sans',sans-serif; }
 @layer utilities {
   .text-gradient { background: linear-gradient(135deg,#1c1917 0%,#5b52e8 55%,#16a34a 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
   .text-gradient-purple { background: linear-gradient(135deg,#5b52e8 0%,#7b74f0 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-  .card-glow { background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow-sm); transition:all 0.22s ease; }
+  .card-glow { background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow-sm); transition:all 0.12s ease; }
   .card-glow:hover { box-shadow:var(--shadow-md),0 0 0 2px var(--accent-dim); border-color:var(--accent-bright); transform:translateY(-2px); }
   .glass { background:rgba(250,247,244,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid var(--border); }
   .section-label { display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); background:var(--accent-glow); border:1px solid var(--accent-dim); padding:4px 14px; border-radius:99px; margin-bottom:18px; }

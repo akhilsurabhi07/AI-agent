@@ -280,7 +280,7 @@ export async function checkAndIncrementCredits(
 
     return { allowed: true, used: profile.ai_credits_used + cost, limit: activeLimit };
   } catch (err) {
-    console.error('[Credits] Unexpected error, allowing request:', err);
-    return { allowed: true, used: 0, limit: 10 };
+    console.error('[Credits] Unexpected error, denying request for safety:', err);
+    return { allowed: false, used: 0, limit: 10 };
   }
 }

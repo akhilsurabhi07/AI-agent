@@ -198,8 +198,8 @@ export default function TemplatesPage() {
     return (
         <>
             <style>{`
-        @keyframes fadeUp  { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
-        @keyframes float   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+        @keyframes fadeUp  { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes float   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
         @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
         @keyframes spin    { to{transform:rotate(360deg)} }
         @keyframes pulse   { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.85)} }
@@ -207,11 +207,11 @@ export default function TemplatesPage() {
         .tc {
           background: white; border: 1px solid #e0dbd3; border-radius: 20px;
           overflow: hidden; cursor: pointer; position: relative;
-          transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+          transition: all 0.15s ease;
         }
         .tc:hover {
-          transform: translateY(-8px) scale(1.01);
-          box-shadow: 0 20px 50px rgba(0,0,0,0.12), 0 0 0 2px rgba(91,82,232,0.3);
+          transform: translateY(-4px);
+          box-shadow: 0 12px 32px rgba(0,0,0,0.11), 0 0 0 2px rgba(91,82,232,0.25);
           border-color: #7b74f0;
         }
         .tc.locked {
@@ -306,14 +306,14 @@ export default function TemplatesPage() {
                 <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle,rgba(255,255,255,0.07) 1px,transparent 1px)', backgroundSize: '30px 30px', pointerEvents: 'none' }} />
 
                 <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 24px', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 20px', borderRadius: 99, background: 'rgba(91,82,232,0.2)', border: '1px solid rgba(91,82,232,0.4)', marginBottom: 28, animation: 'fadeUp 0.5s ease 0.1s both' }}>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 20px', borderRadius: 99, background: 'rgba(91,82,232,0.2)', border: '1px solid rgba(91,82,232,0.4)', marginBottom: 28, animation: 'fadeUp 0.25s ease both' }}>
                         <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#a78bfa', animation: 'pulse 2s infinite' }} />
                         <span style={{ fontSize: 13, fontWeight: 700, color: '#c4b5fd', fontFamily: 'DM Sans,sans-serif' }}>
                             {templates.length} Professional Templates · Designed to get you hired
                         </span>
                     </div>
 
-                    <h1 style={{ fontFamily: 'Syne,sans-serif', fontSize: 'clamp(38px,6vw,68px)', fontWeight: 800, lineHeight: 1.06, color: 'white', marginBottom: 20, letterSpacing: '-0.03em', animation: 'fadeUp 0.5s ease 0.2s both', opacity: 0 }}>
+                    <h1 style={{ fontFamily: 'Syne,sans-serif', fontSize: 'clamp(38px,6vw,68px)', fontWeight: 800, lineHeight: 1.06, color: 'white', marginBottom: 20, letterSpacing: '-0.03em', animation: 'fadeUp 0.25s ease 0.05s both', opacity: 0 }}>
                         Resume Templates That
                         <br />
                         <span style={{ background: 'linear-gradient(135deg,#a78bfa,#60a5fa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
@@ -321,11 +321,11 @@ export default function TemplatesPage() {
                         </span>
                     </h1>
 
-                    <p style={{ fontSize: 18, color: 'rgba(255,255,255,0.65)', lineHeight: 1.7, maxWidth: 560, margin: '0 auto 36px', fontFamily: 'DM Sans,sans-serif', animation: 'fadeUp 0.5s ease 0.3s both', opacity: 0 }}>
+                    <p style={{ fontSize: 18, color: 'rgba(255,255,255,0.65)', lineHeight: 1.7, maxWidth: 560, margin: '0 auto 36px', fontFamily: 'DM Sans,sans-serif', animation: 'fadeUp 0.25s ease 0.08s both', opacity: 0 }}>
                         Every template is ATS-optimized and role-specific. Pick one, fill in your details with AI, and apply with confidence.
                     </p>
 
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', marginBottom: 48, animation: 'fadeUp 0.5s ease 0.4s both', opacity: 0 }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', marginBottom: 48, animation: 'fadeUp 0.25s ease 0.1s both', opacity: 0 }}>
                         {[
                             { icon: '📄', label: `${templates.length}+ Templates` },
                             { icon: '✅', label: '100% ATS Compatible' },
@@ -340,13 +340,13 @@ export default function TemplatesPage() {
                     </div>
 
                     {/* Floating mini resume previews */}
-                    <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', animation: 'fadeUp 0.5s ease 0.5s both', opacity: 0 }}>
+                    <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', animation: 'fadeUp 0.25s ease 0.12s both', opacity: 0 }}>
                         {[
                             { accent: '#5b52e8', hs: 'dark', delay: '0s' },
                             { accent: '#059669', hs: 'minimal', delay: '0.5s' },
                             { accent: '#7c3aed', hs: 'gradient', delay: '1s' },
                         ].map((p, i) => (
-                            <div key={i} style={{ width: 140, height: 196, borderRadius: 10, overflow: 'hidden', boxShadow: '0 16px 48px rgba(0,0,0,0.35)', border: '1px solid rgba(255,255,255,0.1)', animation: `float 4s ease-in-out ${p.delay} infinite`, flexShrink: 0 }}>
+                            <div key={i} style={{ width: 140, height: 196, borderRadius: 10, overflow: 'hidden', boxShadow: '0 16px 48px rgba(0,0,0,0.35)', border: '1px solid rgba(255,255,255,0.1)', animation: `float 2.5s ease-in-out ${p.delay} infinite`, flexShrink: 0 }}>
                                 <MiniResume accent={p.accent} headerStyle={p.hs} name="Preview" />
                             </div>
                         ))}
@@ -426,7 +426,7 @@ export default function TemplatesPage() {
                                     <div
                                         key={t.id}
                                         className={`tc ${isLocked ? 'locked' : ''}`}
-                                        style={{ animation: `fadeUp 0.5s ease ${(idx % 6) * 0.07}s both`, opacity: 0 }}
+                                        style={{ animation: `fadeUp 0.25s ease ${(idx % 6) * 0.04}s both`, opacity: 0 }}
                                         onClick={() => setSelected(t)}
                                     >
                                         {/* Resume preview area */}

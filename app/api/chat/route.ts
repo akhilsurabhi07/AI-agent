@@ -8,23 +8,23 @@ export const runtime = 'nodejs';
 export async function POST(req: NextRequest) {
   try {
     const authHeader = req.headers.get('authorization');
-    let userId = null;
-    
-    if (authHeader && authHeader.startsWith('Bearer ')) {
-      const token = authHeader.replace('Bearer ', '');
-      const { data: { user }, error: authError } = await supabase.auth.getUser(token);
-      
-      if (!authError && user) {
-        userId = user.id;
-        // Credit check
-        const credits = await checkAndIncrementCredits(userId);
-        if (!credits.allowed) {
-          return NextResponse.json(
-            { error: 'AI credit limit reached. Upgrade to Pro for unlimited usage.' },
-            { status: 429 }
-          );
-        }
-      }
+    if (!authHeader?.startsWith('Bearer ')) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const token = authHeader.replace('Bearer ', '');
+    const { data: { user }, error: authError } = await supabase.auth.getUser(token);
+    if (authError || !user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const userId = user.id;
+    const credits = await checkAndIncrementCredits(userId);
+    if (!credits.allowed) {
+      return NextResponse.json(
+        { error: 'AI credit limit reached. Upgrade to Pro for unlimited usage.' },
+        { status: 429 }
+      );
     }
 
     const { messages, sessionId, resumeContext } = await req.json();

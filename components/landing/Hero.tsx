@@ -11,18 +11,18 @@ export default function Hero() {
         }
         @keyframes floatCard {
           0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-12px); }
+          50% { transform: translateY(-8px); }
         }
         @keyframes barPulse {
           0%, 100% { opacity: 0.6; }
           50% { opacity: 1; }
         }
-        .anim-1 { animation: fadeUp 0.65s ease forwards; animation-delay: 0.1s; opacity: 0; }
-        .anim-2 { animation: fadeUp 0.65s ease forwards; animation-delay: 0.22s; opacity: 0; }
-        .anim-3 { animation: fadeUp 0.65s ease forwards; animation-delay: 0.34s; opacity: 0; }
-        .anim-4 { animation: fadeUp 0.65s ease forwards; animation-delay: 0.46s; opacity: 0; }
-        .anim-5 { animation: fadeUp 0.65s ease forwards; animation-delay: 0.58s; opacity: 0; }
-        .anim-6 { animation: fadeUp 0.65s ease forwards; animation-delay: 0.70s; opacity: 0; }
+        .anim-1 { animation: fadeUp 0.35s ease forwards; opacity: 0; }
+        .anim-2 { animation: fadeUp 0.35s ease forwards; animation-delay: 0.07s; opacity: 0; }
+        .anim-3 { animation: fadeUp 0.35s ease forwards; animation-delay: 0.13s; opacity: 0; }
+        .anim-4 { animation: fadeUp 0.35s ease forwards; animation-delay: 0.18s; opacity: 0; }
+        .anim-5 { animation: fadeUp 0.35s ease forwards; animation-delay: 0.22s; opacity: 0; }
+        .anim-6 { animation: fadeUp 0.35s ease forwards; animation-delay: 0.26s; opacity: 0; }
 
         .hero-btn-primary {
           display: inline-flex;
@@ -91,7 +91,7 @@ export default function Hero() {
         }
 
         .preview-float {
-          animation: floatCard 6s ease-in-out infinite;
+          animation: floatCard 3s ease-in-out infinite;
         }
 
         .bar-anim-1 { animation: barPulse 1.5s ease-in-out infinite; }

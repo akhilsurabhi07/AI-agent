@@ -71,13 +71,13 @@ export default function Features() {
           border-radius: 20px;
           padding: 28px 26px;
           position: relative;
-          transition: all 0.25s ease;
+          transition: all 0.15s ease;
           box-shadow: 0 1px 4px rgba(0,0,0,0.06);
           cursor: default;
         }
         .feature-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 16px 36px rgba(0,0,0,0.10), 0 0 0 2px #c4c0f8;
+          transform: translateY(-3px);
+          box-shadow: 0 10px 24px rgba(0,0,0,0.09), 0 0 0 2px #c4c0f8;
           border-color: #7b74f0;
           background: #fefcfa;
         }
