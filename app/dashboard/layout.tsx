@@ -1,24 +1,28 @@
 import Sidebar from "@/components/dashboard/Sidebar";
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "#efece7" }}>
-      <Sidebar />
-      <main
-        style={{
-          flex: 1,
-          paddingLeft: 240,
-          minHeight: "100vh",
-          background: "#efece7",
-          width: "100%",
-        }}
-      >
-        {children}
-      </main>
-    </div>
+    <>
+      <style>{`
+        .dash-main {
+          flex: 1;
+          padding-left: 240px;
+          min-height: 100vh;
+          background: #efece7;
+          width: 100%;
+          box-sizing: border-box;
+        }
+        @media (max-width: 768px) {
+          .dash-main {
+            padding-left: 0;
+            padding-top: 56px;
+          }
+        }
+      `}</style>
+      <div style={{ display: "flex", minHeight: "100vh", background: "#efece7" }}>
+        <Sidebar />
+        <main className="dash-main">{children}</main>
+      </div>
+    </>
   );
 }
