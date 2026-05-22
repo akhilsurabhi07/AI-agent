@@ -5,9 +5,15 @@ interface Props {
   title: string;
   subtitle?: string;
   action?: { label: string; href: string };
+  plan?: string;
 }
 
-export default function DashboardHeader({ title, subtitle, action }: Props) {
+export default function DashboardHeader({ title, subtitle, action, plan }: Props) {
+  const isPremium = plan === 'premium';
+  const isPro     = plan === 'pro' || isPremium;
+  const planColor = isPremium ? '#d97706' : '#5b52e8';
+  const planBg    = isPremium ? 'rgba(217,119,6,0.10)' : 'rgba(91,82,232,0.10)';
+  const planLabel = isPremium ? '👑 Premium' : '⚡ Pro';
   return (
     <>
       <style>{`
@@ -33,9 +39,21 @@ export default function DashboardHeader({ title, subtitle, action }: Props) {
         boxShadow: '0 1px 6px rgba(0,0,0,0.05)',
       }}>
         <div>
-          <h1 style={{ fontFamily: 'Syne, sans-serif', fontSize: 20, fontWeight: 700, color: '#1c1917', margin: 0, lineHeight: 1.2 }}>
-            {title}
-          </h1>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <h1 style={{ fontFamily: 'Syne, sans-serif', fontSize: 20, fontWeight: 700, color: '#1c1917', margin: 0, lineHeight: 1.2 }}>
+              {title}
+            </h1>
+            {isPro && (
+              <span style={{
+                fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 99,
+                background: planBg, color: planColor,
+                border: `1px solid ${planColor}44`,
+                fontFamily: 'DM Sans, sans-serif', letterSpacing: '0.04em',
+              }}>
+                {planLabel}
+              </span>
+            )}
+          </div>
           {subtitle && (
             <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans, sans-serif', margin: '2px 0 0' }}>
               {subtitle}

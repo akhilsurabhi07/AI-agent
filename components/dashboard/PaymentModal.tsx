@@ -5,10 +5,16 @@ import { supabase } from '@/lib/supabase';
 // ─────────────────────────────────────────────────────────────────────────────
 // Razorpay global types (checkout.js injected via <script>)
 // ─────────────────────────────────────────────────────────────────────────────
-interface RazorpaySuccessResponse {
+interface RazorpayOrderResponse {
   razorpay_payment_id: string;
   razorpay_order_id:   string;
   razorpay_signature:  string;
+}
+
+interface RazorpaySubscriptionResponse {
+  razorpay_payment_id:      string;
+  razorpay_subscription_id: string;
+  razorpay_signature:       string;
 }
 
 interface RazorpayErrorResponse {
@@ -34,7 +40,6 @@ declare global {
 // Helpers
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Dynamically load checkout.js exactly once. */
 function loadRazorpayScript(): Promise<boolean> {
   return new Promise((resolve) => {
     if (typeof window === 'undefined') { resolve(false); return; }
@@ -76,13 +81,15 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
   const [error,      setError]      = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
+  const isSubscription = plan === 'pro' || plan === 'premium';
   const planColor = plan === 'premium' ? '#d97706' : '#5b52e8';
-  const planBg    = plan === 'premium' ? 'rgba(217,119,6,0.08)'    : 'rgba(91,82,232,0.08)';
-  const planBorder= plan === 'premium' ? 'rgba(217,119,6,0.22)'    : 'rgba(91,82,232,0.22)';
+  const planBg    = plan === 'premium' ? 'rgba(217,119,6,0.08)'  : 'rgba(91,82,232,0.08)';
+  const planBorder= plan === 'premium' ? 'rgba(217,119,6,0.22)'  : 'rgba(91,82,232,0.22)';
   const planIcon  = plan === 'premium' ? '👑' : plan === 'topup' ? '✨' : '⚡';
+
   const includesText = plan === 'topup'
     ? `${credits} AI credits added instantly`
-    : plan === 'pro' ? '100 AI credits / month' : '500 AI credits / month';
+    : plan === 'pro' ? '100 AI credits / month · auto-renews' : '500 AI credits / month · auto-renews';
 
   // ── Main payment handler ────────────────────────────────────────────────────
   const handlePay = async () => {
@@ -106,14 +113,94 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
         return;
       }
 
-      // 3. Create order on our server
+      // 3. Fetch user profile for prefill
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('name')
+        .eq('id', session.user.id)
+        .single();
+
+      const authHeader = { Authorization: `Bearer ${session.access_token}` };
+
+      // ── SUBSCRIPTION FLOW (pro / premium) ──────────────────────────────────
+      if (isSubscription) {
+        const subRes = await fetch('/api/payment/create-subscription', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeader },
+          body:    JSON.stringify({ plan }),
+        });
+
+        if (!subRes.ok) {
+          const { error: msg } = await subRes.json();
+          throw new Error(msg || 'Could not create subscription.');
+        }
+
+        const { subscriptionId, keyId } = await subRes.json();
+
+        const rzp = new window.Razorpay({
+          key:             keyId,
+          subscription_id: subscriptionId,
+          name:            'ResumeAI',
+          description:     `${planName} Plan — ₹${price}/month, auto-renews`,
+          prefill: {
+            email: session.user.email ?? '',
+            name:  profile?.name ?? '',
+          },
+          theme:  { color: planColor },
+          modal: {
+            ondismiss:     () => setStep('idle'),
+            confirm_close: true,
+            escape:        false,
+          },
+          handler: async (response: RazorpaySubscriptionResponse) => {
+            try {
+              // Re-fetch session — the original token may have expired while
+              // the user was going through the Razorpay payment UI.
+              const { data: { session: freshSession } } = await supabase.auth.getSession();
+              const freshHeader = freshSession
+                ? { Authorization: `Bearer ${freshSession.access_token}` }
+                : authHeader;
+
+              const verifyRes = await fetch('/api/payment/verify-subscription', {
+                method:  'POST',
+                headers: { 'Content-Type': 'application/json', ...freshHeader },
+                body:    JSON.stringify({
+                  razorpay_payment_id:      response.razorpay_payment_id,
+                  razorpay_subscription_id: response.razorpay_subscription_id,
+                  razorpay_signature:       response.razorpay_signature,
+                  plan,
+                }),
+              });
+
+              if (!verifyRes.ok) {
+                const { error: msg } = await verifyRes.json();
+                throw new Error(msg || 'Subscription verification failed.');
+              }
+
+              const { message } = await verifyRes.json();
+              setSuccessMsg(message);
+              setStep('success');
+            } catch (e: unknown) {
+              setError(e instanceof Error ? e.message : 'Verification failed. Contact support.');
+              setStep('failed');
+            }
+          },
+        });
+
+        rzp.on('payment.failed', (r: RazorpayErrorResponse) => {
+          setError(r.error?.description || 'Payment failed. Please try again.');
+          setStep('failed');
+        });
+
+        rzp.open();
+        return;
+      }
+
+      // ── ONE-TIME FLOW (topup) ──────────────────────────────────────────────
       const orderRes = await fetch('/api/payment/create-order', {
         method:  'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization:  `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({ plan, credits }),
+        headers: { 'Content-Type': 'application/json', ...authHeader },
+        body:    JSON.stringify({ plan, credits }),
       });
 
       if (!orderRes.ok) {
@@ -123,45 +210,34 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
 
       const { orderId, amount, currency, keyId } = await orderRes.json();
 
-      // 4. Fetch user name for prefill (best-effort)
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('name')
-        .eq('id', session.user.id)
-        .single();
-
-      // 5. Open Razorpay checkout
       const rzp = new window.Razorpay({
         key:         keyId,
         amount,
         currency,
         name:        'ResumeAI',
-        description: plan === 'topup'
-          ? `${credits} AI Credits Top-up`
-          : `${planName} Plan — ₹${price}/month`,
+        description: `${credits} AI Credits Top-up`,
         order_id:    orderId,
         prefill: {
           email: session.user.email ?? '',
           name:  profile?.name ?? '',
         },
-        theme: { color: planColor },
+        theme:  { color: planColor },
         modal: {
-          // User dismissed checkout without paying — go back to idle
           ondismiss:     () => setStep('idle'),
           confirm_close: true,
           escape:        false,
         },
-        // 6. On successful payment Razorpay calls this handler
-        handler: async (response: RazorpaySuccessResponse) => {
+        handler: async (response: RazorpayOrderResponse) => {
           try {
-            // 7. Verify signature server-side (prevents fake payment injection)
+            const { data: { session: freshSession } } = await supabase.auth.getSession();
+            const freshHeader = freshSession
+              ? { Authorization: `Bearer ${freshSession.access_token}` }
+              : authHeader;
+
             const verifyRes = await fetch('/api/payment/verify', {
               method:  'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization:  `Bearer ${session.access_token}`,
-              },
-              body: JSON.stringify({
+              headers: { 'Content-Type': 'application/json', ...freshHeader },
+              body:    JSON.stringify({
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_order_id:   response.razorpay_order_id,
                 razorpay_signature:  response.razorpay_signature,
@@ -180,14 +256,12 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
             setSuccessMsg(message);
             setStep('success');
           } catch (e: unknown) {
-            const msg = e instanceof Error ? e.message : 'Verification failed. Contact support.';
-            setError(msg);
+            setError(e instanceof Error ? e.message : 'Verification failed. Contact support.');
             setStep('failed');
           }
         },
       });
 
-      // Listen for payment failure events inside checkout
       rzp.on('payment.failed', (r: RazorpayErrorResponse) => {
         setError(r.error?.description || 'Payment failed. Please try again.');
         setStep('failed');
@@ -195,8 +269,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
 
       rzp.open();
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : 'Something went wrong. Please try again.';
-      setError(msg);
+      setError(e instanceof Error ? e.message : 'Something went wrong. Please try again.');
       setStep('failed');
     }
   };
@@ -249,7 +322,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
               Complete Payment
             </h2>
             <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans,sans-serif', marginTop: 5, marginBottom: 0 }}>
-              Secured by Razorpay · Instant activation
+              Secured by Razorpay{isSubscription ? ' · Auto-renews monthly' : ' · One-time payment'}
             </p>
           </div>
           <button
@@ -264,7 +337,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
             <p style={{ fontSize: 11, fontWeight: 700, color: planColor, fontFamily: 'DM Sans,sans-serif', textTransform: 'uppercase', letterSpacing: '0.08em', margin: '0 0 3px' }}>Amount</p>
             <p style={{ fontSize: 30, fontWeight: 800, color: '#1c1917', fontFamily: 'Syne,sans-serif', margin: 0, lineHeight: 1 }}>
               ₹{price}
-              {plan !== 'topup' && (
+              {isSubscription && (
                 <span style={{ fontSize: 13, fontWeight: 400, color: '#a8a29e', marginLeft: 5, fontFamily: 'DM Sans,sans-serif' }}>/month</span>
               )}
             </p>
@@ -278,10 +351,17 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
         {/* ── Body ── */}
         <div style={{ padding: '24px 28px 28px' }}>
 
-          {/* ── idle: show pay button ── */}
+          {/* ── idle ── */}
           {step === 'idle' && (
             <>
-              {/* Accepted payment methods */}
+              {isSubscription && (
+                <div style={{ background: '#f0fdf4', border: '1px solid #86efac', borderRadius: 12, padding: '10px 14px', marginBottom: 18, fontFamily: 'DM Sans,sans-serif' }}>
+                  <p style={{ fontSize: 12, color: '#166534', margin: 0, lineHeight: 1.6 }}>
+                    🔄 <b>Auto-renewal:</b> ₹{price} charged every month automatically. Cancel anytime from Settings.
+                  </p>
+                </div>
+              )}
+
               <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'DM Sans,sans-serif', margin: '0 0 12px' }}>
                 Pay with
               </p>
@@ -300,7 +380,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                 style={{ background: planColor, color: 'white', boxShadow: `0 6px 20px ${planColor}44` }}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                Pay ₹{price} with Razorpay
+                Pay ₹{price}{isSubscription ? '/month' : ''} with Razorpay
               </button>
 
               <p style={{ fontSize: 11, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', textAlign: 'center', marginTop: 14, lineHeight: 1.7 }}>
@@ -309,7 +389,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
             </>
           )}
 
-          {/* ── loading: creating order ── */}
+          {/* ── loading ── */}
           {step === 'loading' && (
             <div style={{ textAlign: 'center', padding: '32px 0' }}>
               <div style={{ width: 48, height: 48, border: `3px solid rgba(91,82,232,0.18)`, borderTopColor: planColor, borderRadius: '50%', animation: 'spin 0.75s linear infinite', margin: '0 auto 18px' }} />
@@ -368,7 +448,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                 </button>
               </div>
               <p style={{ fontSize: 11, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', marginTop: 14 }}>
-                Need help? Contact <a href="mailto:support@resumeai.in" style={{ color: '#5b52e8', textDecoration: 'none', fontWeight: 600 }}>support@resumeai.in</a>
+                Need help? Contact <a href="mailto:harshavarun872@gmail.com" style={{ color: '#5b52e8', textDecoration: 'none', fontWeight: 600 }}>harshavarun872@gmail.com</a>
               </p>
             </div>
           )}

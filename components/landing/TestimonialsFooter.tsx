@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: 'Can I get a refund?',
-    a: 'Yes. If you are not satisfied within 7 days of your first paid subscription, contact us at support@resumeai.in for a full refund. See our Refund Policy for full details.',
+    a: 'Yes. If you are not satisfied within 7 days of your first paid subscription, contact us at harshavarun872@gmail.com for a full refund. See our Refund Policy for full details.',
   },
 ];
 
@@ -51,7 +51,7 @@ const footerCols = [
     title: 'Support',
     links: [
       { label: 'FAQ', href: '#faq' },
-      { label: 'Email Us', href: 'mailto:support@resumeai.in' },
+      { label: 'Email Us', href: 'mailto:harshavarun872@gmail.com' },
       { label: 'Get Started', href: '/auth/signup' },
     ],
   },
@@ -237,11 +237,11 @@ export function Footer() {
                 AI-powered resume builder that helps you get past ATS filters and into interviews.
               </p>
               <p style={{ fontSize: 13, color: '#a8a29e', lineHeight: 1.6, marginBottom: 22, maxWidth: 280, fontFamily: 'DM Sans, sans-serif' }}>
-                support@resumeai.in
+                harshavarun872@gmail.com
               </p>
               <div style={{ display: 'flex', gap: 8 }}>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-icon">in</a>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-icon">X</a>
+                <span className="social-icon" style={{ cursor: 'default', opacity: 0.5 }}>in</span>
+                <span className="social-icon" style={{ cursor: 'default', opacity: 0.5 }}>X</span>
               </div>
             </div>
 
@@ -263,7 +263,7 @@ export function Footer() {
           {/* Bottom */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 24, borderTop: '1px solid #cdc8c0', flexWrap: 'wrap', gap: 12 }}>
             <p style={{ fontSize: 13, color: '#a8a29e', fontFamily: 'DM Sans, sans-serif' }}>
-              © 2025 ResumeAI. All rights reserved.
+              © 2026 ResumeAI. All rights reserved.
             </p>
             <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
               <Link href="/privacy" style={{ fontSize: 13, color: '#a8a29e', fontFamily: 'DM Sans, sans-serif', textDecoration: 'none' }}>Privacy Policy</Link>

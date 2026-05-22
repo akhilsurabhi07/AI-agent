@@ -44,7 +44,7 @@ export default function PrivacyPage() {
         {[
           {
             title: '1. Who We Are',
-            body: 'ResumeAI ("we", "us", "our") is an AI-powered resume building service operated in India. Our contact email is support@resumeai.in.',
+            body: 'ResumeAI ("we", "us", "our") is an AI-powered resume building service operated in India. Our contact email is harshavarun872@gmail.com.',
           },
           {
             title: '2. Information We Collect',
@@ -64,7 +64,7 @@ export default function PrivacyPage() {
           },
           {
             title: '6. Your Rights',
-            body: 'You have the right to: access a copy of your personal data; correct inaccurate data; delete your account and all associated data; withdraw consent for AI processing (which means you will not be able to use AI features). To exercise these rights, email us at support@resumeai.in.',
+            body: 'You have the right to: access a copy of your personal data; correct inaccurate data; delete your account and all associated data; withdraw consent for AI processing (which means you will not be able to use AI features). To exercise these rights, email us at harshavarun872@gmail.com.',
           },
           {
             title: '7. Cookies',
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
           },
           {
             title: '10. Contact',
-            body: 'Questions about this policy? Email us at support@resumeai.in.',
+            body: 'Questions about this policy? Email us at harshavarun872@gmail.com.',
           },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 36 }}>

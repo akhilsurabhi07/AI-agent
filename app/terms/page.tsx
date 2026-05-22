@@ -88,7 +88,7 @@ export default function TermsPage() {
           },
           {
             title: '12. Contact',
-            body: 'Questions about these Terms? Email support@resumeai.in.',
+            body: 'Questions about these Terms? Email harshavarun872@gmail.com.',
           },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 36 }}>

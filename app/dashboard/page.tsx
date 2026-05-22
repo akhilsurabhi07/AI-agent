@@ -14,8 +14,9 @@ const quickActions = [
 
 export default function DashboardPage() {
   const [resumes, setResumes]   = useState<any[]>([]);
-  const [credits, setCredits]   = useState<{ used: number; limit: number }>({ used: 0, limit: 1000 });
+  const [credits, setCredits]   = useState<{ used: number; limit: number }>({ used: 0, limit: 10 });
   const [userName, setUserName] = useState("there");
+  const [plan, setPlan]         = useState("free");
   const [loading, setLoading]   = useState(true);
 
   useEffect(() => {
@@ -23,17 +24,19 @@ export default function DashboardPage() {
       try {
         const { data: { session } } = await supabase.auth.getSession();
         if (!session) return;
-        const { data: profile } = await supabase.from("profiles").select("name").eq("id", session.user.id).single();
-        if (profile?.name) setUserName(profile.name.split(" ")[0]);
-        else if (session.user.email) setUserName(session.user.email.split("@")[0]);
 
-        const resRes = await fetch("/api/resume", { headers: { Authorization: `Bearer ${session.access_token}` } });
-        const resData = await resRes.json();
-        if (resData.resumes) setResumes(resData.resumes.slice(0, 3));
+        const res = await fetch("/api/dashboard", {
+          headers: { Authorization: `Bearer ${session.access_token}` },
+        });
+        const data = await res.json();
+        if (!res.ok) return;
 
-        const crRes = await fetch("/api/credits", { headers: { Authorization: `Bearer ${session.access_token}` } });
-        const crData = await crRes.json();
-        if (crData.success) setCredits({ used: crData.used, limit: crData.limit });
+        if (data.name) setUserName(data.name.split(" ")[0]);
+        else setUserName(session.user.email?.split("@")[0] ?? "there");
+
+        if (data.resumes) setResumes(data.resumes);
+        setCredits({ used: data.creditsUsed ?? 0, limit: data.creditsLimit ?? 10 });
+        if (data.plan) setPlan(data.plan);
       } catch (e) {
         console.error("Dashboard load error:", e);
       } finally {
@@ -42,6 +45,15 @@ export default function DashboardPage() {
     };
     load();
   }, []);
+
+  const isPremium   = plan === "premium";
+  const isPro       = plan === "pro" || isPremium;
+  const planColor   = isPremium ? "#d97706" : isPro ? "#5b52e8" : "#57534e";
+  const planBg      = isPremium ? "rgba(217,119,6,0.08)"  : isPro ? "rgba(91,82,232,0.08)"  : "transparent";
+  const planBorder  = isPremium ? "rgba(217,119,6,0.25)"  : isPro ? "rgba(91,82,232,0.22)"  : "transparent";
+  const planGrad    = isPremium ? "linear-gradient(135deg,#d97706,#fbbf24)"
+                    : isPro     ? "linear-gradient(135deg,#5b52e8,#a78bfa)"
+                    : "";
 
   const avg = resumes.length
     ? Math.round(resumes.reduce((a, r) => a + (r.ats_score ?? 0), 0) / resumes.length)
@@ -115,16 +127,58 @@ export default function DashboardPage() {
           title="Dashboard"
           subtitle={`Good ${greeting}, ${userName} 👋`}
           action={{ label: "New Resume", href: "/dashboard/resume-builder" }}
+          plan={plan}
         />
 
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 20px 32px", display: "flex", flexDirection: "column", gap: 28 }}>
+
+          {/* Plan banner — only shown for Pro / Premium */}
+          {isPro && !loading && (
+            <div style={{
+              background: planGrad,
+              borderRadius: 16,
+              padding: "20px 24px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 16,
+              flexWrap: "wrap",
+              boxShadow: `0 4px 20px ${planColor}33`,
+              animation: "fadeUp 0.4s ease",
+            }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(255,255,255,0.20)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>
+                  {isPremium ? "👑" : "⚡"}
+                </div>
+                <div>
+                  <p style={{ fontSize: 15, fontWeight: 700, color: "#fff", margin: "0 0 3px", fontFamily: "Syne, sans-serif" }}>
+                    {isPremium ? "Premium Plan Active" : "Pro Plan Active"}
+                  </p>
+                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.80)", margin: 0 }}>
+                    {credits.limit - credits.used} of {credits.limit} AI credits remaining this month
+                  </p>
+                </div>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <div style={{ textAlign: "right" }}>
+                  <p style={{ fontSize: 11, color: "rgba(255,255,255,0.65)", margin: "0 0 4px" }}>Monthly credits</p>
+                  <div style={{ width: 120, height: 6, background: "rgba(255,255,255,0.25)", borderRadius: 99, overflow: "hidden" }}>
+                    <div style={{ height: "100%", borderRadius: 99, background: "#fff", width: `${Math.min(100, (credits.used / (credits.limit || 1)) * 100)}%` }} />
+                  </div>
+                </div>
+                <Link href="/dashboard/settings" style={{ padding: "8px 16px", borderRadius: 9, background: "rgba(255,255,255,0.20)", color: "#fff", fontSize: 12, fontWeight: 600, textDecoration: "none", border: "1px solid rgba(255,255,255,0.30)", flexShrink: 0 }}>
+                  Manage Plan
+                </Link>
+              </div>
+            </div>
+          )}
 
           {/* Stats */}
           <section>
             <p style={sectionLabel}>Overview</p>
             <div className="stats-grid">
               {[
-                { label: "Resumes Created", value: loading ? "—" : resumes.length,                             suffix: "total",  color: "#5b52e8", icon: "📄", delay: "0.05s" },
+                { label: "Resumes Created", value: loading ? "—" : resumes.length,                             suffix: "total",  color: isPro ? planColor : "#5b52e8", icon: "📄", delay: "0.05s" },
                 { label: "Avg ATS Score",   value: loading ? "—" : (avg || "—"),                              suffix: "/100",   color: getScoreColor(avg), icon: "📊", delay: "0.10s" },
                 { label: "AI Suggestions",  value: loading ? "—" : `${credits.used}/${credits.limit}`,        suffix: "used",   color: "#d97706", icon: "✨", delay: "0.15s" },
                 { label: "Analysis Run",    value: loading ? "—" : credits.used,                              suffix: "total",  color: "#16a34a", icon: "🔬", delay: "0.20s" },
@@ -228,7 +282,7 @@ export default function DashboardPage() {
                   </p>
                 </div>
               </div>
-              <Link href="/dashboard/job-analyzer" className="fix-btn">Chrome Extension →</Link>
+              <Link href="/dashboard/job-analyzer" className="fix-btn">Job Analyzer →</Link>
             </div>
           </div>
 

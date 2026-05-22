@@ -13,7 +13,9 @@ export async function GET(req: NextRequest) {
     if (error || !user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const resumes = await getResumes(user.id);
-    return NextResponse.json({ resumes });
+    const response = NextResponse.json({ resumes });
+    response.headers.set('Cache-Control', 'private, max-age=15, stale-while-revalidate=30');
+    return response;
   } catch (err) {
     return NextResponse.json({ error: 'Failed to fetch resumes' }, { status: 500 });
   }
@@ -31,13 +33,13 @@ export async function POST(req: NextRequest) {
 
     // Enforce resume limits per plan
     const admin = createAdminClient();
-    const { data: profile } = await admin
+    const { data: profileRaw } = await admin
       .from('profiles')
       .select('plan')
       .eq('id', user.id)
       .single();
 
-    const plan = profile?.plan ?? 'free';
+    const plan = (profileRaw?.plan as string | undefined) ?? 'free';
 
     if (plan === 'free') {
       const existing = await getResumes(user.id);

@@ -232,9 +232,7 @@ export default function JobAnalyzerPage() {
                 Install the extension, open any job platform, click the icon — and your entire profile is extracted, structured, and ready to import into your resume builder instantly.
               </p>
               <a
-                href="https://chrome.google.com/webstore"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:harshavarun872@gmail.com?subject=Chrome Extension Waitlist"
                 className="install-btn"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" /><path d="M0 0h24v24H0z" fill="none" /></svg>
@@ -242,7 +240,7 @@ export default function JobAnalyzerPage() {
                   <circle cx="12" cy="12" r="10" stroke="white" strokeWidth="1.5" />
                   <path d="M12 8l4 4-4 4M8 12h7.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                Add to Chrome — Free for Pro Users
+                Coming Soon — Join Waitlist
               </a>
             </div>
             <div style={{ position: 'relative', zIndex: 1, display: 'flex', gap: 12, flexShrink: 0 }}>
@@ -332,15 +330,13 @@ export default function JobAnalyzerPage() {
           {/* ── Bottom CTA ── */}
           <div style={{ textAlign: 'center', padding: '8px 0 16px', animation: 'fadeUp 0.4s ease 0.25s both', opacity: 0 }}>
             <a
-              href="https://chrome.google.com/webstore"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:harshavarun872@gmail.com?subject=Chrome Extension Waitlist"
               className="install-btn"
             >
-              🧩 Install ResumeAI Extension from Chrome Web Store
+              🧩 Coming Soon — Join the Waitlist
             </a>
             <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', marginTop: 12 }}>
-              Works on Chrome, Brave, Edge, and all Chromium-based browsers
+              Extension launching soon for Chrome, Brave, Edge, and all Chromium browsers
             </p>
           </div>
 

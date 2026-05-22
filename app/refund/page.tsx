@@ -48,7 +48,7 @@ export default function RefundPage() {
           },
           {
             title: '2. Subscription Plans (Pro & Premium)',
-            body: 'If you purchased a Pro or Premium subscription and are not satisfied, you may request a full refund within 7 days of your first payment for that plan. Refund requests made after 7 days will not be eligible. To request a refund, email support@resumeai.in with your registered email address and order details.',
+            body: 'If you purchased a Pro or Premium subscription and are not satisfied, you may request a full refund within 7 days of your first payment for that plan. Refund requests made after 7 days will not be eligible. To request a refund, email harshavarun872@gmail.com with your registered email address and order details.',
           },
           {
             title: '3. AI Credit Top-Ups',
@@ -64,11 +64,11 @@ export default function RefundPage() {
           },
           {
             title: '6. Payment Failures',
-            body: 'If you were charged but did not receive access to your plan, email us immediately at support@resumeai.in with your payment details (Razorpay payment ID or UPI transaction reference). We will resolve this within 1 business day.',
+            body: 'If you were charged but did not receive access to your plan, email us immediately at harshavarun872@gmail.com with your payment details (Razorpay payment ID or UPI transaction reference). We will resolve this within 1 business day.',
           },
           {
             title: '7. Contact',
-            body: 'To request a refund or report a payment issue, email support@resumeai.in. Please include your registered email address and the Razorpay order or payment ID from your confirmation email.',
+            body: 'To request a refund or report a payment issue, email harshavarun872@gmail.com. Please include your registered email address and the Razorpay order or payment ID from your confirmation email.',
           },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 36 }}>

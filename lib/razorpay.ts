@@ -3,7 +3,6 @@ import crypto from 'crypto';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Razorpay server-side instance (Node.js only — never imported in browser code)
-// RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET must be set in .env.local
 // ─────────────────────────────────────────────────────────────────────────────
 export const razorpay = new Razorpay({
   key_id:     process.env.RAZORPAY_KEY_ID!,
@@ -21,6 +20,11 @@ export const PLAN_PRICES_INR: Record<string, number> = {
   topup_500: 199,
 };
 
+export const SUBSCRIPTION_PLAN_NAMES: Record<string, string> = {
+  pro:     'ResumeAI Pro',
+  premium: 'ResumeAI Premium',
+};
+
 /** Return INR price for a plan. For topup, pass the credits count as second arg. */
 export function getPlanPrice(plan: string, credits?: number): number {
   if (plan === 'topup' && credits) {
@@ -35,12 +39,84 @@ export function toPaise(inr: number): number {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Payment Signature Verification
+// Razorpay Plan Management
+// Plans are created once and cached in the razorpay_settings table.
+// If the table doesn't exist yet, we create a new plan each time (safe — plans
+// are never charged directly; subscriptions are charged).
+// ─────────────────────────────────────────────────────────────────────────────
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function getOrCreatePlanId(plan: 'pro' | 'premium', admin: any): Promise<string> {
+  const cacheKey = `rzp_plan_id_${plan}`;
+
+  // 1. Try to read cached plan ID from Supabase
+  try {
+    const { data } = await admin
+      .from('razorpay_settings')
+      .select('value')
+      .eq('key', cacheKey)
+      .single();
+    if (data?.value) return data.value as string;
+  } catch {
+    // Table may not exist yet — fall through to create
+  }
+
+  // 2. Create a new Razorpay plan
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const rzpPlan = await (razorpay as any).plans.create({
+    period:   'monthly',
+    interval: 1,
+    item: {
+      name:        SUBSCRIPTION_PLAN_NAMES[plan],
+      amount:      toPaise(PLAN_PRICES_INR[plan]),
+      currency:    'INR',
+      description: `${SUBSCRIPTION_PLAN_NAMES[plan]} — Monthly Subscription`,
+    },
+  });
+
+  // 3. Cache the plan ID (silently fail if table doesn't exist)
+  try {
+    await admin
+      .from('razorpay_settings')
+      .upsert({ key: cacheKey, value: rzpPlan.id, updated_at: new Date().toISOString() });
+  } catch { /* non-critical */ }
+
+  return rzpPlan.id as string;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Subscription Payment Signature Verification
+// After a successful Razorpay Subscription checkout:
+//   razorpay_payment_id, razorpay_subscription_id, razorpay_signature
+// Razorpay signs: HMAC-SHA256(paymentId + "|" + subscriptionId, keySecret)
+// NOTE: order is payment_id first, then subscription_id (opposite of one-time orders)
+// ─────────────────────────────────────────────────────────────────────────────
+export function verifySubscriptionSignature(
+  paymentId:      string,
+  subscriptionId: string,
+  signature:      string,
+): boolean {
+  try {
+    const body = `${paymentId}|${subscriptionId}`;
+    const expected = crypto
+      .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET!)
+      .update(body)
+      .digest('hex');
+
+    const expectedBuf = Buffer.from(expected,  'hex');
+    const receivedBuf = Buffer.from(signature, 'hex');
+
+    if (expectedBuf.length !== receivedBuf.length) return false;
+    return crypto.timingSafeEqual(expectedBuf, receivedBuf);
+  } catch {
+    return false;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// One-time Payment Signature Verification
 // After a successful Razorpay checkout, the client receives three values:
 //   razorpay_order_id, razorpay_payment_id, razorpay_signature
 // Razorpay signs: HMAC-SHA256(orderId + "|" + paymentId, keySecret)
-// We recompute the expected signature and compare with timing-safe equality
-// to prevent timing attacks.
 // ─────────────────────────────────────────────────────────────────────────────
 export function verifyPaymentSignature(
   orderId:   string,

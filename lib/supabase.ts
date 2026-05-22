@@ -1,13 +1,13 @@
-import { createClient } from '@supabase/supabase-js';
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
 // Browser client (uses anon key, respects RLS)
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const supabase = createClient<any>(supabaseUrl, supabaseAnonKey, {
   auth: {
-    // When a token refresh fails (e.g. stale refresh token) Supabase will
-    // automatically clear the session and emit SIGNED_OUT — no manual cleanup needed.
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: true,
@@ -15,13 +15,20 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 });
 
 // Server-side admin client (service role key, bypasses RLS)
-// Only used in API routes — never exposed to browser
-export function createAdminClient() {
+// Singleton reused across warm lambda invocations — avoids re-creating the Supabase client
+// and its HTTP connection pool on every request. Only used in API routes, never in browser.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const g = globalThis as typeof globalThis & { _supabaseAdmin?: SupabaseClient<any> };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function createAdminClient(): SupabaseClient<any> {
+  if (g._supabaseAdmin) return g._supabaseAdmin;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceKey) throw new Error('SUPABASE_SERVICE_ROLE_KEY is not set');
-  return createClient(supabaseUrl, serviceKey, {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  g._supabaseAdmin = createClient<any>(supabaseUrl, serviceKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
+  return g._supabaseAdmin;
 }
 
 // Helper: get current session user from server-side request headers

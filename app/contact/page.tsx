@@ -56,17 +56,17 @@ export default function ContactPage() {
             {
               icon: '✉',
               title: 'Email Support',
-              detail: 'support@resumeai.in',
+              detail: 'harshavarun872@gmail.com',
               desc: 'For account help, billing questions, and refund requests.',
-              href: 'mailto:support@resumeai.in',
+              href: 'mailto:harshavarun872@gmail.com',
               cta: 'Send an email',
             },
             {
               icon: '💳',
               title: 'Payment Issues',
-              detail: 'support@resumeai.in',
+              detail: 'harshavarun872@gmail.com',
               desc: 'If you were charged but did not receive access, email us with your Razorpay payment ID or UPI reference number.',
-              href: 'mailto:support@resumeai.in?subject=Payment Issue',
+              href: 'mailto:harshavarun872@gmail.com?subject=Payment Issue',
               cta: 'Report a payment issue',
             },
           ].map((card, i) => (

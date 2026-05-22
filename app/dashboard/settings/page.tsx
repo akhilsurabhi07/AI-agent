@@ -86,6 +86,10 @@ export default function SettingsPage() {
   const [creditsLimit, setCreditsLimit] = useState(10);
   const [loadingBilling, setLoadingBilling] = useState(true);
   const [paymentModal, setPaymentModal] = useState<{ plan: 'pro' | 'premium' | 'topup'; planName: string; price: number; credits?: number } | null>(null);
+  const [restoring, setRestoring] = useState(false);
+  const [restoreMsg, setRestoreMsg] = useState('');
+  const [cancelling, setCancelling] = useState(false);
+  const [cancelMsg, setCancelMsg] = useState('');
 
   const reloadPlan = async () => {
     const { data: { session } } = await supabase.auth.getSession();
@@ -102,6 +106,51 @@ export default function SettingsPage() {
       }
     } finally {
       setLoadingBilling(false);
+    }
+  };
+
+  const cancelSubscription = async () => {
+    if (!window.confirm('Cancel your subscription? You keep full access until the end of your current billing period.')) return;
+    setCancelling(true);
+    setCancelMsg('');
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) { setCancelMsg('Session expired. Please refresh.'); return; }
+      const res = await fetch('/api/payment/cancel-subscription', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      });
+      const data = await res.json();
+      setCancelMsg(data.message ?? data.error ?? 'Something went wrong.');
+      if (res.ok) await reloadPlan();
+    } catch {
+      setCancelMsg('Something went wrong. Please try again.');
+    } finally {
+      setCancelling(false);
+    }
+  };
+
+  const restorePlan = async () => {
+    setRestoring(true);
+    setRestoreMsg('');
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) { setRestoreMsg('Session expired. Please refresh.'); return; }
+      const res = await fetch('/api/payment/restore-plan', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setRestoreMsg(data.message);
+        await reloadPlan();
+      } else {
+        setRestoreMsg(data.error ?? 'No paid subscription found for this account.');
+      }
+    } catch {
+      setRestoreMsg('Something went wrong. Please try again.');
+    } finally {
+      setRestoring(false);
     }
   };
 
@@ -331,6 +380,21 @@ export default function SettingsPage() {
                             <div style={{ display: 'block', width: '100%', padding: '11px', borderRadius: 10, textAlign: 'center', background: '#efece7', color: '#a8a29e', fontSize: 13, fontWeight: 600, fontFamily: 'DM Sans, sans-serif', border: '1px solid #dedad3' }}>
                               Current Plan
                             </div>
+                          ) : p.id === 'free' ? (
+                            <div>
+                              <button
+                                onClick={cancelSubscription}
+                                disabled={cancelling}
+                                style={{ display: 'block', width: '100%', padding: '11px', borderRadius: 10, textAlign: 'center', background: '#efece7', color: '#dc2626', fontSize: 13, fontWeight: 600, fontFamily: 'DM Sans, sans-serif', border: '1px solid #fecaca', cursor: cancelling ? 'not-allowed' : 'pointer', opacity: cancelling ? 0.65 : 1 }}
+                              >
+                                {cancelling ? 'Cancelling…' : 'Cancel Subscription'}
+                              </button>
+                              {cancelMsg && (
+                                <p style={{ fontSize: 11, marginTop: 6, color: cancelMsg.includes('access') ? '#16a34a' : '#dc2626', fontFamily: 'DM Sans, sans-serif', lineHeight: 1.5 }}>
+                                  {cancelMsg}
+                                </p>
+                              )}
+                            </div>
                           ) : (
                             <button
                               className="upgrade-cta"
@@ -351,6 +415,20 @@ export default function SettingsPage() {
                   <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans, sans-serif', textAlign: 'center', marginTop: 14 }}>
                     Upgrade anytime • Cancel anytime • Secure payments via Razorpay
                   </p>
+                  <div style={{ textAlign: 'center', marginTop: 10 }}>
+                    <button
+                      onClick={restorePlan}
+                      disabled={restoring}
+                      style={{ background: 'none', border: 'none', fontSize: 12, color: '#a8a29e', cursor: restoring ? 'not-allowed' : 'pointer', fontFamily: 'DM Sans, sans-serif', textDecoration: 'underline', padding: 0 }}
+                    >
+                      {restoring ? 'Syncing…' : 'Paid but plan not updated? Click to sync'}
+                    </button>
+                    {restoreMsg && (
+                      <p style={{ fontSize: 12, marginTop: 8, color: restoreMsg.includes('restored') ? '#16a34a' : '#dc2626', fontFamily: 'DM Sans, sans-serif' }}>
+                        {restoreMsg}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 {/* Top-up credits */}
