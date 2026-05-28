@@ -31,9 +31,11 @@ const PLANS = [
     price: '₹79',
     period: '/month',
     icon: '⚡',
-    color: '#5b52e8',
-    bg: 'rgba(91,82,232,0.06)',
-    border: 'rgba(91,82,232,0.22)',
+    color: '#2563eb',
+    color2: '#6366f1',
+    bg: 'rgba(59,130,246,0.06)',
+    border: 'rgba(59,130,246,0.22)',
+    gradient: 'linear-gradient(135deg, #3b82f6, #6366f1)',
     features: [
       '100 AI credits / month',
       'Unlimited resumes',
@@ -47,13 +49,15 @@ const PLANS = [
   },
   {
     id: 'premium',
-    name: 'Premium',
+    name: 'Gold',
     price: '₹299',
     period: '/month',
     icon: '👑',
-    color: '#d97706',
-    bg: 'rgba(217,119,6,0.06)',
-    border: 'rgba(217,119,6,0.22)',
+    color: '#d4a017',
+    color2: '#f59e0b',
+    bg: 'rgba(212,160,23,0.06)',
+    border: 'rgba(212,160,23,0.25)',
+    gradient: 'linear-gradient(135deg, #d4a017, #f59e0b, #fbbf24)',
     features: [
       '500 AI credits / month',
       'Unlimited resumes',
@@ -63,7 +67,7 @@ const PLANS = [
       'Chrome Extension access',
       'Buy extra credits anytime',
     ],
-    cta: 'Upgrade to Premium',
+    cta: 'Upgrade to Gold',
   },
 ];
 
@@ -195,7 +199,11 @@ export default function SettingsPage() {
 
   const currentPlan = PLANS.find(p => p.id === plan) ?? PLANS[0];
   const pct = Math.min(100, (creditsUsed / (creditsLimit || 1)) * 100);
-  const barColor = plan === 'premium' ? '#d97706' : plan === 'pro' ? '#5b52e8' : '#57534e';
+  const barColor = plan === 'premium'
+    ? 'linear-gradient(90deg,#d4a017,#f59e0b,#fbbf24)'
+    : plan === 'pro'
+    ? 'linear-gradient(90deg,#3b82f6,#6366f1)'
+    : '#57534e';
 
   return (
     <>

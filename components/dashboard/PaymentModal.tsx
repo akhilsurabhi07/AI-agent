@@ -82,10 +82,15 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
   const [successMsg, setSuccessMsg] = useState('');
 
   const isSubscription = plan === 'pro' || plan === 'premium';
-  const planColor = plan === 'premium' ? '#d97706' : '#5b52e8';
-  const planBg    = plan === 'premium' ? 'rgba(217,119,6,0.08)'  : 'rgba(91,82,232,0.08)';
-  const planBorder= plan === 'premium' ? 'rgba(217,119,6,0.22)'  : 'rgba(91,82,232,0.22)';
-  const planIcon  = plan === 'premium' ? '👑' : plan === 'topup' ? '✨' : '⚡';
+  // Premium = Gold UI, Pro = Blue UI
+  const isPremium = plan === 'premium';
+  const isPro     = plan === 'pro';
+  const planColor  = isPremium ? '#d4a017' : isPro ? '#3b82f6' : '#5b52e8';
+  const planColor2 = isPremium ? '#f59e0b' : isPro ? '#6366f1' : '#a78bfa';
+  const planBg     = isPremium ? 'rgba(212,160,23,0.09)'  : isPro ? 'rgba(59,130,246,0.08)'  : 'rgba(91,82,232,0.08)';
+  const planBorder = isPremium ? 'rgba(212,160,23,0.28)'  : isPro ? 'rgba(59,130,246,0.25)'  : 'rgba(91,82,232,0.22)';
+  const planIcon   = isPremium ? '👑' : plan === 'topup' ? '✨' : '⚡';
+  const planCredits = isPremium ? 500 : isPro ? 100 : credits ?? 0;
 
   const includesText = plan === 'topup'
     ? `${credits} AI credits added instantly`
@@ -288,8 +293,15 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
       }}
     >
       <style>{`
-        @keyframes pmFadeIn { from{opacity:0;transform:scale(0.96)} to{opacity:1;transform:scale(1)} }
-        @keyframes spin      { to{transform:rotate(360deg)} }
+        @keyframes pmFadeIn   { from{opacity:0;transform:scale(0.96)} to{opacity:1;transform:scale(1)} }
+        @keyframes spin       { to{transform:rotate(360deg)} }
+        @keyframes goldShimmer{ 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        @keyframes blueGlow   { 0%,100%{box-shadow:0 0 20px rgba(59,130,246,0.4),0 0 40px rgba(99,102,241,0.2)} 50%{box-shadow:0 0 40px rgba(59,130,246,0.7),0 0 80px rgba(99,102,241,0.4)} }
+        @keyframes goldGlow   { 0%,100%{box-shadow:0 0 20px rgba(212,160,23,0.5),0 0 40px rgba(245,158,11,0.3)} 50%{box-shadow:0 0 50px rgba(212,160,23,0.8),0 0 90px rgba(245,158,11,0.5)} }
+        @keyframes popIn      { 0%{transform:scale(0) rotate(-10deg)} 60%{transform:scale(1.15) rotate(4deg)} 100%{transform:scale(1) rotate(0deg)} }
+        @keyframes floatUp    { 0%{transform:translateY(0) scale(1);opacity:1} 100%{transform:translateY(-80px) scale(0.4);opacity:0} }
+        @keyframes pulse      { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+        @keyframes starSpin   { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
         .pm-pay-btn {
           width:100%; padding:16px; border-radius:14px; font-size:16px; font-weight:700;
           border:none; cursor:pointer; font-family:'DM Sans',sans-serif;
@@ -300,6 +312,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
         .pm-pay-btn:disabled { opacity:0.65; cursor:not-allowed; }
         .pm-method { display:flex; flex-direction:column; align-items:center; gap:5px;
           padding:10px 12px; border-radius:12px; background:#faf7f4; border:1px solid #e0dbd3; }
+        .pm-particle { position:absolute; border-radius:50%; pointer-events:none; animation:floatUp 1.4s ease-out forwards; }
       `}</style>
 
       <div
@@ -400,21 +413,97 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
 
           {/* ── success ── */}
           {step === 'success' && (
-            <div style={{ textAlign: 'center', padding: '16px 0 8px' }}>
-              <div style={{ width: 72, height: 72, borderRadius: 22, background: 'rgba(22,163,74,0.10)', border: '1px solid rgba(22,163,74,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34, margin: '0 auto 18px' }}>
-                ✅
+            <div style={{ textAlign: 'center', padding: '8px 0 8px', position: 'relative', overflow: 'hidden' }}>
+              {/* Floating particles */}
+              {isPremium && [
+                { left: '10%', delay: '0s', color: '#f59e0b', size: 8 },
+                { left: '25%', delay: '0.2s', color: '#d4a017', size: 6 },
+                { left: '50%', delay: '0.1s', color: '#fbbf24', size: 10 },
+                { left: '70%', delay: '0.3s', color: '#f59e0b', size: 7 },
+                { left: '85%', delay: '0.15s', color: '#d97706', size: 9 },
+              ].map((p, i) => (
+                <div key={i} className="pm-particle" style={{ left: p.left, bottom: 20, width: p.size, height: p.size, background: p.color, animationDelay: p.delay }} />
+              ))}
+              {isPro && [
+                { left: '15%', delay: '0s', color: '#3b82f6', size: 8 },
+                { left: '30%', delay: '0.25s', color: '#6366f1', size: 6 },
+                { left: '55%', delay: '0.1s', color: '#60a5fa', size: 10 },
+                { left: '75%', delay: '0.35s', color: '#3b82f6', size: 7 },
+                { left: '90%', delay: '0.2s', color: '#818cf8', size: 9 },
+              ].map((p, i) => (
+                <div key={i} className="pm-particle" style={{ left: p.left, bottom: 20, width: p.size, height: p.size, background: p.color, animationDelay: p.delay }} />
+              ))}
+
+              {/* Animated icon */}
+              <div style={{
+                width: 90, height: 90, borderRadius: 26, margin: '0 auto 20px',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 40,
+                animation: `popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both, ${isPremium ? 'goldGlow' : isPro ? 'blueGlow' : 'none'} 2s ease-in-out infinite`,
+                background: isPremium
+                  ? 'linear-gradient(135deg, #f59e0b, #d4a017, #fbbf24, #d97706)'
+                  : isPro
+                  ? 'linear-gradient(135deg, #3b82f6, #6366f1, #60a5fa, #4f46e5)'
+                  : 'rgba(22,163,74,0.10)',
+                backgroundSize: isPremium || isPro ? '300% 300%' : undefined,
+                animationName: isPremium ? 'popIn, goldGlow, goldShimmer' : isPro ? 'popIn, blueGlow, goldShimmer' : 'popIn',
+                animationDuration: isPremium || isPro ? '0.5s, 2s, 3s' : '0.5s',
+                animationTimingFunction: isPremium || isPro ? 'cubic-bezier(0.34,1.56,0.64,1), ease-in-out, linear' : 'cubic-bezier(0.34,1.56,0.64,1)',
+                animationIterationCount: isPremium || isPro ? '1, infinite, infinite' : '1',
+                border: isPremium ? '2px solid rgba(245,158,11,0.5)' : isPro ? '2px solid rgba(99,102,241,0.5)' : '1px solid rgba(22,163,74,0.25)',
+              }}>
+                {isPremium ? '👑' : isPro ? '⚡' : '✅'}
               </div>
-              <h3 style={{ fontFamily: 'Syne,sans-serif', fontSize: 20, fontWeight: 800, color: '#1c1917', margin: '0 0 10px' }}>
-                Payment Successful!
+
+              <h3 style={{
+                fontFamily: 'Syne,sans-serif', fontSize: 22, fontWeight: 800, margin: '0 0 6px',
+                background: isPremium
+                  ? 'linear-gradient(90deg, #d97706, #f59e0b, #d4a017)'
+                  : isPro
+                  ? 'linear-gradient(90deg, #3b82f6, #6366f1)'
+                  : '#1c1917',
+                WebkitBackgroundClip: isPremium || isPro ? 'text' : undefined,
+                WebkitTextFillColor: isPremium || isPro ? 'transparent' : undefined,
+                backgroundClip: isPremium || isPro ? 'text' : undefined,
+              }}>
+                {isPremium ? '🎉 Gold Plan Activated!' : isPro ? '🎉 Pro Plan Activated!' : 'Payment Successful!'}
               </h3>
-              <p style={{ fontSize: 14, color: '#57534e', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.7, margin: '0 0 24px' }}>
+
+              {/* Plan badge */}
+              {(isPremium || isPro) && (
+                <div style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  padding: '5px 16px', borderRadius: 99, margin: '0 0 12px',
+                  background: isPremium ? 'linear-gradient(90deg,#fef3c7,#fde68a)' : 'linear-gradient(90deg,#dbeafe,#e0e7ff)',
+                  border: `1px solid ${isPremium ? '#f59e0b' : '#6366f1'}`,
+                  animation: 'pulse 2s ease-in-out infinite',
+                }}>
+                  <span style={{ fontSize: 12, fontWeight: 800, color: isPremium ? '#92400e' : '#3730a3', fontFamily: 'DM Sans,sans-serif' }}>
+                    {isPremium ? `✦ ${planCredits} AI Credits / month` : `✦ ${planCredits} AI Credits / month`}
+                  </span>
+                </div>
+              )}
+
+              <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.7, margin: '0 0 20px', padding: '0 8px' }}>
                 {successMsg}
               </p>
+
               <button
                 onClick={() => { onSuccess(); onClose(); }}
-                style={{ width: '100%', padding: '14px', borderRadius: 13, background: '#16a34a', color: 'white', fontSize: 15, fontWeight: 700, border: 'none', cursor: 'pointer', fontFamily: 'DM Sans,sans-serif', boxShadow: '0 4px 16px rgba(22,163,74,0.30)', transition: 'all 0.2s' }}
+                style={{
+                  width: '100%', padding: '15px', borderRadius: 14,
+                  background: isPremium
+                    ? 'linear-gradient(90deg, #d97706, #f59e0b, #d4a017)'
+                    : isPro
+                    ? 'linear-gradient(90deg, #3b82f6, #6366f1)'
+                    : '#16a34a',
+                  color: 'white', fontSize: 15, fontWeight: 700,
+                  border: 'none', cursor: 'pointer',
+                  fontFamily: 'DM Sans,sans-serif',
+                  boxShadow: isPremium ? '0 6px 24px rgba(212,160,23,0.45)' : isPro ? '0 6px 24px rgba(59,130,246,0.40)' : '0 4px 16px rgba(22,163,74,0.30)',
+                  transition: 'all 0.2s',
+                }}
               >
-                Go to Dashboard →
+                {isPremium ? '✦ Open Dashboard →' : isPro ? '⚡ Open Dashboard →' : 'Go to Dashboard →'}
               </button>
             </div>
           )}

@@ -27,6 +27,10 @@ export default function Sidebar() {
 
   const isPro     = plan !== 'free';
   const isPremium = plan === 'premium';
+  // Gold for premium, Blue for pro
+  const planAccent = isPremium ? '#d4a017' : '#3b82f6';
+  const planAccentBg = isPremium ? 'rgba(212,160,23,0.08)' : 'rgba(59,130,246,0.08)';
+  const planAccentBorder = isPremium ? 'rgba(212,160,23,0.30)' : 'rgba(59,130,246,0.25)';
 
   useEffect(() => { setOpen(false); }, [pathname]);
 
@@ -100,35 +104,44 @@ export default function Sidebar() {
 
       {/* Plan banner */}
       <div style={{ margin: '0 12px 12px', padding: '16px', borderRadius: 14, flexShrink: 0,
-        background: isPremium ? 'rgba(217,119,6,0.08)' : isPro ? 'rgba(91,82,232,0.08)' : 'rgba(87,83,78,0.06)',
-        border: `1.5px solid ${isPremium ? 'rgba(217,119,6,0.30)' : isPro ? 'rgba(91,82,232,0.25)' : 'rgba(87,83,78,0.15)'}` }}>
+        background: isPremium ? 'rgba(212,160,23,0.08)' : isPro ? 'rgba(59,130,246,0.08)' : 'rgba(87,83,78,0.06)',
+        border: `1.5px solid ${isPremium ? 'rgba(212,160,23,0.35)' : isPro ? 'rgba(59,130,246,0.28)' : 'rgba(87,83,78,0.15)'}`,
+        boxShadow: isPremium ? '0 2px 12px rgba(212,160,23,0.12)' : isPro ? '0 2px 12px rgba(59,130,246,0.10)' : 'none' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
           <div style={{
             width: 22, height: 22, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12,
-            background: isPremium ? '#d97706' : isPro ? '#5b52e8' : '#e8e4de',
+            background: isPremium
+              ? 'linear-gradient(135deg, #d4a017, #f59e0b)'
+              : isPro ? '#3b82f6' : '#e8e4de',
+            boxShadow: isPremium ? '0 1px 6px rgba(212,160,23,0.4)' : isPro ? '0 1px 6px rgba(59,130,246,0.3)' : 'none',
           }}>
             {isPremium ? '👑' : isPro ? '⚡' : '🆓'}
           </div>
-          <span style={{ fontSize: 12, fontWeight: 700, fontFamily: 'DM Sans, sans-serif', color: isPremium ? '#d97706' : isPro ? '#5b52e8' : '#78716c' }}>
-            {isPremium ? 'Premium Plan' : isPro ? 'Pro Plan' : 'Free Plan'}
+          <span style={{ fontSize: 12, fontWeight: 700, fontFamily: 'DM Sans, sans-serif',
+            color: isPremium ? '#b7860d' : isPro ? '#2563eb' : '#78716c',
+            background: isPremium ? 'linear-gradient(90deg,#d4a017,#f59e0b)' : undefined,
+            WebkitBackgroundClip: isPremium ? 'text' : undefined,
+            WebkitTextFillColor: isPremium ? 'transparent' : undefined,
+          }}>
+            {isPremium ? '✦ Gold Plan' : isPro ? '⚡ Pro Plan' : 'Free Plan'}
           </span>
           {isPro && (
             <span style={{ marginLeft: 'auto', fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 99,
-              background: isPremium ? 'rgba(217,119,6,0.15)' : 'rgba(91,82,232,0.15)',
-              color: isPremium ? '#d97706' : '#5b52e8',
-              border: `1px solid ${isPremium ? 'rgba(217,119,6,0.30)' : 'rgba(91,82,232,0.30)'}` }}>
+              background: isPremium ? 'rgba(212,160,23,0.18)' : 'rgba(59,130,246,0.15)',
+              color: isPremium ? '#b7860d' : '#2563eb',
+              border: `1px solid ${isPremium ? 'rgba(212,160,23,0.35)' : 'rgba(59,130,246,0.30)'}` }}>
               ACTIVE
             </span>
           )}
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
           <span style={{ fontSize: 11, color: '#57534e', fontFamily: 'DM Sans, sans-serif' }}>AI Credits</span>
-          <span style={{ fontSize: 11, fontWeight: 600, color: isPremium ? '#d97706' : isPro ? '#5b52e8' : '#57534e', fontFamily: 'DM Sans, sans-serif' }}>{credits.used}/{credits.limit}</span>
+          <span style={{ fontSize: 11, fontWeight: 600, color: isPremium ? '#b7860d' : isPro ? '#2563eb' : '#57534e', fontFamily: 'DM Sans, sans-serif' }}>{credits.used}/{credits.limit}</span>
         </div>
         <div style={{ height: 5, background: '#dedad3', borderRadius: 99, overflow: 'hidden' }}>
           <div style={{ height: '100%', borderRadius: 99,
             width: `${Math.min(100, (credits.used / (credits.limit || 1)) * 100)}%`,
-            background: isPremium ? 'linear-gradient(90deg,#d97706,#fbbf24)' : isPro ? 'linear-gradient(90deg,#5b52e8,#a78bfa)' : 'linear-gradient(90deg,#a8a29e,#cdc8c0)' }} />
+            background: isPremium ? 'linear-gradient(90deg,#d4a017,#f59e0b,#fbbf24)' : isPro ? 'linear-gradient(90deg,#3b82f6,#6366f1)' : 'linear-gradient(90deg,#a8a29e,#cdc8c0)' }} />
         </div>
         {!isPro && (
           <Link href="/dashboard/settings" className="sb-upgrade-btn">Upgrade to Pro — ₹79/mo</Link>
