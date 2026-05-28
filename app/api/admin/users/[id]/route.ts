@@ -1,18 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase, createAdminClient } from '@/lib/supabase';
+import { PLAN_LIMITS } from '@/lib/db';
 
 const ADMIN_EMAIL = 'harshavarun872@gmail.com';
+
+async function checkAdmin(req: NextRequest) {
+  const token = (req.headers.get('authorization') ?? '').replace('Bearer ', '');
+  if (!token) return null;
+  const { data: { user }, error } = await supabase.auth.getUser(token);
+  if (error || !user || user.email !== ADMIN_EMAIL) return null;
+  return user;
+}
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const authHeader = req.headers.get('authorization');
-    if (!authHeader) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const token = authHeader.replace('Bearer ', '');
-    const { data: { user }, error } = await supabase.auth.getUser(token);
-    if (error || !user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    if (user.email !== ADMIN_EMAIL) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    const admin_user = await checkAdmin(req);
+    if (!admin_user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const admin = createAdminClient();
 
@@ -58,7 +62,50 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       chatCount: chatCount ?? 0,
     });
   } catch (err) {
-    console.error('[Admin User Detail]', err);
+    console.error('[Admin User Detail GET]', err);
+    return NextResponse.json({ error: 'Server error' }, { status: 500 });
+  }
+}
+
+// ── Manual plan upgrade by admin ──────────────────────────────────────────────
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await params;
+    const admin_user = await checkAdmin(req);
+    if (!admin_user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const body = await req.json();
+    const { plan } = body as { plan: string };
+
+    if (!['free', 'pro', 'premium'].includes(plan)) {
+      return NextResponse.json({ error: 'Invalid plan' }, { status: 400 });
+    }
+
+    const admin    = createAdminClient();
+    const newLimit = PLAN_LIMITS[plan] ?? 10;
+
+    const { error: updateErr } = await admin
+      .from('profiles')
+      .update({
+        plan,
+        ai_credits_used:  0,
+        ai_credits_limit: newLimit,
+      })
+      .eq('id', id);
+
+    if (updateErr) {
+      console.error('[Admin PATCH] Plan update failed:', updateErr);
+      return NextResponse.json({ error: 'Failed to update plan' }, { status: 500 });
+    }
+
+    console.log(`[Admin] ${admin_user.email} manually set user ${id} → plan: ${plan}`);
+
+    return NextResponse.json({
+      success: true,
+      message: `Plan updated to ${plan} (${newLimit} credits allocated)`,
+    });
+  } catch (err) {
+    console.error('[Admin User Detail PATCH]', err);
     return NextResponse.json({ error: 'Server error' }, { status: 500 });
   }
 }
