@@ -10,11 +10,11 @@ import { sendMonthlyRenewalEmail } from '@/lib/email';
 // Handles one-time payments AND monthly subscription renewals.
 //
 // Setup in Razorpay Dashboard → Settings → Webhooks:
-//   URL:    https://resume-ai-drab-sigma.vercel.app/api/webhooks/razorpay
+//   URL:    https://resumeai-ivory-beta.vercel.app/api/webhooks/razorpay
 //   Events: payment.captured, payment.failed,
 //           subscription.charged, subscription.cancelled,
 //           subscription.halted,  subscription.completed
-//   Secret: RAZORPAY_WEBHOOK_SECRET (in .env.local)
+//   Secret: RAZORPAY_WEBHOOK_SECRET (must match your Vercel env var exactly)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export async function POST(req: NextRequest) {

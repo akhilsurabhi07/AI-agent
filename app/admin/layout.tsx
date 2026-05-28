@@ -9,6 +9,7 @@ const ADMIN_EMAIL = "harshavarun872@gmail.com";
 const navItems = [
   { href: "/admin/dashboard", label: "Overview",  icon: "📊" },
   { href: "/admin/users",     label: "Members",   icon: "👥" },
+  { href: "/admin/payments",  label: "Payments",  icon: "💳" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

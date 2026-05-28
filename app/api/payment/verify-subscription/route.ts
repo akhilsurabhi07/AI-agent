@@ -59,14 +59,17 @@ export async function POST(req: NextRequest) {
     const admin = createAdminClient();
 
     // ── Persist payment record ────────────────────────────────────────────────
+    // Store actual amount in paise (Razorpay standard)
+    const planAmountPaise = plan === 'premium' ? 29900 : 7900; // ₹299 or ₹79 → paise
     try {
       await admin.from('payments').upsert({
-        user_id:             user.id,
-        razorpay_order_id:   razorpay_subscription_id, // subscription_id stored in order_id column
+        user_id:                  user.id,
+        razorpay_order_id:        razorpay_subscription_id,
         razorpay_payment_id,
+        razorpay_subscription_id,
         plan,
-        amount:              0,
-        status:              'captured',
+        amount:                   planAmountPaise,
+        status:                   'captured',
       }, { onConflict: 'razorpay_order_id' });
     } catch (e: unknown) {
       console.warn('[VerifySub] payments upsert:', e instanceof Error ? e.message : e);
