@@ -153,7 +153,10 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
           },
           theme:  { color: planColor },
           modal: {
-            ondismiss:     () => setStep('idle'),
+            ondismiss: () => {
+              // User closed Razorpay without paying — go back to idle
+              setStep('idle');
+            },
             confirm_close: true,
             escape:        false,
           },
@@ -404,10 +407,14 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
 
           {/* ── loading ── */}
           {step === 'loading' && (
-            <div style={{ textAlign: 'center', padding: '32px 0' }}>
-              <div style={{ width: 48, height: 48, border: `3px solid rgba(91,82,232,0.18)`, borderTopColor: planColor, borderRadius: '50%', animation: 'spin 0.75s linear infinite', margin: '0 auto 18px' }} />
-              <p style={{ fontSize: 15, fontWeight: 600, color: '#1c1917', fontFamily: 'DM Sans,sans-serif', margin: '0 0 5px' }}>Opening Razorpay…</p>
-              <p style={{ fontSize: 13, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>Please do not refresh the page</p>
+            <div style={{ textAlign: 'center', padding: '28px 0' }}>
+              <div style={{ width: 52, height: 52, border: `3px solid rgba(91,82,232,0.18)`, borderTopColor: planColor, borderRadius: '50%', animation: 'spin 0.75s linear infinite', margin: '0 auto 18px' }} />
+              <p style={{ fontSize: 15, fontWeight: 700, color: '#1c1917', fontFamily: 'DM Sans,sans-serif', margin: '0 0 6px' }}>Opening Razorpay Checkout…</p>
+              <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', margin: '0 0 12px' }}>A secure payment popup will appear shortly</p>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 14px', borderRadius: 99, background: '#f0fdf4', border: '1px solid #86efac' }}>
+                <span style={{ fontSize: 10 }}>🔒</span>
+                <span style={{ fontSize: 11, fontWeight: 600, color: '#166534', fontFamily: 'DM Sans,sans-serif' }}>256-bit SSL · Powered by Razorpay</span>
+              </div>
             </div>
           )}
 

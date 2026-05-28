@@ -318,7 +318,7 @@ export default function SettingsPage() {
                     <div style={{ padding: '18px 20px', background: currentPlan.bg, border: `1px solid ${currentPlan.border}`, borderRadius: 14 }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                          <div style={{ width: 44, height: 44, borderRadius: 12, background: currentPlan.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, boxShadow: `0 2px 8px ${currentPlan.color}44`, flexShrink: 0 }}>{currentPlan.icon}</div>
+                          <div style={{ width: 44, height: 44, borderRadius: 12, background: plan === 'premium' ? 'linear-gradient(135deg,#d4a017,#f59e0b)' : plan === 'pro' ? 'linear-gradient(135deg,#3b82f6,#6366f1)' : '#e8e4de', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, boxShadow: `0 2px 8px ${currentPlan.color}44`, flexShrink: 0 }}>{currentPlan.icon}</div>
                           <div>
                             <p style={{ fontSize: 15, fontWeight: 700, color: '#1c1917', fontFamily: 'DM Sans, sans-serif', margin: '0 0 2px' }}>{currentPlan.name} Plan</p>
                             <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans, sans-serif', margin: 0 }}>
@@ -367,7 +367,7 @@ export default function SettingsPage() {
                             </div>
                           )}
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                            <div style={{ width: 36, height: 36, borderRadius: 10, background: p.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, flexShrink: 0 }}>{p.icon}</div>
+                            <div style={{ width: 36, height: 36, borderRadius: 10, background: p.id === 'premium' ? 'linear-gradient(135deg,#d4a017,#f59e0b)' : p.id === 'pro' ? 'linear-gradient(135deg,#3b82f6,#6366f1)' : '#e8e4de', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, flexShrink: 0, boxShadow: p.id !== 'free' ? `0 2px 8px ${p.color}44` : 'none' }}>{p.icon}</div>
                             <div>
                               <p style={{ fontSize: 15, fontWeight: 700, color: '#1c1917', fontFamily: 'Syne, sans-serif', margin: 0 }}>{p.name}</p>
                               <div style={{ display: 'flex', alignItems: 'baseline', gap: 3 }}>
@@ -547,7 +547,11 @@ export default function SettingsPage() {
           price={paymentModal.price}
           credits={paymentModal.credits}
           onClose={() => setPaymentModal(null)}
-          onSuccess={() => { reloadPlan(); setPaymentModal(null); }}
+          onSuccess={() => {
+            // Called when user clicks 'Open Dashboard' on the success screen
+            reloadPlan();
+            setPaymentModal(null);
+          }}
         />
       )}
     </>
