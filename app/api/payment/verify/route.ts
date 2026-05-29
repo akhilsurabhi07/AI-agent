@@ -2,16 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { verifyPaymentSignature } from '@/lib/razorpay';
 import { supabase, createAdminClient } from '@/lib/supabase';
 import { PLAN_LIMITS } from '@/lib/db';
+import { sendPaymentSuccessEmail } from '@/lib/email';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // POST /api/payment/verify
-// Called by the client immediately after a successful Razorpay checkout.
-// 1. Verifies the HMAC-SHA256 signature (prevents fake payment injection).
-// 2. Upgrades the user's plan OR adds top-up credits.
-// 3. Persists the payment record to the `payments` table.
-//
-// The webhook at /api/webhooks/razorpay is the source of truth for edge cases
-// where the browser is closed before this endpoint is called.
+// Called by client after Razorpay one-time checkout (topup or plan).
+// 1. Verifies HMAC-SHA256 signature — prevents fake payment injection.
+// 2. Idempotency check — prevents double-apply if called twice.
+// 3. Upgrades plan OR adds topup credits.
+// 4. Sends confirmation email.
 // ─────────────────────────────────────────────────────────────────────────────
 
 interface VerifyBody {
@@ -33,30 +32,37 @@ export async function POST(req: NextRequest) {
     if (authErr || !user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await req.json() as VerifyBody;
-    const {
-      razorpay_payment_id,
-      razorpay_order_id,
-      razorpay_signature,
-      plan,
-      credits,
-      amount,
-    } = body;
+    const { razorpay_payment_id, razorpay_order_id, razorpay_signature, plan, credits, amount } = body;
+
+    if (!razorpay_payment_id || !razorpay_order_id || !razorpay_signature || !plan) {
+      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+    }
 
     // ── Signature verification ────────────────────────────────────────────────
-    // Razorpay signs: HMAC-SHA256(orderId + "|" + paymentId, keySecret)
-    // A tampered or fabricated signature will fail here — no fake payment possible.
-    const valid = verifyPaymentSignature(
-      razorpay_order_id,
-      razorpay_payment_id,
-      razorpay_signature,
-    );
-
+    const valid = verifyPaymentSignature(razorpay_order_id, razorpay_payment_id, razorpay_signature);
     if (!valid) {
       console.error('[Verify] Invalid signature', { razorpay_order_id, razorpay_payment_id });
-      return NextResponse.json({ error: 'Invalid payment signature' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid payment signature — payment rejected' }, { status: 400 });
     }
 
     const admin = createAdminClient();
+
+    // ── Idempotency check — don't apply twice ─────────────────────────────────
+    const { data: existing } = await admin
+      .from('payments')
+      .select('id, status')
+      .eq('razorpay_order_id', razorpay_order_id)
+      .eq('status', 'captured')
+      .single();
+
+    if (existing) {
+      // Already processed — return success but don't re-apply
+      console.log('[Verify] Already processed order:', razorpay_order_id);
+      const planLabel = plan === 'topup'
+        ? `${credits} credits already applied`
+        : `${plan.charAt(0).toUpperCase() + plan.slice(1)} plan already active`;
+      return NextResponse.json({ success: true, message: planLabel });
+    }
 
     // ── Persist payment record ────────────────────────────────────────────────
     try {
@@ -65,17 +71,16 @@ export async function POST(req: NextRequest) {
         razorpay_order_id,
         razorpay_payment_id,
         plan,
-        amount,            // paise
-        credits:           credits ?? null,
-        status:            'captured',
+        amount,           // paise (correct value from Razorpay)
+        credits:          credits ?? null,
+        status:           'captured',
       }, { onConflict: 'razorpay_order_id' });
     } catch (e: unknown) {
-      console.warn('[Verify] payments table:', e instanceof Error ? e.message : e);
+      console.warn('[Verify] payments upsert:', e instanceof Error ? e.message : e);
     }
 
     // ── Apply entitlement ─────────────────────────────────────────────────────
     if (plan === 'topup') {
-      // Add purchased credits on top of the user's current limit
       const { data: profile } = await admin
         .from('profiles')
         .select('ai_credits_limit')
@@ -89,21 +94,43 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        message: `${credits} AI credits have been added to your account!`,
+        message: `✅ ${credits} AI credits added to your account!`,
       });
     }
 
-    // Upgrade subscription — reset credits to give a fresh monthly allocation
-    await admin.from('profiles').update({
-      plan,
-      ai_credits_used:  0,
-      ai_credits_limit: PLAN_LIMITS[plan] ?? 100,
-    }).eq('id', user.id);
+    // Subscription plan — reset credits to fresh monthly allocation
+    const { error: upgradeErr } = await admin.from('profiles')
+      .update({
+        plan,
+        ai_credits_used:  0,
+        ai_credits_limit: PLAN_LIMITS[plan] ?? 100,
+      })
+      .eq('id', user.id);
 
+    if (upgradeErr) {
+      console.error('[Verify] Plan upgrade failed:', upgradeErr);
+      return NextResponse.json({ error: 'Payment verified but plan upgrade failed — contact support' }, { status: 500 });
+    }
+
+    // ── Send confirmation email (fire-and-forget) ─────────────────────────────
+    try {
+      const { data: profile } = await admin
+        .from('profiles').select('name').eq('id', user.id).single();
+      const amountINR = plan === 'premium' ? 299 : 79;
+      sendPaymentSuccessEmail({
+        to:     user.email ?? '',
+        name:   profile?.name ?? '',
+        plan:   plan as 'pro' | 'premium',
+        amount: amountINR,
+      });
+    } catch { /* non-critical */ }
+
+    const planLabel = plan === 'premium' ? 'Gold' : 'Pro';
     return NextResponse.json({
       success: true,
-      message: `Your ${plan.charAt(0).toUpperCase() + plan.slice(1)} plan is now active! Enjoy your new credits.`,
+      message: `🎉 ${planLabel} plan activated! You now have ${PLAN_LIMITS[plan]} AI credits.`,
     });
+
   } catch (err) {
     console.error('[Verify]', err);
     return NextResponse.json({ error: 'Payment verification failed' }, { status: 500 });
