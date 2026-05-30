@@ -28,16 +28,198 @@
   --shadow-sm: 0 1px 4px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.05);
   --shadow-md: 0 4px 16px rgba(0,0,0,0.08),0 2px 6px rgba(0,0,0,0.05);
   --shadow-lg: 0 12px 40px rgba(0,0,0,0.10),0 4px 14px rgba(0,0,0,0.06);
+
+  /* Responsive spacing */
+  --page-px: clamp(16px, 5vw, 48px);
+  --section-py: clamp(48px, 8vw, 96px);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); font-family: 'DM Sans',sans-serif; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-h1,h2,h3,h4,h5,h6 { font-family: 'Syne',sans-serif; letter-spacing: -0.02em; color: var(--text); }
-input,textarea,select { font-family: 'DM Sans',sans-serif; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4,h5,h6 { font-family: 'Syne', sans-serif; letter-spacing: -0.02em; color: var(--text); }
+input,textarea,select { font-family: 'DM Sans', sans-serif; }
+img, video { max-width: 100%; height: auto; }
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: var(--bg-muted); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* ── Responsive container ─────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--page-px);
+}
+
+/* ── Responsive grid helpers ──────────────────────────────────── */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* ── Dashboard layout ─────────────────────────────────────────── */
+.dash-layout {
+  display: flex;
+  min-height: 100vh;
+}
+.dash-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+.dash-main {
+  flex: 1;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* ── Settings layout ──────────────────────────────────────────── */
+.settings-layout {
+  display: flex;
+  gap: 20px;
+  padding: 28px 28px 48px;
+  max-width: 1020px;
+}
+.settings-sidenav {
+  width: 200px;
+  flex-shrink: 0;
+}
+.settings-panel {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Plan cards grid ──────────────────────────────────────────── */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+/* ── Topup grid ───────────────────────────────────────────────── */
+.topup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* ── Section padding ──────────────────────────────────────────── */
+.section { padding: var(--section-py) var(--page-px); }
+
+/* ── Mobile-first breakpoints ─────────────────────────────────── */
+
+/* Tablet: ≤ 1024px */
+@media (max-width: 1024px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .plan-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .dash-sidebar { width: 200px; }
+}
+
+/* Mobile: ≤ 768px */
+@media (max-width: 768px) {
+  :root { --page-px: 16px; --section-py: 48px; }
+
+  /* Grids collapse to single column */
+  .grid-3, .grid-2, .plan-grid, .topup-grid { grid-template-columns: 1fr !important; }
+
+  /* Dashboard sidebar hides by default, toggled by JS */
+  .dash-sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    z-index: 500;
+    transform: translateX(-100%);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.12);
+  }
+  .dash-sidebar.open { transform: translateX(0); }
+  .dash-main { width: 100%; }
+
+  /* Settings collapses sidenav to top tabs */
+  .settings-layout {
+    flex-direction: column;
+    padding: 16px 16px 48px;
+    gap: 16px;
+  }
+  .settings-sidenav {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .settings-sidenav::-webkit-scrollbar { display: none; }
+  .settings-panel { width: 100%; }
+
+  /* Payment modal full-screen on mobile */
+  .pm-modal-card {
+    max-width: 100% !important;
+    border-radius: 20px 20px 0 0 !important;
+    margin-top: auto !important;
+  }
+
+  /* Hero buttons stack */
+  .hero-btns {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .hero-btns a { text-align: center; justify-content: center; }
+
+  /* Proof pills wrap better */
+  .proof-pills { gap: 8px !important; }
+  .proof-pill { font-size: 12px !important; padding: 7px 14px !important; }
+
+  /* Login panel */
+  .login-panel-left { display: none !important; }
+  .login-panel-right { padding: 24px 16px !important; }
+
+  /* Admin table scrollable */
+  .admin-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Stat cards: 2 cols on mobile */
+  .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Typography scale down */
+  h1 { font-size: clamp(28px, 8vw, 48px) !important; }
+  h2 { font-size: clamp(22px, 6vw, 36px) !important; }
+}
+
+/* Small mobile: ≤ 480px */
+@media (max-width: 480px) {
+  :root { --page-px: 14px; }
+
+  /* Stats grid: 2 cols */
+  .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Plan grid: 1 col */
+  .plan-grid { grid-template-columns: 1fr !important; }
+
+  /* Topup: 1 col */
+  .topup-grid { grid-template-columns: 1fr !important; }
+
+  /* OAuth buttons: 2 cols still */
+  .oauth-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
 
 @layer utilities {
   .text-gradient { background: linear-gradient(135deg,#1c1917 0%,#5b52e8 55%,#16a34a 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
@@ -50,4 +232,13 @@ input,textarea,select { font-family: 'DM Sans',sans-serif; }
   @keyframes pulse-glow { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.85)} }
   .shimmer { background:linear-gradient(90deg,var(--card) 25%,var(--bg-muted) 50%,var(--card) 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; }
   @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+  /* Responsive utility */
+  .hide-mobile { display: block; }
+  .show-mobile { display: none; }
+  @media (max-width: 768px) {
+    .hide-mobile { display: none !important; }
+    .show-mobile { display: block !important; }
+    .show-mobile-flex { display: flex !important; }
+  }
 }

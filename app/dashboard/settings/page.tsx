@@ -209,14 +209,15 @@ export default function SettingsPage() {
     <>
       <style>{`
         .snav {
-          display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+          display: flex; align-items: center; gap: 8px; padding: 10px 14px;
           border-radius: 12px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif;
           cursor: pointer; border: 1.5px solid transparent; transition: all 0.18s;
-          margin-bottom: 4px; background: none; width: 100%; text-align: left;
+          background: none; white-space: nowrap;
         }
         .snav:hover { background: #efece7; color: #1c1917; }
         .snav-active { background: rgba(91,82,232,0.08); color: #5b52e8; border-color: rgba(91,82,232,0.18); font-weight: 600; }
         .snav-inactive { color: #57534e; }
+        .snav-desktop { margin-bottom: 4px; width: 100%; text-align: left; }
         .save-btn {
           display: inline-flex; align-items: center; gap: 7px; padding: 12px 24px;
           border-radius: 12px; font-size: 14px; font-weight: 600; border: none;
@@ -227,36 +228,60 @@ export default function SettingsPage() {
         .save-btn-success { background: #16a34a; color: white; }
         .cbox { background: #faf7f4; border: 1px solid #cdc8c0; border-radius: 18px; padding: 28px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
         .l-input:focus { border-color: #5b52e8 !important; box-shadow: 0 0 0 3px rgba(91,82,232,0.10) !important; }
-        .plan-card {
-          border-radius: 16px; padding: 22px 24px; transition: all 0.2s; position: relative;
-        }
+        .plan-card { border-radius: 16px; padding: 22px 24px; transition: all 0.2s; position: relative; }
         .plan-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
         .upgrade-cta {
           display: block; width: 100%; padding: 13px; border-radius: 12px;
           font-size: 14px; font-weight: 700; border: none; cursor: pointer;
-          font-family: 'DM Sans', sans-serif; transition: all 0.2s; text-align: center;
-          text-decoration: none;
+          font-family: 'DM Sans', sans-serif; transition: all 0.2s; text-align: center; text-decoration: none;
         }
         .upgrade-cta:hover { transform: translateY(-1px); }
+
+        /* ─── RESPONSIVE ─── */
+        .settings-wrap { display: flex; padding: 28px 28px 48px; gap: 20px; max-width: 1020px; }
+        .settings-sidenav-wrap { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; }
+        .settings-panel-wrap { flex: 1; min-width: 0; }
+        .s-plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .s-topup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .cbox { padding: 28px; }
+
+        @media (max-width: 768px) {
+          .settings-wrap { flex-direction: column; padding: 16px 16px 48px; gap: 12px; }
+          .settings-sidenav-wrap {
+            width: 100%; flex-direction: row; overflow-x: auto;
+            gap: 6px; padding-bottom: 6px; scrollbar-width: none;
+            border-bottom: 1px solid #e8e4de; padding-bottom: 12px;
+          }
+          .settings-sidenav-wrap::-webkit-scrollbar { display: none; }
+          .snav-desktop { width: auto; margin-bottom: 0; }
+          .settings-signout-desktop { display: none !important; }
+          .s-plan-grid { grid-template-columns: 1fr !important; }
+          .s-topup-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          .cbox { padding: 18px 16px; border-radius: 14px; }
+          .settings-panel-wrap { width: 100%; }
+        }
+        @media (max-width: 400px) {
+          .s-topup-grid { grid-template-columns: 1fr !important; }
+        }
       `}</style>
 
       <div>
         <DashboardHeader title="Settings" subtitle="Manage your account and plan" />
-        <div style={{ display: 'flex', padding: '28px 28px 48px', gap: 20, maxWidth: 1020 }}>
+        <div className="settings-wrap">
 
           {/* Side nav */}
-          <div style={{ width: 200, flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
+          <div className="settings-sidenav-wrap">
             {sections.map(s => (
               <button
                 key={s.id}
                 onClick={() => setActive(s.id)}
-                className={`snav ${active === s.id ? 'snav-active' : 'snav-inactive'}`}
+                className={`snav snav-desktop ${active === s.id ? 'snav-active' : 'snav-inactive'}`}
               >
-                <span style={{ fontSize: 17 }}>{s.icon}</span>
+                <span style={{ fontSize: 16 }}>{s.icon}</span>
                 {s.label}
               </button>
             ))}
-            <div style={{ marginTop: 16, borderTop: '1px solid #e8e4de', paddingTop: 12 }}>
+            <div className="settings-signout-desktop" style={{ marginTop: 16, borderTop: '1px solid #e8e4de', paddingTop: 12 }}>
               <button
                 onClick={handleSignOut}
                 disabled={signingOut}
@@ -270,7 +295,7 @@ export default function SettingsPage() {
           </div>
 
           {/* Panel */}
-          <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="settings-panel-wrap">
 
             {/* ── Profile ── */}
             {active === 'profile' && (
@@ -347,7 +372,7 @@ export default function SettingsPage() {
                 {/* Plan comparison */}
                 <div className="cbox">
                   <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: 16, fontWeight: 700, color: '#1c1917', marginBottom: 18 }}>Choose Your Plan</h3>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14 }}>
+                  <div className="s-plan-grid">
                     {PLANS.map(p => {
                       const isCurrent = p.id === plan;
                       return (
@@ -446,7 +471,7 @@ export default function SettingsPage() {
                     <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans, sans-serif', marginBottom: 16 }}>
                       Buy additional AI credits on top of your {currentPlan.name} plan quota.
                     </p>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
+                    <div className="s-topup-grid">
                       {[
                         { credits: 50,  price: '₹29',  label: '50 Credits' },
                         { credits: 150, price: '₹79',  label: '150 Credits', popular: true },

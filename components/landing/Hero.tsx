@@ -99,6 +99,26 @@ export default function Hero() {
         .bar-anim-3 { animation: barPulse 1.3s ease-in-out infinite; }
         .bar-anim-4 { animation: barPulse 1.9s ease-in-out infinite; }
         .bar-anim-5 { animation: barPulse 1.6s ease-in-out infinite; }
+
+        /* ── Responsive Hero ── */
+        .hero-cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 40px; }
+        .hero-proof-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 68px; }
+        .hero-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+        .hero-preview { max-width: 820px; margin: 0 auto; }
+
+        @media (max-width: 768px) {
+          .hero-btn-primary, .hero-btn-secondary {
+            width: 100%; justify-content: center; padding: 15px 24px; font-size: 15px;
+          }
+          .hero-cta-row { flex-direction: column; align-items: stretch; gap: 10px; }
+          .hero-proof-row { gap: 8px; }
+          .proof-pill { font-size: 12px !important; padding: 7px 12px !important; }
+          .hero-stats-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
+          .preview-float { animation: none; } /* save battery on mobile */
+        }
+        @media (max-width: 480px) {
+          .hero-preview { display: none; } /* hide complex preview on tiny screens */
+        }
       `}</style>
 
       <section
@@ -245,15 +265,7 @@ export default function Hero() {
 
           {/* CTAs */}
           <div className="anim-4">
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: 14,
-                justifyContent: 'center',
-                marginBottom: 40,
-              }}
-            >
+            <div className="hero-cta-row">
               <Link href="/auth/signup" className="hero-btn-primary">
                 Start Free — No credit card
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
@@ -268,15 +280,7 @@ export default function Hero() {
 
           {/* Social proof */}
           <div className="anim-5">
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: 10,
-                justifyContent: 'center',
-                marginBottom: 68,
-              }}
-            >
+            <div className="hero-proof-row">
               {[
                 { icon: '✓', text: 'Free to start — no card needed', color: '#16a34a' },
                 { icon: '⚡', text: 'Powered by Groq AI (llama-3.3-70b)', color: '#5b52e8' },
@@ -292,16 +296,10 @@ export default function Hero() {
 
           {/* Dashboard preview */}
           <div className="anim-6">
-            <div
-              className="preview-float"
+            <div className="preview-float hero-preview"
               style={{
-                background: '#faf7f4',
-                border: '1px solid #cdc8c0',
-                borderRadius: 22,
-                overflow: 'hidden',
-                boxShadow: '0 24px 70px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.07)',
-                maxWidth: 820,
-                margin: '0 auto',
+                background: '#faf7f4', border: '1px solid #cdc8c0', borderRadius: 22,
+                overflow: 'hidden', boxShadow: '0 24px 70px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.07)',
               }}
             >
               {/* Browser chrome */}
@@ -341,14 +339,7 @@ export default function Hero() {
               {/* Preview body */}
               <div style={{ padding: 24 }}>
                 {/* Stats */}
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(3, 1fr)',
-                    gap: 14,
-                    marginBottom: 20,
-                  }}
-                >
+                <div className="hero-stats-grid">
                   {[
                     { label: 'ATS Score', value: '87', unit: '/100', color: '#16a34a' },
                     { label: 'Resumes', value: '3', unit: 'created', color: '#5b52e8' },
