@@ -87,7 +87,7 @@ export default function LoginPage() {
         provider: 'google',
         options: {
           redirectTo: getRedirectUrl(),
-          queryParams: { access_type: 'offline', prompt: 'consent' },
+          scopes: 'email profile',
         },
       });
       if (error) throw error;
