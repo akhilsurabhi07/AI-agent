@@ -4,11 +4,27 @@ import { supabase } from '@/lib/supabase';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // POST /api/payment/create-subscription
-// NOTE: Razorpay Subscriptions require a separate approval process.
-// We use one-time orders for Pro/Premium instead — simpler and more reliable.
-// This route now creates a standard Razorpay ORDER (not subscription) for
-// Pro and Premium plans. The webhook handles plan activation.
+// Creates a Razorpay Order for Pro or Premium plans.
+// (Standard orders — no subscription feature required)
 // ─────────────────────────────────────────────────────────────────────────────
+
+function extractError(err: unknown): string {
+  if (err instanceof Error) return err.message;
+  // Razorpay SDK throws plain objects like { error: { description: '...' } }
+  if (err && typeof err === 'object') {
+    const e = err as Record<string, unknown>;
+    // Razorpay error format
+    if (e.error && typeof e.error === 'object') {
+      const re = e.error as Record<string, unknown>;
+      return (re.description as string) || (re.reason as string) || JSON.stringify(e.error);
+    }
+    if (e.description) return e.description as string;
+    if (e.message)     return e.message as string;
+    return JSON.stringify(err);
+  }
+  return String(err);
+}
+
 export async function POST(req: NextRequest) {
   try {
     // ── Auth ──────────────────────────────────────────────────────────────────
@@ -19,24 +35,30 @@ export async function POST(req: NextRequest) {
     if (authErr || !user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     // ── Validate ──────────────────────────────────────────────────────────────
-    const body = await req.json() as { plan: string };
-    const { plan } = body;
+    let body: { plan: string };
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+    }
 
+    const { plan } = body;
     if (!['pro', 'premium'].includes(plan)) {
-      return NextResponse.json({ error: 'Invalid plan' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid plan — must be pro or premium' }, { status: 400 });
     }
 
     // ── Determine amount ──────────────────────────────────────────────────────
     const amountINR = getPlanPrice(plan);
-    if (!amountINR) {
-      return NextResponse.json({ error: 'Could not determine price' }, { status: 400 });
+    if (!amountINR || amountINR <= 0) {
+      return NextResponse.json({ error: `Price not found for plan: ${plan}` }, { status: 400 });
     }
 
-    // ── Create standard Razorpay Order ────────────────────────────────────────
-    // Notes are forwarded in every webhook event — the webhook uses them
-    // to apply the plan upgrade even if the browser closes before verify runs.
+    const amountPaise = toPaise(amountINR);
+    console.log(`[CreateOrder] plan=${plan} amount=${amountINR} INR (${amountPaise} paise) user=${user.id}`);
+
+    // ── Create Razorpay Order ─────────────────────────────────────────────────
     const order = await razorpay.orders.create({
-      amount:   toPaise(amountINR),
+      amount:   amountPaise,
       currency: 'INR',
       receipt:  `plan_${plan}_${user.id.slice(0, 8)}_${Date.now()}`,
       notes: {
@@ -47,18 +69,20 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    console.log(`[CreateOrder] created orderId=${order.id}`);
+
     return NextResponse.json({
       orderId:  order.id,
-      amount:   order.amount,   // paise — returned as-is to the client
+      amount:   order.amount,
       currency: order.currency,
       keyId:    process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
     });
 
   } catch (err: unknown) {
-    console.error('[CreateSubscription/Order]', err);
-    const message = err instanceof Error ? err.message : 'Unknown error';
+    const msg = extractError(err);
+    console.error('[CreateOrder] Razorpay error:', msg, err);
     return NextResponse.json(
-      { error: `Failed to create payment: ${message}` },
+      { error: msg || 'Failed to create payment order' },
       { status: 500 }
     );
   }
