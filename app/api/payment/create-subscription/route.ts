@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { razorpay, getOrCreatePlanId } from '@/lib/razorpay';
-import { supabase, createAdminClient } from '@/lib/supabase';
+import { razorpay, getPlanPrice, toPaise } from '@/lib/razorpay';
+import { supabase } from '@/lib/supabase';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // POST /api/payment/create-subscription
-// Creates a Razorpay Subscription for Pro or Premium plans.
-// Subscriptions auto-renew monthly — Razorpay charges the user's payment
-// method on the same day each month without any action from the user.
+// NOTE: Razorpay Subscriptions require a separate approval process.
+// We use one-time orders for Pro/Premium instead — simpler and more reliable.
+// This route now creates a standard Razorpay ORDER (not subscription) for
+// Pro and Premium plans. The webhook handles plan activation.
 // ─────────────────────────────────────────────────────────────────────────────
 export async function POST(req: NextRequest) {
   try {
@@ -22,37 +23,43 @@ export async function POST(req: NextRequest) {
     const { plan } = body;
 
     if (!['pro', 'premium'].includes(plan)) {
-      return NextResponse.json({ error: 'Subscriptions are only for pro or premium plans' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid plan' }, { status: 400 });
     }
 
-    const admin = createAdminClient();
+    // ── Determine amount ──────────────────────────────────────────────────────
+    const amountINR = getPlanPrice(plan);
+    if (!amountINR) {
+      return NextResponse.json({ error: 'Could not determine price' }, { status: 400 });
+    }
 
-    // ── Get or create Razorpay Plan ───────────────────────────────────────────
-    // Plans are reused across all subscribers — only created once per plan tier.
-    const planId = await getOrCreatePlanId(plan as 'pro' | 'premium', admin);
-
-    // ── Create Subscription ───────────────────────────────────────────────────
-    // total_count = 1200 (100 years) makes it effectively indefinite.
-    // The user can cancel anytime from Razorpay or from our settings page.
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const subscription = await (razorpay as any).subscriptions.create({
-      plan_id:         planId,
-      total_count:     120,   // 10 years — max Razorpay allows without exceeding end_time limit
-      quantity:        1,
-      customer_notify: 1,
+    // ── Create standard Razorpay Order ────────────────────────────────────────
+    // Notes are forwarded in every webhook event — the webhook uses them
+    // to apply the plan upgrade even if the browser closes before verify runs.
+    const order = await razorpay.orders.create({
+      amount:   toPaise(amountINR),
+      currency: 'INR',
+      receipt:  `plan_${plan}_${user.id.slice(0, 8)}_${Date.now()}`,
       notes: {
         userId:    user.id,
         userEmail: user.email ?? '',
         plan,
+        credits:   '',
       },
     });
 
     return NextResponse.json({
-      subscriptionId: subscription.id,
-      keyId:          process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+      orderId:  order.id,
+      amount:   order.amount,   // paise — returned as-is to the client
+      currency: order.currency,
+      keyId:    process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
     });
-  } catch (err) {
-    console.error('[CreateSubscription]', err);
-    return NextResponse.json({ error: 'Failed to create subscription' }, { status: 500 });
+
+  } catch (err: unknown) {
+    console.error('[CreateSubscription/Order]', err);
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    return NextResponse.json(
+      { error: `Failed to create payment: ${message}` },
+      { status: 500 }
+    );
   }
 }

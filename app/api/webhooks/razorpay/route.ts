@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
   const admin = createAdminClient();
 
   // ── payment.captured ──────────────────────────────────────────────────────
-  // Fired for one-time payments (topup). Subscriptions use subscription.charged instead.
+  // Fired for ALL one-time payments (pro, premium, topup).
   if (event === 'payment.captured') {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const paymentEntity: any = payload.payload?.payment?.entity ?? {};
@@ -52,13 +52,14 @@ export async function POST(req: NextRequest) {
     const payId   = paymentEntity.id       as string | undefined;
     const amount  = paymentEntity.amount   as number | undefined;
 
-    // Skip if this is a subscription payment (handled by subscription.charged)
-    if (!userId || !plan || plan === 'pro' || plan === 'premium') {
+    if (!userId || !plan) {
+      console.warn('[Webhook] payment.captured — missing userId/plan, skipping');
       return NextResponse.json({ ok: true });
     }
 
     console.log(`[Webhook] payment.captured — user=${userId} plan=${plan} credits=${credits}`);
 
+    // Record payment
     if (orderId && payId) {
       try {
         await admin.from('payments').upsert({
@@ -87,8 +88,24 @@ export async function POST(req: NextRequest) {
         await admin.from('profiles')
           .update({ ai_credits_limit: (profile?.ai_credits_limit ?? 10) + credits })
           .eq('id', userId);
+        console.log(`[Webhook] topup ${credits} credits added for user=${userId}`);
       } catch (e: unknown) {
         console.error('[Webhook] credits update:', e instanceof Error ? e.message : e);
+      }
+    }
+
+    // Apply Pro or Premium plan upgrade
+    if (plan === 'pro' || plan === 'premium') {
+      try {
+        await admin.from('profiles').upsert({
+          id:               userId,
+          plan,
+          ai_credits_used:  0,
+          ai_credits_limit: PLAN_LIMITS[plan] ?? 100,
+        }, { onConflict: 'id' });
+        console.log(`[Webhook] plan upgraded to ${plan} for user=${userId}`);
+      } catch (e: unknown) {
+        console.error('[Webhook] plan upgrade:', e instanceof Error ? e.message : e);
       }
     }
   }

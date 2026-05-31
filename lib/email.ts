@@ -9,7 +9,7 @@ function getResend() {
 }
 
 const FROM = 'ResumeAI <onboarding@resend.dev>';
-const SITE = 'https://resume-ai-drab-sigma.vercel.app';
+const SITE = process.env.NEXT_PUBLIC_APP_URL ?? 'https://resumeai-ivory-beta.vercel.app';
 
 export async function sendPaymentSuccessEmail(params: {
   to:     string;

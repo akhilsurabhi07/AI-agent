@@ -127,62 +127,62 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
 
       const authHeader = { Authorization: `Bearer ${session.access_token}` };
 
-      // ── SUBSCRIPTION FLOW (pro / premium) ──────────────────────────────────
+      // ── PLAN PAYMENT FLOW (pro / premium) — uses Razorpay Orders ─────────────
+      // NOTE: Subscriptions require special Razorpay approval.
+      // We use one-time orders for plans too — webhook activates the plan.
       if (isSubscription) {
-        const subRes = await fetch('/api/payment/create-subscription', {
+        const planRes = await fetch('/api/payment/create-subscription', {
           method:  'POST',
           headers: { 'Content-Type': 'application/json', ...authHeader },
           body:    JSON.stringify({ plan }),
         });
 
-        if (!subRes.ok) {
-          const { error: msg } = await subRes.json();
-          throw new Error(msg || 'Could not create subscription.');
+        if (!planRes.ok) {
+          const body = await planRes.json().catch(() => ({}));
+          throw new Error(body.error || 'Could not initiate payment. Please try again.');
         }
 
-        const { subscriptionId, keyId } = await subRes.json();
+        const { orderId, amount: orderAmount, currency, keyId } = await planRes.json();
 
         const rzp = new window.Razorpay({
-          key:             keyId,
-          subscription_id: subscriptionId,
-          name:            'ResumeAI',
-          description:     `${planName} Plan — ₹${price}/month, auto-renews`,
+          key:         keyId,
+          amount:      orderAmount,
+          currency,
+          order_id:    orderId,
+          name:        'ResumeAI',
+          description: `${planName} Plan — ₹${price}`,
           prefill: {
             email: session.user.email ?? '',
             name:  profile?.name ?? '',
           },
-          theme:  { color: planColor },
+          theme: { color: planColor },
           modal: {
-            ondismiss: () => {
-              // User closed Razorpay without paying — go back to idle
-              setStep('idle');
-            },
+            ondismiss: () => setStep('idle'),
             confirm_close: true,
-            escape:        false,
+            escape: false,
           },
-          handler: async (response: RazorpaySubscriptionResponse) => {
+          handler: async (response: RazorpayOrderResponse) => {
             try {
-              // Re-fetch session — the original token may have expired while
-              // the user was going through the Razorpay payment UI.
               const { data: { session: freshSession } } = await supabase.auth.getSession();
               const freshHeader = freshSession
                 ? { Authorization: `Bearer ${freshSession.access_token}` }
                 : authHeader;
 
-              const verifyRes = await fetch('/api/payment/verify-subscription', {
+              const verifyRes = await fetch('/api/payment/verify', {
                 method:  'POST',
                 headers: { 'Content-Type': 'application/json', ...freshHeader },
                 body:    JSON.stringify({
-                  razorpay_payment_id:      response.razorpay_payment_id,
-                  razorpay_subscription_id: response.razorpay_subscription_id,
-                  razorpay_signature:       response.razorpay_signature,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_order_id:   response.razorpay_order_id,
+                  razorpay_signature:  response.razorpay_signature,
                   plan,
+                  amount: orderAmount,
                 }),
               });
 
               if (!verifyRes.ok) {
                 const { error: msg } = await verifyRes.json();
-                throw new Error(msg || 'Subscription verification failed.');
+                throw new Error(msg || 'Payment verification failed.');
               }
 
               const { message } = await verifyRes.json();
