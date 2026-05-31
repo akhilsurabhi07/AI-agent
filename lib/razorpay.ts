@@ -2,11 +2,30 @@ import Razorpay from 'razorpay';
 import crypto from 'crypto';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Razorpay server-side instance (Node.js only — never imported in browser code)
+// Razorpay server-side lazy singleton
+// Instantiated only on first use (not at module load / build time)
+// so the build doesn't crash when env vars are absent during static generation.
 // ─────────────────────────────────────────────────────────────────────────────
-export const razorpay = new Razorpay({
-  key_id:     process.env.RAZORPAY_KEY_ID!,
-  key_secret: process.env.RAZORPAY_KEY_SECRET!,
+let _razorpay: Razorpay | null = null;
+
+export function getRazorpay(): Razorpay {
+  if (!_razorpay) {
+    const keyId     = process.env.RAZORPAY_KEY_ID;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+    if (!keyId || !keySecret) {
+      throw new Error('RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET must be set');
+    }
+    _razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
+  }
+  return _razorpay;
+}
+
+// Backwards-compatible proxy so existing `razorpay.orders.create(...)` calls
+// still work without changing every import site.
+export const razorpay = new Proxy({} as Razorpay, {
+  get(_target, prop) {
+    return (getRazorpay() as unknown as Record<string | symbol, unknown>)[prop];
+  },
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
