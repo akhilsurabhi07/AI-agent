@@ -228,7 +228,7 @@ export default function Sidebar() {
           background: rgba(0,0,0,0.45); z-index: 55;
           opacity: 0; transition: opacity 0.28s ease;
         }
-        .sb-backdrop.open { opacity: 1; }
+        .sb-backdrop.open { display: block; opacity: 1; }
 
         /* ── Hamburger ── */
         .sb-ham {
@@ -243,7 +243,6 @@ export default function Sidebar() {
           .sb-desktop-wrap { display: none; }
           .sb-topbar        { display: flex; }
           .sb-drawer-wrap   { display: flex; }
-          .sb-backdrop      { display: block; }
         }
       `}</style>
 
