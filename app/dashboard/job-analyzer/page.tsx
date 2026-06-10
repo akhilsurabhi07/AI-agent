@@ -99,22 +99,49 @@ const STEPS = [
 export default function JobAnalyzerPage() {
   const [isPro, setIsPro] = useState(false);
   const [loading, setLoading] = useState(true);
+  
+  // Wishlist state
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [msg, setMsg] = useState('');
 
   useEffect(() => {
     const check = async () => {
       try {
         const { data: { session } } = await supabase.auth.getSession();
         if (!session) { setLoading(false); return; }
+        
+        // Prefill email
+        setEmail(session.user.email ?? '');
+
         const res = await fetch('/api/credits', {
           headers: { Authorization: `Bearer ${session.access_token}` },
         });
         const data = await res.json();
-        if (data.plan === 'premium') setIsPro(true);
+        if (data.plan === 'pro' || data.plan === 'premium') setIsPro(true);
       } catch {}
       finally { setLoading(false); }
     };
     check();
   }, []);
+
+  const handleJoinWishlist = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitting(true);
+    setMsg('');
+    try {
+      const { error } = await supabase.from('wishlist').insert({ email: email.trim(), feature: 'chrome_extension' });
+      if (error) throw error;
+      setSubmitted(true);
+      setMsg('🎉 Successfully joined the Chrome Extension Wishlist!');
+    } catch (err) {
+      setMsg('❌ Failed to join. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -206,6 +233,44 @@ export default function JobAnalyzerPage() {
           border-radius:9px; font-size:12px; font-weight:700;
           text-decoration:none; font-family:'DM Sans',sans-serif; transition:all 0.18s;
         }
+        .wishlist-form {
+          display: flex;
+          gap: 10px;
+          max-width: 480px;
+          margin-top: 16px;
+        }
+        .wishlist-input {
+          flex: 1;
+          padding: 12px 16px;
+          border-radius: 12px;
+          border: 1.5px solid rgba(255,255,255,0.2);
+          background: rgba(255,255,255,0.08);
+          color: white;
+          font-size: 14px;
+          outline: none;
+          font-family: 'DM Sans', sans-serif;
+          transition: all 0.2s;
+        }
+        .wishlist-input:focus {
+          border-color: #a78bfa;
+          background: rgba(255,255,255,0.12);
+        }
+        .wishlist-submit {
+          padding: 12px 24px;
+          border-radius: 12px;
+          border: none;
+          background: white;
+          color: #5b52e8;
+          font-weight: 700;
+          font-size: 14px;
+          cursor: pointer;
+          font-family: 'DM Sans', sans-serif;
+          transition: all 0.2s;
+        }
+        .wishlist-submit:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(255,255,255,0.2);
+        }
       `}</style>
 
       <div style={{ background: '#efece7', minHeight: '100vh' }}>
@@ -228,20 +293,33 @@ export default function JobAnalyzerPage() {
               <h2 style={{ fontFamily: 'Syne,sans-serif', fontSize: 28, fontWeight: 800, color: 'white', margin: '0 0 10px', letterSpacing: '-0.02em' }}>
                 ResumeAI Chrome Extension
               </h2>
-              <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.65)', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.65, margin: '0 0 20px', maxWidth: 520 }}>
-                Install the extension, open any job platform, click the icon — and your entire profile is extracted, structured, and ready to import into your resume builder instantly.
+              <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.65)', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.65, margin: '0 0 16px', maxWidth: 520 }}>
+                Instantly scan your LinkedIn, Naukri, Foundit, and other profiles with one click — and get your full resume content extracted and ready to edit.
               </p>
-              <a
-                href="mailto:harshavarun872@gmail.com?subject=Chrome Extension Waitlist"
-                className="install-btn"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" /><path d="M0 0h24v24H0z" fill="none" /></svg>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="10" stroke="white" strokeWidth="1.5" />
-                  <path d="M12 8l4 4-4 4M8 12h7.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                Coming Soon — Join Waitlist
-              </a>
+
+              {/* Wishlist form */}
+              <div style={{ marginTop: 24 }}>
+                <span style={{ fontSize: 12, fontWeight: 700, color: '#a78bfa', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: 8 }}>🚀 Chrome Extension — Coming Soon</span>
+                {submitted ? (
+                  <div style={{ color: '#4ade80', fontWeight: 600, fontSize: 14 }}>{msg}</div>
+                ) : (
+                  <form onSubmit={handleJoinWishlist} className="wishlist-form">
+                    <input
+                      type="email"
+                      required
+                      placeholder="Enter email to join wishlist"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="wishlist-input"
+                    />
+                    <button type="submit" disabled={submitting} className="wishlist-submit">
+                      {submitting ? 'Joining...' : 'Join Wishlist'}
+                    </button>
+                  </form>
+                )}
+                {!submitted && msg && <p style={{ fontSize: 12, color: '#ef4444', marginTop: 6, margin: '6px 0 0' }}>{msg}</p>}
+              </div>
+
             </div>
             <div style={{ position: 'relative', zIndex: 1, display: 'flex', gap: 12, flexShrink: 0 }}>
               {[
@@ -329,12 +407,27 @@ export default function JobAnalyzerPage() {
 
           {/* ── Bottom CTA ── */}
           <div style={{ textAlign: 'center', padding: '8px 0 16px', animation: 'fadeUp 0.4s ease 0.25s both', opacity: 0 }}>
-            <a
-              href="mailto:harshavarun872@gmail.com?subject=Chrome Extension Waitlist"
-              className="install-btn"
-            >
-              🧩 Coming Soon — Join the Waitlist
-            </a>
+            {submitted ? (
+              <div style={{ color: '#5b52e8', fontWeight: 700, fontSize: 15 }}>{msg}</div>
+            ) : (
+              <form onSubmit={handleJoinWishlist} style={{ display: 'inline-flex', gap: 10, width: '100%', maxWidth: 440, justifyContent: 'center' }}>
+                <input
+                  type="email"
+                  required
+                  placeholder="Enter email to join waitlist"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  style={{
+                    padding: '12px 16px', borderRadius: 12, border: '1.5px solid #cdc8c0',
+                    background: 'white', color: '#1c1917', fontSize: 14, outline: 'none', boxSizing: 'border-box',
+                    flex: 1
+                  }}
+                />
+                <button type="submit" disabled={submitting} className="install-btn" style={{ padding: '12px 24px', fontSize: 14, boxShadow: 'none' }}>
+                  {submitting ? 'Joining...' : 'Join Waitlist'}
+                </button>
+              </form>
+            )}
             <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', marginTop: 12 }}>
               Extension launching soon for Chrome, Brave, Edge, and all Chromium browsers
             </p>
