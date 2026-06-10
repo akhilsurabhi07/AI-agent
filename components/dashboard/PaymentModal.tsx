@@ -157,9 +157,10 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
           },
           theme: { color: planColor },
           modal: {
-            ondismiss: () => setStep('idle'),
+            ondismiss: () => { setStep('idle'); setError(''); },
             confirm_close: true,
             escape: false,
+            animation: true,
           },
           handler: async (response: RazorpayOrderResponse) => {
             try {
@@ -231,9 +232,10 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
         },
         theme:  { color: planColor },
         modal: {
-          ondismiss:     () => setStep('idle'),
+          ondismiss:     () => { setStep('idle'); setError(''); },
           confirm_close: true,
           escape:        false,
+          animation:     true,
         },
         handler: async (response: RazorpayOrderResponse) => {
           try {
