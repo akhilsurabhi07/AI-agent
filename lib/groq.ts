@@ -239,6 +239,52 @@ export async function rewriteBullet(bullet: string, role: string): Promise<strin
   return c.choices[0]?.message?.content?.trim() ?? bullet;
 }
 
+// ─── Cold Email Generation ───────────────────────────────────────────────────
+export async function generateColdEmail(
+  hrName: string,
+  companyName: string,
+  domain: string,
+  experience: string,
+  tone: string,
+  highlightProject: string,
+): Promise<string> {
+  const prompt = `Write a highly personalized, response-optimized cold email to a recruiter/HR.
+
+Recipients Details:
+- Name: ${hrName}
+- Company: ${companyName}
+
+Sender Profile:
+- Target Domain/Field: ${domain}
+- Experience Level: ${experience}
+- Key project or skill to highlight: ${highlightProject ? highlightProject : 'Technical proficiency and problem-solving skills'}
+- Desired Email Tone: ${tone} (e.g. Professional, Creative, Confident, Direct)
+
+Rules:
+1. Write a short, catchy, clickable subject line.
+2. Keep the email body extremely concise (under 120 words). Recruiters scan emails in seconds.
+3. Use placeholder tags like [Your Name] for the sender.
+4. Focus on how the sender can solve problems or add value to ${companyName}.
+5. End with a clear call-to-action (e.g., "Would you be open to a brief chat next week?").
+6. Return ONLY the final email content with Subject and Body. Do NOT wrap it in JSON, do NOT use markdown code blocks, do NOT add any intro/outro comments.`;
+
+  const c = await groq.chat.completions.create({
+    model: MODEL,
+    messages: [
+      {
+        role: 'system',
+        content: 'You are an expert career strategist and copywriter specializing in cold emails that get responses. Return only the final email text with Subject and Body.',
+      },
+      { role: 'user', content: prompt },
+    ],
+    temperature: 0.6,
+    max_tokens: 600,
+  });
+
+  return c.choices[0]?.message?.content?.trim() ?? '';
+}
+
+
 // ─── Chat ─────────────────────────────────────────────────────────────────────
 export interface ChatMessage { role: 'system' | 'user' | 'assistant'; content: string; }
 

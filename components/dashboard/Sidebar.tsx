@@ -13,6 +13,8 @@ const nav = [
   { icon: '🤖', label: 'Job Agent',      href: '/dashboard/agent',        badge: 'NEW' },
   { icon: '💬', label: 'AI Assistant',   href: '/dashboard/ai-assistant', pro: true },
   { icon: '🧩', label: 'Chrome Ext.',    href: '/dashboard/job-analyzer', pro: true },
+  { icon: '👥', label: 'HR Database',    href: '/dashboard/hr-database',  pro: true },
+  { icon: '📁', label: 'BTech Projects',  href: '/dashboard/btech-projects', pro: true },
   { icon: '⚙',  label: 'Settings',      href: '/dashboard/settings' },
 ];
 
