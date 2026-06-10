@@ -188,6 +188,41 @@ export default function AgentPage() {
         .mode-btn.on { background:#5b52e8; color:white; border-color:#5b52e8; }
         textarea { width:100%; padding:14px; border-radius:12px; border:1.5px solid #e0dbd3; background:#faf7f4; color:#1c1917; font-size:13px; outline:none; resize:vertical; font-family:'DM Sans',sans-serif; line-height:1.65; box-sizing:border-box; transition:border-color 0.2s; }
         textarea:focus { border-color:#5b52e8; box-shadow:0 0 0 3px rgba(91,82,232,0.08); }
+
+        /* ── Responsive layout for Job Agent ── */
+        .agent-container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 28px;
+          box-sizing: border-box;
+        }
+        .agent-main-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 24px;
+          align-items: flex-start;
+        }
+        @media (min-width: 993px) {
+          .agent-main-grid.has-result {
+            grid-template-columns: 340px 1fr;
+          }
+        }
+        @media (max-width: 768px) {
+          .agent-container {
+            padding: 16px 12px;
+          }
+        }
+
+        .agent-jobs-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+        @media (max-width: 768px) {
+          .agent-jobs-grid {
+            grid-template-columns: 1fr;
+          }
+        }
       `}</style>
 
       <div style={{ background: '#efece7', minHeight: '100vh' }}>
@@ -195,8 +230,8 @@ export default function AgentPage() {
           title="Job Search Agent 🤖"
           subtitle="AI agent that finds your best-fit jobs, writes cover letters & builds your strategy"
         />
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '28px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: result ? '340px 1fr' : '1fr', gap: 24, transition: 'all 0.4s' }}>
+        <div className="agent-container">
+          <div className={`agent-main-grid ${result ? 'has-result' : ''}`} style={{ transition: 'all 0.4s' }}>
 
             {/* Input Panel */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -286,7 +321,7 @@ export default function AgentPage() {
 
                 {/* Jobs Tab */}
                 {tab === 'jobs' && (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16 }}>
+                  <div className="agent-jobs-grid">
                     {result.jobs.map((job, i) => <JobCard key={i} job={job} onCopy={handleCoverJob} />)}
                   </div>
                 )}

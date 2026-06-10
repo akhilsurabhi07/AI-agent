@@ -22,6 +22,18 @@ export default function ResumesPage() {
           border-radius: 18px; text-decoration: none; transition: all 0.22s ease; min-height: 240px;
         }
         .new-card:hover { border-color: #5b52e8; background: #f0eeff; transform: translateY(-3px); }
+
+        .resumes-layout-container {
+          padding: 28px 28px 48px;
+          max-width: 1100px;
+          margin: 0 auto;
+          box-sizing: border-box;
+        }
+        @media (max-width: 768px) {
+          .resumes-layout-container {
+            padding: 16px 16px 48px;
+          }
+        }
       `}</style>
 
       <div>
@@ -30,7 +42,7 @@ export default function ResumesPage() {
           subtitle={`${mockResumes.length} resumes`}
           action={{ label: 'New Resume', href: '/dashboard/resume-builder' }}
         />
-        <div style={{ padding: '28px 28px 48px', maxWidth: 1100 }}>
+        <div className="resumes-layout-container">
           {/* Toolbar */}
           <div style={{ display: 'flex', gap: 12, marginBottom: 24 }}>
             <div style={{ flex: 1, position: 'relative' }}>
@@ -49,7 +61,7 @@ export default function ResumesPage() {
           </div>
 
           {/* Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+          <div className="grid-3">
             {mockResumes.map(r => <ResumeCard key={r.id} resume={r} />)}
             <Link href="/dashboard/resume-builder" className="new-card">
               <div style={{ width: 48, height: 48, borderRadius: 14, background: 'rgba(91,82,232,0.08)', border: '1px solid rgba(91,82,232,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

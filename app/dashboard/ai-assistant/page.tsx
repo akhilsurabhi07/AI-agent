@@ -189,6 +189,41 @@ export default function AIAssistantPage() {
         .qp-btn:hover { background:#efece7; border-color:#a8a29e; color:#1c1917; }
         .sb-btn { display:block; width:100%; text-align:left; padding:12px 14px; border-radius:12px; background:#fff; border:1px solid #cdc8c0; color:#57534e; font-size:13px; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; margin-bottom:8px; }
         .sb-btn:hover { background:#efece7; border-color:#a8a29e; color:#1c1917; }
+
+        .chat-messages-container {
+          flex: 1;
+          overflow-y: auto;
+          padding: 32px;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+        }
+        .chat-input-area {
+          padding: 20px 32px 28px;
+          background: #faf7f4;
+          border-top: 1px solid #cdc8c0;
+          box-shadow: 0 -2px 10px rgba(0,0,0,0.02);
+        }
+        .chat-sidebar {
+          width: 280px;
+          border-left: 1px solid #cdc8c0;
+          background: #faf7f4;
+          padding: 24px;
+          overflow-y: auto;
+          box-sizing: border-box;
+        }
+        @media (max-width: 768px) {
+          .chat-messages-container {
+            padding: 16px;
+            gap: 16px;
+          }
+          .chat-input-area {
+            padding: 14px 16px;
+          }
+          .chat-sidebar {
+            display: none !important;
+          }
+        }
       `}</style>
 
       <div
@@ -212,16 +247,7 @@ export default function AIAssistantPage() {
             }}
           >
             {/* Messages */}
-            <div
-              style={{
-                flex: 1,
-                overflowY: "auto",
-                padding: "32px",
-                display: "flex",
-                flexDirection: "column",
-                gap: 24,
-              }}
-            >
+            <div className="chat-messages-container">
               {messages.map((m) => (
                 <div
                   key={m.id}
@@ -336,14 +362,7 @@ export default function AIAssistantPage() {
             </div>
 
             {/* Input Area */}
-            <div
-              style={{
-                padding: "20px 32px 28px",
-                background: "#faf7f4",
-                borderTop: "1px solid #cdc8c0",
-                boxShadow: "0 -2px 10px rgba(0,0,0,0.02)",
-              }}
-            >
+            <div className="chat-input-area">
               {/* Prompts */}
               <div
                 style={{
@@ -431,15 +450,7 @@ export default function AIAssistantPage() {
           </div>
 
           {/* Right Sidebar */}
-          <div
-            style={{
-              width: 280,
-              borderLeft: "1px solid #cdc8c0",
-              background: "#faf7f4",
-              padding: "24px",
-              overflowY: "auto",
-            }}
-          >
+          <div className="chat-sidebar">
             <div style={{ marginBottom: 32 }}>
               <p
                 style={{

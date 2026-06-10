@@ -23,22 +23,67 @@ export default function DashboardHeader({ title, subtitle, action, plan }: Props
           background: #5b52e8; color: white; font-size: 14px; font-weight: 600;
           text-decoration: none; font-family: 'DM Sans', sans-serif;
           box-shadow: 0 2px 10px rgba(91,82,232,0.28); transition: all 0.2s;
+          white-space: nowrap;
         }
         .dh-action:hover { background: #4f47d0; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(91,82,232,0.36); }
-        .dh-bell { width: 36px; height: 36px; border-radius: 10px; background: #faf7f4; border: 1px solid #cdc8c0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #57534e; transition: all 0.2s; }
+        .dh-bell { width: 36px; height: 36px; border-radius: 10px; background: #faf7f4; border: 1px solid #cdc8c0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #57534e; transition: all 0.2s; flex-shrink: 0; }
         .dh-bell:hover { border-color: #a8a29e; }
+
+        .dh-container {
+          position: sticky; top: 0; z-index: 30;
+          display: flex; align-items: center; justify-content: space-between;
+          padding: 0 28px; height: 68px;
+          background: rgba(250,247,244,0.97);
+          backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+          border-bottom: 1px solid #cdc8c0;
+          box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+          box-sizing: border-box;
+          width: 100%;
+        }
+        .dh-search {
+          display: flex; align-items: center; gap: 8px;
+          padding: 9px 16px; border-radius: 10px;
+          background: #faf7f4; border: 1px solid #cdc8c0;
+          color: #a8a29e; font-size: 13px; font-family: 'DM Sans', sans-serif;
+          width: 200px; box-sizing: border-box;
+        }
+        .dh-right-wrap {
+          display: flex; align-items: center; gap: 12px;
+        }
+        .dh-title-wrap {
+          min-width: 0; flex: 1; margin-right: 8px;
+        }
+        
+        @media (max-width: 768px) {
+          .dh-container {
+            padding: 0 16px;
+          }
+          .dh-search {
+            display: none !important;
+          }
+          .dh-container h1 {
+            font-size: 16px !important;
+          }
+          .dh-container p {
+            font-size: 11px !important;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 160px;
+          }
+          .dh-right-wrap {
+            gap: 8px;
+          }
+          .dh-action {
+            padding: 8px 14px;
+            font-size: 12px;
+            border-radius: 8px;
+          }
+        }
       `}</style>
 
-      <header style={{
-        position: 'sticky', top: 0, zIndex: 30,
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '0 28px', height: 68,
-        background: 'rgba(250,247,244,0.97)',
-        backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)',
-        borderBottom: '1px solid #cdc8c0',
-        boxShadow: '0 1px 6px rgba(0,0,0,0.05)',
-      }}>
-        <div>
+      <header className="dh-container">
+        <div className="dh-title-wrap">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <h1 style={{ fontFamily: 'Syne, sans-serif', fontSize: 20, fontWeight: 700, color: '#1c1917', margin: 0, lineHeight: 1.2 }}>
               {title}
@@ -49,6 +94,7 @@ export default function DashboardHeader({ title, subtitle, action, plan }: Props
                 background: planBg, color: planColor,
                 border: `1px solid ${planColor}44`,
                 fontFamily: 'DM Sans, sans-serif', letterSpacing: '0.04em',
+                whiteSpace: 'nowrap',
               }}>
                 {planLabel}
               </span>
@@ -61,14 +107,9 @@ export default function DashboardHeader({ title, subtitle, action, plan }: Props
           )}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div className="dh-right-wrap">
           {/* Search */}
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: 8,
-            padding: '9px 16px', borderRadius: 10,
-            background: '#faf7f4', border: '1px solid #cdc8c0',
-            color: '#a8a29e', fontSize: 13, fontFamily: 'DM Sans, sans-serif', width: 200,
-          }}>
+          <div className="dh-search">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a8a29e" strokeWidth="2">
               <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
             </svg>

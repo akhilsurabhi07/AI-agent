@@ -172,7 +172,7 @@ export default function JobAnalyzerPage() {
               Instantly scan your LinkedIn, Naukri, Foundit, and other profiles with one click — and get your full resume content extracted and ready to edit.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 28, textAlign: 'left' }}>
+            <div className="analyzer-features-grid" style={{ marginBottom: 28, textAlign: 'left' }}>
               {[
                 '✅ Scan LinkedIn profiles',
                 '✅ Scan Naukri resumes',
@@ -346,6 +346,25 @@ export default function JobAnalyzerPage() {
             width: 100%;
           }
         }
+
+        .analyzer-features-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .analyzer-tips-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        @media (max-width: 640px) {
+          .analyzer-features-grid {
+            grid-template-columns: 1fr;
+          }
+          .analyzer-tips-grid {
+            grid-template-columns: 1fr;
+          }
+        }
       `}</style>
 
       <div style={{ background: '#efece7', minHeight: '100vh' }}>
@@ -463,7 +482,7 @@ export default function JobAnalyzerPage() {
           {/* ── Usage tips ── */}
           <div style={{ background: 'white', border: '1px solid #e0dbd3', borderRadius: 18, padding: '24px 28px', animation: 'fadeUp 0.4s ease 0.20s both', opacity: 0 }}>
             <p style={{ fontSize: 14, fontWeight: 700, color: '#1c1917', fontFamily: 'Syne,sans-serif', margin: '0 0 16px' }}>💡 Tips for best results</p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div className="analyzer-tips-grid">
               {[
                 'Make sure you are logged in to the platform before scanning',
                 'On LinkedIn, go to your own profile page — not the job listings',

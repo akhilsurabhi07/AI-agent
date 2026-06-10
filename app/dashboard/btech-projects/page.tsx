@@ -45,7 +45,7 @@ export default function BTechProjectsPage() {
   ];
 
   return (
-    <div style={{ padding: '32px 24px 60px', background: '#efece7', height: '100vh', overflow: 'hidden', position: 'relative', fontFamily: 'DM Sans, sans-serif', boxSizing: 'border-box' }}>
+    <div style={{ padding: '32px 24px 80px', background: '#efece7', minHeight: '100vh', position: 'relative', fontFamily: 'DM Sans, sans-serif', boxSizing: 'border-box' }}>
       
       {/* Header (unblurred) */}
       <div style={{ maxWidth: 1040, margin: '0 auto 32px' }}>
@@ -89,7 +89,11 @@ export default function BTechProjectsPage() {
       </div>
 
       {/* Wishlist Overlay Card */}
-      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, zIndex: 10 }}>
+      <div style={{
+        position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        padding: '40px 16px', zIndex: 10, background: 'rgba(239, 236, 231, 0.3)', backdropFilter: 'blur(4px)',
+        overflowY: 'auto'
+      }}>
         <div style={{
           background: 'rgba(250, 247, 244, 0.94)',
           backdropFilter: 'blur(16px)',

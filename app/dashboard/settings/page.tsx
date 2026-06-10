@@ -245,6 +245,11 @@ export default function SettingsPage() {
         .s-topup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
         .cbox { padding: 28px; }
 
+        @media (max-width: 1024px) {
+          .s-plan-grid { grid-template-columns: repeat(2, 1fr); }
+          .s-topup-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
         @media (max-width: 768px) {
           .settings-wrap { flex-direction: column; padding: 16px 16px 48px; gap: 12px; }
           .settings-sidenav-wrap {

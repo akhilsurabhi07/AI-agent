@@ -194,6 +194,113 @@ export default function ATSScorePage() {
           border-radius:14px; margin-bottom:10px; transition:all 0.18s;
         }
         .fix-row:hover { background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.14); }
+
+        /* ── Responsive grids for ATS checker ── */
+        .ats-layout-container {
+          padding: 28px;
+          maxWidth: 1160px;
+          margin: 0 auto;
+          box-sizing: border-box;
+        }
+        .ats-main-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 32px;
+          justify-content: center;
+          align-items: flex-start;
+        }
+        @media (min-width: 1025px) {
+          .ats-main-grid.has-result {
+            grid-template-columns: 400px 1fr;
+          }
+          .ats-main-grid.no-result {
+            grid-template-columns: 560px;
+          }
+        }
+        @media (max-width: 1024px) {
+          .ats-main-grid {
+            max-width: 700px;
+            margin: 0 auto;
+          }
+        }
+        @media (max-width: 768px) {
+          .ats-layout-container {
+            padding: 16px 12px;
+          }
+          .ats-main-grid {
+            gap: 20px;
+          }
+        }
+
+        .ats-hero-card {
+          background: white;
+          border: 1px solid #e0dbd3;
+          border-radius: 20px;
+          padding: 24px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+          margin-bottom: 16px;
+          display: grid;
+          grid-template-columns: 170px 1fr;
+          gap: 24px;
+          align-items: center;
+        }
+        @media (max-width: 640px) {
+          .ats-hero-card {
+            grid-template-columns: 1fr;
+            text-align: center;
+            padding: 20px 16px;
+            justify-items: center;
+          }
+        }
+
+        .ats-info-subgrid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+          margin-bottom: 14px;
+        }
+        @media (max-width: 480px) {
+          .ats-info-subgrid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .ats-breakdown-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px 24px;
+        }
+        @media (max-width: 540px) {
+          .ats-breakdown-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+          }
+        }
+
+        .ats-sub-grid-2 {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+          margin-bottom: 20px;
+        }
+        @media (max-width: 640px) {
+          .ats-sub-grid-2 {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .ats-chips-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+          margin-bottom: 20px;
+        }
+        @media (max-width: 640px) {
+          .ats-chips-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+          }
+        }
       `}</style>
 
       <div style={{ background: '#efece7', minHeight: '100vh' }}>
@@ -202,14 +309,8 @@ export default function ATSScorePage() {
           subtitle="Upload your resume — AI detects your role and gives personalised insights"
         />
 
-        <div style={{ padding: '28px', maxWidth: 1160, margin: '0 auto' }}>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: result ? '400px 1fr' : '560px',
-            gap: 32,
-            justifyContent: 'center',
-            alignItems: 'flex-start',
-          }}>
+        <div className="ats-layout-container">
+          <div className={`ats-main-grid ${result ? 'has-result' : 'no-result'}`}>
 
             {/* ══ LEFT — Input ══ */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -383,7 +484,7 @@ export default function ATSScorePage() {
               <div style={{ animation: 'fadeIn 0.4s ease' }}>
 
                 {/* Hero card */}
-                <div style={{ background: 'white', border: '1px solid #e0dbd3', borderRadius: 20, padding: '24px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)', marginBottom: 16, display: 'grid', gridTemplateColumns: '170px 1fr', gap: 24, alignItems: 'center' }}>
+                <div className="ats-hero-card">
 
                   {/* Score donut */}
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -413,7 +514,7 @@ export default function ATSScorePage() {
                       </span>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 14 }}>
+                    <div className="ats-info-subgrid">
                       {[
                         { label: 'Career Level', value: result.careerLevel, icon: '📈' },
                         { label: 'Industry', value: result.industryMatch, icon: '🏢' },
@@ -429,7 +530,7 @@ export default function ATSScorePage() {
                       <>
                         <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 7 }}>Top Skills Found</p>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                          {result.topSkillsFound.slice(0, 8).map(s => (
+                           {result.topSkillsFound.slice(0, 8).map(s => (
                             <span key={s} style={{ padding: '4px 12px', background: 'rgba(22,163,74,0.08)', border: '1px solid rgba(22,163,74,0.22)', borderRadius: 99, fontSize: 12, color: '#16a34a', fontFamily: 'DM Sans,sans-serif', fontWeight: 600 }}>{s}</span>
                           ))}
                         </div>
@@ -443,7 +544,7 @@ export default function ATSScorePage() {
                   <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.09em', fontFamily: 'DM Sans,sans-serif', marginBottom: 16 }}>
                     Score Breakdown
                   </p>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px 24px' }}>
+                  <div className="ats-breakdown-grid">
                     {Object.entries(result.breakdown).map(([k, v]) => (
                       <div key={k}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
@@ -475,7 +576,7 @@ export default function ATSScorePage() {
                     {/* ── OVERVIEW ── */}
                     {activeTab === 'overview' && (
                       <div style={{ animation: 'fadeIn 0.2s ease' }}>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
+                        <div className="ats-sub-grid-2">
 
                           {/* Strengths */}
                           <div style={{ background: 'rgba(22,163,74,0.07)', border: '1px solid rgba(22,163,74,0.18)', borderRadius: 14, padding: 16 }}>
@@ -562,7 +663,7 @@ export default function ATSScorePage() {
                     {/* ── KEYWORDS ── */}
                     {activeTab === 'keywords' && (
                       <div style={{ animation: 'fadeIn 0.2s ease' }}>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 20 }}>
+                        <div className="ats-chips-grid">
                           <div>
                             <p style={{ fontSize: 12, fontWeight: 700, color: '#34d399', fontFamily: 'DM Sans,sans-serif', textTransform: 'uppercase', letterSpacing: '0.09em', marginBottom: 12 }}>
                               ✅ Present ({(result.keywordsByCategory?.present || result.topSkillsFound || []).length})
