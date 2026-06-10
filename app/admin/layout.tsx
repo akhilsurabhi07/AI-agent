@@ -143,7 +143,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           background: rgba(0,0,0,0.7); z-index: 55;
           opacity: 0; transition: opacity 0.28s ease;
         }
-        .admin-backdrop.open { opacity: 1; }
+        .admin-backdrop.open { display: block; opacity: 1; }
         .adm-ham { background: none; border: none; cursor: pointer; padding: 8px; border-radius: 8px; display: flex; align-items: center; }
         .adm-ham:hover { background: rgba(255,255,255,0.06); }
 
@@ -152,7 +152,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           .admin-main     { padding-left: 0; padding-top: 52px; }
           .admin-topbar   { display: flex; }
           .admin-drawer   { display: flex; }
-          .admin-backdrop { display: block; }
         }
       `}</style>
 

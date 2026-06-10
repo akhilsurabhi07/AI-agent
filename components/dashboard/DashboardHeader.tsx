@@ -56,7 +56,10 @@ export default function DashboardHeader({ title, subtitle, action, plan }: Props
         
         @media (max-width: 768px) {
           .dh-container {
-            padding: 0 16px;
+            position: relative !important;
+            top: auto !important;
+            padding: 12px 16px;
+            height: auto !important;
           }
           .dh-search {
             display: none !important;

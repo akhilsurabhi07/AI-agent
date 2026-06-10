@@ -212,6 +212,11 @@ export default function AIAssistantPage() {
           overflow-y: auto;
           box-sizing: border-box;
         }
+        @media (max-width: 1024px) {
+          .chat-sidebar {
+            display: none !important;
+          }
+        }
         @media (max-width: 768px) {
           .chat-messages-container {
             padding: 16px;
@@ -219,9 +224,6 @@ export default function AIAssistantPage() {
           }
           .chat-input-area {
             padding: 14px 16px;
-          }
-          .chat-sidebar {
-            display: none !important;
           }
         }
       `}</style>
