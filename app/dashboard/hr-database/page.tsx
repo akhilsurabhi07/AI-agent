@@ -47,7 +47,7 @@ export default function HRDatabasePage() {
   ];
 
   return (
-    <div style={{ padding: '32px 24px 60px', background: '#efece7', minHeight: '100vh', position: 'relative', overflow: 'hidden', fontFamily: 'DM Sans, sans-serif' }}>
+    <div style={{ padding: '32px 24px 60px', background: '#efece7', height: '100vh', overflow: 'hidden', position: 'relative', fontFamily: 'DM Sans, sans-serif', boxSizing: 'border-box' }}>
       
       {/* Header (unblurred) */}
       <div style={{ maxWidth: 1040, margin: '0 auto 32px' }}>

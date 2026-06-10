@@ -271,6 +271,81 @@ export default function JobAnalyzerPage() {
           transform: translateY(-1px);
           box-shadow: 0 4px 12px rgba(255,255,255,0.2);
         }
+
+        /* ─── RESPONSIVE STYLES ─── */
+        .steps-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 14px;
+        }
+        .platforms-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 14px;
+        }
+        .hero-banner-wrap {
+          background: linear-gradient(135deg,#1e1b4b,#312e81);
+          border-radius: 24px;
+          padding: 40px 48px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 32px;
+          flex-wrap: wrap;
+          animation: fadeUp 0.4s ease;
+          position: relative;
+          overflow: hidden;
+        }
+        .hero-banner-features {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          gap: 12px;
+          flex-shrink: 0;
+        }
+
+        @media (max-width: 992px) {
+          .platforms-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .steps-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (max-width: 768px) {
+          .hero-banner-wrap {
+            padding: 32px 24px;
+            flex-direction: column;
+            align-items: flex-start;
+          }
+          .hero-banner-features {
+            width: 100%;
+            justify-content: space-between;
+          }
+          .wishlist-form {
+            flex-direction: column;
+            width: 100%;
+          }
+          .wishlist-submit {
+            width: 100%;
+          }
+        }
+
+        @media (max-width: 576px) {
+          .platforms-grid {
+            grid-template-columns: 1fr;
+          }
+          .steps-grid {
+            grid-template-columns: 1fr;
+          }
+          .hero-banner-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+          }
+        }
       `}</style>
 
       <div style={{ background: '#efece7', minHeight: '100vh' }}>
@@ -282,10 +357,10 @@ export default function JobAnalyzerPage() {
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 28px', display: 'flex', flexDirection: 'column', gap: 32 }}>
 
           {/* ── Hero CTA ── */}
-          <div style={{ background: 'linear-gradient(135deg,#1e1b4b,#312e81)', borderRadius: 24, padding: '40px 48px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap', animation: 'fadeUp 0.4s ease', position: 'relative', overflow: 'hidden' }}>
+          <div className="hero-banner-wrap">
             <div style={{ position: 'absolute', top: -60, right: -60, width: 240, height: 240, borderRadius: '50%', background: 'rgba(167,139,250,0.10)', pointerEvents: 'none' }} />
             <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle,rgba(255,255,255,0.05) 1px,transparent 1px)', backgroundSize: '28px 28px', pointerEvents: 'none' }} />
-            <div style={{ position: 'relative', zIndex: 1 }}>
+            <div style={{ position: 'relative', zIndex: 1, flex: 1, minWidth: 280 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
                 <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 0 3px rgba(74,222,128,0.25)', animation: 'pulse 2s infinite' }} />
                 <span style={{ fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,0.7)', fontFamily: 'DM Sans,sans-serif' }}>PRO · Active on your account</span>
@@ -321,13 +396,13 @@ export default function JobAnalyzerPage() {
               </div>
 
             </div>
-            <div style={{ position: 'relative', zIndex: 1, display: 'flex', gap: 12, flexShrink: 0 }}>
+            <div className="hero-banner-features">
               {[
                 { icon: '🔍', label: 'Auto-scan' },
                 { icon: '⚡', label: 'Instant extract' },
                 { icon: '📋', label: 'Copy-ready' },
               ].map(b => (
-                <div key={b.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '16px 18px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)', borderRadius: 14, minWidth: 80 }}>
+                <div key={b.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '16px 18px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)', borderRadius: 14, minWidth: 80, flex: 1, textAlign: 'center' }}>
                   <span style={{ fontSize: 24 }}>{b.icon}</span>
                   <span style={{ fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.8)', fontFamily: 'DM Sans,sans-serif' }}>{b.label}</span>
                 </div>
@@ -338,7 +413,7 @@ export default function JobAnalyzerPage() {
           {/* ── How it works ── */}
           <div style={{ animation: 'fadeUp 0.4s ease 0.08s both', opacity: 0 }}>
             <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.10em', fontFamily: 'DM Sans,sans-serif', margin: '0 0 16px' }}>How it works</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14 }}>
+            <div className="steps-grid">
               {STEPS.map((s, i) => (
                 <div key={s.num} className="step-card" style={{ flexDirection: 'column', gap: 12, animationDelay: `${i * 0.07}s` }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -357,7 +432,7 @@ export default function JobAnalyzerPage() {
           {/* ── Supported platforms ── */}
           <div style={{ animation: 'fadeUp 0.4s ease 0.14s both', opacity: 0 }}>
             <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.10em', fontFamily: 'DM Sans,sans-serif', margin: '0 0 16px' }}>Supported platforms</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14 }}>
+            <div className="platforms-grid">
               {PLATFORMS.map(p => (
                 <div key={p.name} className="plat-card">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -405,12 +480,12 @@ export default function JobAnalyzerPage() {
             </div>
           </div>
 
-          {/* ── Bottom CTA ── */}
+          {/* ── Bottom Waitlist Form ── */}
           <div style={{ textAlign: 'center', padding: '8px 0 16px', animation: 'fadeUp 0.4s ease 0.25s both', opacity: 0 }}>
             {submitted ? (
               <div style={{ color: '#5b52e8', fontWeight: 700, fontSize: 15 }}>{msg}</div>
             ) : (
-              <form onSubmit={handleJoinWishlist} style={{ display: 'inline-flex', gap: 10, width: '100%', maxWidth: 440, justifyContent: 'center' }}>
+              <form onSubmit={handleJoinWishlist} style={{ display: 'inline-flex', gap: 10, width: '100%', maxWidth: 440, justifyContent: 'center', flexWrap: 'wrap', padding: '0 10px' }}>
                 <input
                   type="email"
                   required
@@ -420,10 +495,10 @@ export default function JobAnalyzerPage() {
                   style={{
                     padding: '12px 16px', borderRadius: 12, border: '1.5px solid #cdc8c0',
                     background: 'white', color: '#1c1917', fontSize: 14, outline: 'none', boxSizing: 'border-box',
-                    flex: 1
+                    flex: 1, minWidth: 200
                   }}
                 />
-                <button type="submit" disabled={submitting} className="install-btn" style={{ padding: '12px 24px', fontSize: 14, boxShadow: 'none' }}>
+                <button type="submit" disabled={submitting} className="install-btn" style={{ padding: '12px 24px', fontSize: 14, boxShadow: 'none', width: '100%', maxWidth: 160 }}>
                   {submitting ? 'Joining...' : 'Join Waitlist'}
                 </button>
               </form>
