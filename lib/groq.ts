@@ -1,6 +1,12 @@
 import Groq from 'groq-sdk';
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY! });
+let _groq: Groq | null = null;
+function getGroq(): Groq {
+  if (!_groq) {
+    _groq = new Groq({ apiKey: process.env.GROQ_API_KEY! });
+  }
+  return _groq;
+}
 const MODEL = 'llama-3.3-70b-versatile';
 
 // ─── ATS Types ────────────────────────────────────────────────────────────────
@@ -122,7 +128,7 @@ CRITICAL RULES:
 5. Analyze THIS specific resume — not a hypothetical one
 6. Return ONLY the JSON object, nothing else`;
 
-  const c = await groq.chat.completions.create({
+  const c = await getGroq().chat.completions.create({
     model: MODEL,
     messages: [
       {
@@ -199,7 +205,7 @@ export async function analyzeJobMatch(
 }
 Resume:\n${resumeText}\nJob:\n${jobDescription}`;
 
-  const c = await groq.chat.completions.create({
+  const c = await getGroq().chat.completions.create({
     model: MODEL, messages: [{ role: 'user', content: prompt }],
     temperature: 0.3, max_tokens: 1000,
   });
@@ -212,7 +218,7 @@ Resume:\n${resumeText}\nJob:\n${jobDescription}`;
 export async function generateBulletPoints(
   role: string, company: string, context: string,
 ): Promise<string[]> {
-  const c = await groq.chat.completions.create({
+  const c = await getGroq().chat.completions.create({
     model: MODEL, temperature: 0.6, max_tokens: 400,
     messages: [{ role: 'user', content: `Generate 4 strong resume bullet points for ${role} at ${company}. ${context ? `Context: ${context}` : ''}\nRules: action verbs, metrics, specific, max 20 words each.\nReturn ONLY a JSON array of 4 strings.` }],
   });
@@ -224,7 +230,7 @@ export async function generateBulletPoints(
 export async function generateSummary(
   name: string, role: string, skills: string[], years: number,
 ): Promise<string> {
-  const c = await groq.chat.completions.create({
+  const c = await getGroq().chat.completions.create({
     model: MODEL, temperature: 0.6, max_tokens: 200,
     messages: [{ role: 'user', content: `Write a 2-3 sentence professional resume summary for:\nName: ${name}, Role: ${role}, Skills: ${skills.slice(0, 8).join(', ')}, Experience: ${years} years.\nNo I/my/me. ATS-friendly. Start with role+years. End with value proposition.\nReturn ONLY the summary text.` }],
   });
@@ -232,7 +238,7 @@ export async function generateSummary(
 }
 
 export async function rewriteBullet(bullet: string, role: string): Promise<string> {
-  const c = await groq.chat.completions.create({
+  const c = await getGroq().chat.completions.create({
     model: MODEL, temperature: 0.5, max_tokens: 100,
     messages: [{ role: 'user', content: `Rewrite this resume bullet for a ${role}:\n"${bullet}"\nRules: strong action verb, add metrics, under 20 words, specific.\nReturn ONLY the rewritten bullet.` }],
   });
@@ -268,7 +274,7 @@ Rules:
 5. End with a clear call-to-action (e.g., "Would you be open to a brief chat next week?").
 6. Return ONLY the final email content with Subject and Body. Do NOT wrap it in JSON, do NOT use markdown code blocks, do NOT add any intro/outro comments.`;
 
-  const c = await groq.chat.completions.create({
+  const c = await getGroq().chat.completions.create({
     model: MODEL,
     messages: [
       {
@@ -292,7 +298,7 @@ export async function chatWithAssistant(
   messages: ChatMessage[], context?: string,
 ): Promise<string> {
   const sys = `You are an expert AI career coach. Help users improve resumes and get hired.${context ? `\n\nUser resume:\n${context}` : ''}`;
-  const c = await groq.chat.completions.create({
+  const c = await getGroq().chat.completions.create({
     model: MODEL, messages: [{ role: 'system', content: sys }, ...messages],
     temperature: 0.7, max_tokens: 1000,
   });
@@ -303,7 +309,7 @@ export async function streamChatWithAssistant(
   messages: ChatMessage[], context?: string,
 ) {
   const sys = `You are an expert AI career coach. Be specific and actionable.${context ? `\n\nUser resume:\n${context}` : ''}`;
-  return groq.chat.completions.create({
+  return getGroq().chat.completions.create({
     model: MODEL, messages: [{ role: 'system', content: sys }, ...messages],
     temperature: 0.7, max_tokens: 1000, stream: true,
   });
@@ -363,7 +369,7 @@ Return ONLY valid JSON (no markdown, no code blocks):
 
 Generate 6 highly relevant job matches across different companies. Use real Indian tech companies (Razorpay, Zepto, CRED, Swiggy, Flipkart, PhonePe, Meesho, Groww, Zomato, InMobi, etc.) and global companies with Indian offices (Google, Microsoft, Amazon, Meta, Atlassian, etc.). Make salary ranges realistic for Indian market.`;
 
-  const c = await groq.chat.completions.create({
+  const c = await getGroq().chat.completions.create({
     model: MODEL,
     messages: [{ role: 'user', content: prompt }],
     temperature: 0.4,
