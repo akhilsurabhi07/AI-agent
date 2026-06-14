@@ -3,6 +3,8 @@ import { getGroq as getGroqClient, MODEL as GROQ_MODEL } from '@/lib/groq';
 import { buildResumeParsePrompt } from '@/lib/groq-prompts';
 import { DEFAULT_THEMES, DEFAULT_ANIMATIONS } from '@/lib/portfolio-defaults';
 import { Portfolio, PortfolioSection } from '@/types/portfolio';
+import { extractTextFromFile } from '@/lib/resumeParser';
+
 const uuidv4 = () => crypto.randomUUID();
 
 function slugify(text: string): string {
@@ -21,11 +23,46 @@ function generateRandomSuffix(): string {
 
 export async function POST(req: NextRequest) {
   try {
-    const { resumeText, tone = 'professional', template = 'minimal', sectionType } = await req.json();
+    let resumeText = '';
+    let tone = 'professional';
+    let template = 'minimal';
+    let sectionType: string | undefined;
 
-    if (!resumeText || resumeText.length < 100) {
+    const contentType = req.headers.get('content-type') ?? '';
+
+    if (contentType.includes('multipart/form-data')) {
+      const form = await req.formData();
+      const file = form.get('file') as File | null;
+      tone = (form.get('tone') as string) || 'professional';
+      template = (form.get('template') as string) || 'minimal';
+      sectionType = (form.get('sectionType') as string) || undefined;
+
+      if (!file) {
+        return NextResponse.json(
+          { error: 'No file was uploaded' },
+          { status: 400 }
+        );
+      }
+
+      try {
+        resumeText = await extractTextFromFile(file);
+      } catch (parseErr: any) {
+        return NextResponse.json(
+          { error: parseErr.message || 'Failed to parse file text' },
+          { status: 400 }
+        );
+      }
+    } else {
+      const body = await req.json();
+      resumeText = body.resumeText;
+      tone = body.tone || 'professional';
+      template = body.template || 'minimal';
+      sectionType = body.sectionType;
+    }
+
+    if (!resumeText || resumeText.length < 50) {
       return NextResponse.json(
-        { error: 'Resume text must be at least 100 characters long' },
+        { error: 'Resume text is too short to construct a portfolio.' },
         { status: 400 }
       );
     }

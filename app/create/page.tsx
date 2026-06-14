@@ -44,6 +44,7 @@ export default function CreateWizardPage() {
 
   const [step, setStep] = useState(1);
   const [resumeText, setResumeText] = useState('');
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [tone, setTone] = useState('professional');
   const [selectedTemplate, setSelectedTemplate] = useState('minimal');
   const [error, setError] = useState('');
@@ -135,18 +136,23 @@ export default function CreateWizardPage() {
       const file = acceptedFiles[0];
       if (!file) return;
 
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const text = e.target?.result as string;
-        // Strip out some spacing to emulate basic text extraction
-        setResumeText(text || '');
-      };
-      reader.readAsText(file);
+      setUploadedFile(file);
+      if (file.name.endsWith('.txt')) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          setResumeText(e.target?.result as string || '');
+        };
+        reader.readAsText(file);
+      } else {
+        setResumeText(`[File uploaded: ${file.name}]`);
+      }
     },
   });
 
   const handleGenerate = async () => {
-    if (!resumeText.trim() || resumeText.length < 100) {
+    const isFileUpload = uploadedFile && resumeText === `[File uploaded: ${uploadedFile.name}]`;
+
+    if (!isFileUpload && (!resumeText.trim() || resumeText.length < 100)) {
       setError('Resume text must be at least 100 characters long');
       return;
     }
@@ -155,27 +161,39 @@ export default function CreateWizardPage() {
     setStep(2); // Loading step
 
     try {
-      const res = await fetch('/api/parse-resume', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          resumeText,
-          tone,
-          template: selectedTemplate,
-        }),
-      });
+      let res;
+      if (isFileUpload) {
+        const fd = new FormData();
+        fd.append('file', uploadedFile);
+        fd.append('tone', tone);
+        fd.append('template', selectedTemplate);
+        
+        res = await fetch('/api/parse-resume', {
+          method: 'POST',
+          body: fd,
+        });
+      } else {
+        res = await fetch('/api/parse-resume', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            resumeText,
+            tone,
+            template: selectedTemplate,
+          }),
+        });
+      }
 
       const data = await res.json();
 
       if (res.ok && data.portfolio) {
-        // Set user id in portfolio if logged in
         const enrichedPortfolio = {
           ...data.portfolio,
           userId: user?.id || 'guest',
         };
         
         setPortfolio(enrichedPortfolio);
-        localStorage.setItem('last_uploaded_resume_text', resumeText);
+        localStorage.setItem('last_uploaded_resume_text', isFileUpload ? '[Binary PDF file contents]' : resumeText);
         setStep(3); // Pick template step
       } else {
         setError(data.error || 'Failed to parse resume');
@@ -285,6 +303,24 @@ export default function CreateWizardPage() {
                   <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>or click to browse from files</p>
                 </div>
 
+                {uploadedFile && (
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: '#ede9fe', border: '1px solid #c7d2fe', borderRadius: 10, color: '#5b52e8', fontSize: 13, marginBottom: 20 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <FileText size={16} />
+                      <span>Ready to parse: <strong>{uploadedFile.name}</strong></span>
+                    </div>
+                    <button 
+                      onClick={() => {
+                        setUploadedFile(null);
+                        setResumeText('');
+                      }}
+                      style={{ background: 'none', border: 'none', color: '#ef4444', fontWeight: 700, cursor: 'pointer', outline: 'none' }}
+                    >
+                      Clear
+                    </button>
+                  </div>
+                )}
+
                 {/* Textarea Manual paste fallback */}
                 <div style={{ marginBottom: 20 }}>
                   <label style={{ fontSize: 12, fontWeight: 600, color: '#475569', display: 'block', marginBottom: 6 }}>
@@ -294,7 +330,12 @@ export default function CreateWizardPage() {
                     rows={6}
                     placeholder="Paste your resume content or type your work experience, projects, skills, and details here..."
                     value={resumeText}
-                    onChange={(e) => setResumeText(e.target.value)}
+                    onChange={(e) => {
+                      setResumeText(e.target.value);
+                      if (!e.target.value.trim()) {
+                        setUploadedFile(null);
+                      }
+                    }}
                     style={{ width: '100%', padding: '12px 16px', border: '1px solid #e2e8f0', borderRadius: 12, fontSize: 13, outline: 'none' }}
                   />
                 </div>
