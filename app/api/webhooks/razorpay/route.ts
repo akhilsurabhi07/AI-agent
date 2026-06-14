@@ -86,9 +86,9 @@ export async function POST(req: NextRequest) {
 
       try {
         await admin.from('profiles')
-          .update({ ai_credits_limit: (profile?.ai_credits_limit ?? 10) + credits })
+          .update({ ai_credits_limit: (profile?.ai_credits_limit ?? 10000) + credits })
           .eq('id', userId);
-        console.log(`[Webhook] topup ${credits} credits added for user=${userId}`);
+        console.log(`[Webhook] topup ${credits} tokens added for user=${userId}`);
       } catch (e: unknown) {
         console.error('[Webhook] credits update:', e instanceof Error ? e.message : e);
       }

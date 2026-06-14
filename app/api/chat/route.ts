@@ -19,10 +19,10 @@ export async function POST(req: NextRequest) {
     }
 
     const userId = user.id;
-    const credits = await checkAndIncrementCredits(userId);
+    const credits = await checkAndIncrementCredits(userId, 1000);
     if (!credits.allowed) {
       return NextResponse.json(
-        { error: 'AI credit limit reached. Upgrade to Pro for unlimited usage.' },
+        { error: 'AI token limit reached. Upgrade to Pro for unlimited usage.' },
         { status: 429 }
       );
     }

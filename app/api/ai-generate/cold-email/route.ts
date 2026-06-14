@@ -32,11 +32,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Check and increment credits (1 credit per cold email)
-    const credits = await checkAndIncrementCredits(user.id, 1);
+    // 3. Check and increment credits (1000 tokens per cold email)
+    const credits = await checkAndIncrementCredits(user.id, 1000);
     if (!credits.allowed) {
       return NextResponse.json(
-        { error: 'AI credit limit reached. Top up your credits to continue.' },
+        { error: 'AI token limit reached. Top up your tokens to continue.' },
         { status: 429 }
       );
     }

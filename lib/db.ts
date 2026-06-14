@@ -234,12 +234,12 @@ export async function saveChatMessage(sessionId: string, role: 'user' | 'assista
 // ─────────────────────────────────────────────────────────────
 // AI CREDITS — enforce usage limits by plan
 // ─────────────────────────────────────────────────────────────
-export const PLAN_LIMITS: Record<string, number> = { free: 10, pro: 100, premium: 500 };
+export const PLAN_LIMITS: Record<string, number> = { free: 10000, pro: 100000, premium: 500000 };
 
-// cost = how many credits this operation consumes (ATS=5, Agent=10, default=1)
+// cost = how many tokens this operation consumes (ATS=5000, Agent=10000, default=1000)
 export async function checkAndIncrementCredits(
   userId: string,
-  cost = 1,
+  cost = 1000,
 ): Promise<{ allowed: boolean; used: number; limit: number }> {
   try {
     const admin = createAdminClient();
@@ -253,16 +253,16 @@ export async function checkAndIncrementCredits(
     if (error || !profile) {
       const { error: createError } = await admin
         .from('profiles')
-        .insert({ id: userId, ai_credits_used: cost, ai_credits_limit: 10, plan: 'free' })
+        .insert({ id: userId, ai_credits_used: cost, ai_credits_limit: 10000, plan: 'free' })
         .select()
         .single();
       if (createError) console.error('[Credits] Auto-create failed:', createError.message);
-      return { allowed: cost <= 10, used: cost, limit: 10 };
+      return { allowed: cost <= 10000, used: cost, limit: 10000 };
     }
 
     const plan = profile.plan ?? 'free';
     // Always derive limit from plan — never trust stale DB limit values from old schema
-    const planLimit = PLAN_LIMITS[plan] ?? 10;
+    const planLimit = PLAN_LIMITS[plan] ?? 10000;
     // Allow stored limit ONLY if it's higher than plan default (top-up credits purchased)
     // Guard: old free accounts had limit=1000 by mistake, so cap free plan at plan default
     const storedLimit = profile.ai_credits_limit ?? planLimit;
@@ -281,6 +281,6 @@ export async function checkAndIncrementCredits(
     return { allowed: true, used: profile.ai_credits_used + cost, limit: activeLimit };
   } catch (err) {
     console.error('[Credits] Unexpected error, denying request for safety:', err);
-    return { allowed: false, used: 0, limit: 10 };
+    return { allowed: false, used: 0, limit: 10000 };
   }
 }

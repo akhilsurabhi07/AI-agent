@@ -42,7 +42,7 @@ function ExchangeHandler() {
                   name:             user.user_metadata?.full_name || user.user_metadata?.name || '',
                   plan:             'free',
                   ai_credits_used:  0,
-                  ai_credits_limit: 10,
+                  ai_credits_limit: 10000,
                 });
               }
             } catch {

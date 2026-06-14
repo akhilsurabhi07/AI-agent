@@ -16,7 +16,7 @@ const PLANS = [
     bg: 'rgba(87,83,78,0.06)',
     border: 'rgba(87,83,78,0.18)',
     features: [
-      '10 AI credits total',
+      '10,000 AI tokens total',
       '1 resume only',
       'Free templates only',
       'Basic ATS score check',
@@ -37,12 +37,12 @@ const PLANS = [
     border: 'rgba(59,130,246,0.22)',
     gradient: 'linear-gradient(135deg, #3b82f6, #6366f1)',
     features: [
-      '100 AI credits / month',
+      '100,000 AI tokens / month',
       'Unlimited resumes',
       'All templates unlocked',
       'Full ATS score analysis',
       'AI career chatbot',
-      'Buy extra credits anytime',
+      'Buy extra tokens anytime',
     ],
     cta: 'Upgrade to Pro',
     popular: true,
@@ -59,13 +59,13 @@ const PLANS = [
     border: 'rgba(212,160,23,0.25)',
     gradient: 'linear-gradient(135deg, #d4a017, #f59e0b, #fbbf24)',
     features: [
-      '500 AI credits / month',
+      '500,000 AI tokens / month',
       'Unlimited resumes',
       'All templates free',
       '100% ATS score AI analysis',
       'Unlimited AI chatbot',
       'Chrome Extension access',
-      'Buy extra credits anytime',
+      'Buy extra tokens anytime',
     ],
     cta: 'Upgrade to Gold',
   },
@@ -352,7 +352,7 @@ export default function SettingsPage() {
                           <div>
                             <p style={{ fontSize: 15, fontWeight: 700, color: '#1c1917', fontFamily: 'DM Sans, sans-serif', margin: '0 0 2px' }}>{currentPlan.name} Plan</p>
                             <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans, sans-serif', margin: 0 }}>
-                              {creditsUsed} / {creditsLimit} Total AI credits used
+                              {creditsUsed.toLocaleString()} / {creditsLimit.toLocaleString()} Total AI tokens used
                             </p>
                           </div>
                         </div>
@@ -367,7 +367,7 @@ export default function SettingsPage() {
                           <div style={{ height: '100%', width: `${pct}%`, background: barColor, borderRadius: 99, transition: 'width 0.6s ease' }} />
                         </div>
                         <p style={{ fontSize: 11, color: '#a8a29e', fontFamily: 'DM Sans, sans-serif', margin: '6px 0 0', textAlign: 'right' }}>
-                          {creditsLimit - creditsUsed} credits remaining
+                          {(creditsLimit - creditsUsed).toLocaleString()} tokens remaining
                         </p>
                       </div>
                     </div>
@@ -469,18 +469,18 @@ export default function SettingsPage() {
                   </div>
                 </div>
 
-                {/* Top-up credits */}
+                {/* Top-up tokens */}
                 {plan !== 'free' && (
                   <div className="cbox">
-                    <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: 16, fontWeight: 700, color: '#1c1917', marginBottom: 6 }}>Need More Credits?</h3>
+                    <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: 16, fontWeight: 700, color: '#1c1917', marginBottom: 6 }}>Need More Tokens?</h3>
                     <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans, sans-serif', marginBottom: 16 }}>
-                      Buy additional AI credits on top of your {currentPlan.name} plan quota.
+                      Buy additional AI tokens on top of your {currentPlan.name} plan quota.
                     </p>
                     <div className="s-topup-grid">
                       {[
-                        { credits: 50,  price: '₹29',  label: '50 Credits' },
-                        { credits: 150, price: '₹79',  label: '150 Credits', popular: true },
-                        { credits: 500, price: '₹199', label: '500 Credits' },
+                        { credits: 50000,  price: '₹29',  label: '50,000 Tokens' },
+                        { credits: 150000, price: '₹79',  label: '150,000 Tokens', popular: true },
+                        { credits: 500000, price: '₹199', label: '500,000 Tokens' },
                       ].map(t => (
                         <div key={t.credits} style={{ padding: '14px 16px', border: `1px solid ${t.popular ? '#5b52e8' : '#dedad3'}`, borderRadius: 12, background: t.popular ? 'rgba(91,82,232,0.04)' : 'white', textAlign: 'center', position: 'relative' }}>
                           {t.popular && <div style={{ position: 'absolute', top: -10, left: '50%', transform: 'translateX(-50%)', background: '#5b52e8', color: 'white', fontSize: 9, fontWeight: 700, padding: '2px 10px', borderRadius: 99, fontFamily: 'DM Sans, sans-serif', whiteSpace: 'nowrap' }}>BEST VALUE</div>}
@@ -489,7 +489,7 @@ export default function SettingsPage() {
                           <button
                             onClick={() => setPaymentModal({
                               plan: 'topup',
-                              planName: `${t.credits} AI Credits`,
+                              planName: `${t.credits.toLocaleString()} AI Tokens`,
                               price: parseInt(t.price.replace('₹', '')),
                               credits: t.credits,
                             })}

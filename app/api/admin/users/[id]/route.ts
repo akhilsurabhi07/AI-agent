@@ -82,7 +82,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     }
 
     const admin    = createAdminClient();
-    const newLimit = PLAN_LIMITS[plan] ?? 10;
+    const newLimit = PLAN_LIMITS[plan] ?? 10000;
 
     const { error: updateErr } = await admin
       .from('profiles')
@@ -102,7 +102,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
     return NextResponse.json({
       success: true,
-      message: `Plan updated to ${plan} (${newLimit} credits allocated)`,
+      message: `Plan updated to ${plan} (${newLimit.toLocaleString()} tokens allocated)`,
     });
   } catch (err) {
     console.error('[Admin User Detail PATCH]', err);

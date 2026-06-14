@@ -175,13 +175,13 @@ export default function DashboardPage() {
                     {isPremium ? "Premium Plan Active" : "Pro Plan Active"}
                   </p>
                   <p style={{ fontSize: 13, color: "rgba(255,255,255,0.80)", margin: 0 }}>
-                    {credits.limit - credits.used} of {credits.limit} AI credits remaining this month
+                    {(credits.limit - credits.used).toLocaleString()} of {credits.limit.toLocaleString()} AI tokens remaining this month
                   </p>
                 </div>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ textAlign: "right" }}>
-                  <p style={{ fontSize: 11, color: "rgba(255,255,255,0.65)", margin: "0 0 4px" }}>Monthly credits</p>
+                  <p style={{ fontSize: 11, color: "rgba(255,255,255,0.65)", margin: "0 0 4px" }}>Monthly tokens</p>
                   <div style={{ width: 120, height: 6, background: "rgba(255,255,255,0.25)", borderRadius: 99, overflow: "hidden" }}>
                     <div style={{ height: "100%", borderRadius: 99, background: "#fff", width: `${Math.min(100, (credits.used / (credits.limit || 1)) * 100)}%` }} />
                   </div>
@@ -248,8 +248,8 @@ export default function DashboardPage() {
               {[
                 { label: "Resumes Created", value: loading ? "—" : resumes.length,                             suffix: "total",  color: isPro ? planColor : "#5b52e8", icon: "📄", delay: "0.05s" },
                 { label: "Avg ATS Score",   value: loading ? "—" : (avg || "—"),                              suffix: "/100",   color: getScoreColor(avg), icon: "📊", delay: "0.10s" },
-                { label: "AI Suggestions",  value: loading ? "—" : `${credits.used}/${credits.limit}`,        suffix: "used",   color: "#d97706", icon: "✨", delay: "0.15s" },
-                { label: "Analysis Run",    value: loading ? "—" : credits.used,                              suffix: "total",  color: "#16a34a", icon: "🔬", delay: "0.20s" },
+                { label: "AI Tokens Used",  value: loading ? "—" : `${credits.used.toLocaleString()}/${credits.limit.toLocaleString()}`,        suffix: "tokens", color: "#d97706", icon: "✨", delay: "0.15s" },
+                { label: "AI Tokens Spent", value: loading ? "—" : credits.used.toLocaleString(),                              suffix: "tokens", color: "#16a34a", icon: "🔬", delay: "0.20s" },
               ].map((s, i) => (
                 <div key={i} className="stat-card fade-up" style={{ animationDelay: s.delay }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>

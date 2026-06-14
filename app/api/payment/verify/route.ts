@@ -87,14 +87,14 @@ export async function POST(req: NextRequest) {
         .eq('id', user.id)
         .single();
 
-      const newLimit = (profile?.ai_credits_limit ?? 10) + (credits ?? 0);
+      const newLimit = (profile?.ai_credits_limit ?? 10000) + (credits ?? 0);
       await admin.from('profiles')
         .update({ ai_credits_limit: newLimit })
         .eq('id', user.id);
 
       return NextResponse.json({
         success: true,
-        message: `✅ ${credits} AI credits added to your account!`,
+        message: `✅ ${credits?.toLocaleString()} AI tokens added to your account!`,
       });
     }
 
@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
     const planLabel = plan === 'premium' ? 'Gold' : 'Pro';
     return NextResponse.json({
       success: true,
-      message: `🎉 ${planLabel} plan activated! You now have ${PLAN_LIMITS[plan]} AI credits.`,
+      message: `🎉 ${planLabel} plan activated! You now have ${PLAN_LIMITS[plan]?.toLocaleString()} AI tokens.`,
     });
 
   } catch (err) {

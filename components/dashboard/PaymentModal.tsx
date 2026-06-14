@@ -93,8 +93,8 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
   const planCredits = isPremium ? 500 : isPro ? 100 : credits ?? 0;
 
   const includesText = plan === 'topup'
-    ? `${credits} AI credits added instantly`
-    : plan === 'pro' ? '100 AI credits / month · auto-renews' : '500 AI credits / month · auto-renews';
+    ? `${credits?.toLocaleString()} AI tokens added instantly`
+    : plan === 'pro' ? '100,000 AI tokens / month · auto-renews' : '500,000 AI tokens / month · auto-renews';
 
   // ── Main payment handler ────────────────────────────────────────────────────
   const handlePay = async () => {
@@ -224,7 +224,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
         amount,
         currency,
         name:        'ResumeAI',
-        description: `${credits} AI Credits Top-up`,
+        description: `${credits?.toLocaleString()} AI Tokens Top-up`,
         order_id:    orderId,
         prefill: {
           email: session.user.email ?? '',
@@ -478,19 +478,17 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
               </h3>
 
               {/* Plan badge */}
-              {(isPremium || isPro) && (
-                <div style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 6,
-                  padding: '5px 16px', borderRadius: 99, margin: '0 0 12px',
-                  background: isPremium ? 'linear-gradient(90deg,#fef3c7,#fde68a)' : 'linear-gradient(90deg,#dbeafe,#e0e7ff)',
-                  border: `1px solid ${isPremium ? '#f59e0b' : '#6366f1'}`,
-                  animation: 'pulse 2s ease-in-out infinite',
-                }}>
-                  <span style={{ fontSize: 12, fontWeight: 800, color: isPremium ? '#92400e' : '#3730a3', fontFamily: 'DM Sans,sans-serif' }}>
-                    {isPremium ? `✦ ${planCredits} AI Credits / month` : `✦ ${planCredits} AI Credits / month`}
-                  </span>
-                </div>
-              )}
+              <div style={{
+                display: 'inline-flex', alignItems: 'center', gap: 6,
+                padding: '5px 16px', borderRadius: 99, margin: '0 0 12px',
+                background: isPremium ? 'linear-gradient(90deg,#fef3c7,#fde68a)' : isPro ? 'linear-gradient(90deg,#dbeafe,#e0e7ff)' : 'rgba(91,82,232,0.1)',
+                border: `1px solid ${isPremium ? '#f59e0b' : isPro ? '#6366f1' : '#5b52e8'}`,
+                animation: 'pulse 2s ease-in-out infinite',
+              }}>
+                <span style={{ fontSize: 12, fontWeight: 800, color: isPremium ? '#92400e' : isPro ? '#3730a3' : '#4f46e5', fontFamily: 'DM Sans,sans-serif' }}>
+                  {isPremium ? '✦ 500,000 AI Tokens / month' : isPro ? '✦ 100,000 AI Tokens / month' : `✦ ${credits?.toLocaleString()} AI Tokens`}
+                </span>
+              </div>
 
               <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.7, margin: '0 0 20px', padding: '0 8px' }}>
                 {successMsg}

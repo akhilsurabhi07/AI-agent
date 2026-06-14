@@ -441,10 +441,10 @@ export default function ATSScorePage() {
                 </div>
               )}
 
-              {/* Credits */}
+              {/* Tokens */}
               {credits !== '' && (
                 <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', textAlign: 'center' }}>
-                  Credits remaining: <strong style={{ color: '#1c1917' }}>{credits}</strong>
+                  Tokens remaining: <strong style={{ color: '#1c1917' }}>{typeof credits === 'number' ? credits.toLocaleString() : Number(credits).toLocaleString()}</strong>
                 </p>
               )}
 
