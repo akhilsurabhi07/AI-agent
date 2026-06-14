@@ -10,6 +10,7 @@ const navItems = [
   { href: "/admin/dashboard", label: "Overview",  icon: "📊" },
   { href: "/admin/users",     label: "Members",   icon: "👥" },
   { href: "/admin/payments",  label: "Payments",  icon: "💳" },
+  { href: "/admin/emails",    label: "Emails",    icon: "📧" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
