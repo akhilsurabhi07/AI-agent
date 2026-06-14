@@ -188,7 +188,15 @@ export default function CreateWizardPage() {
   };
 
   return (
-    <div style={{ background: '#f8fafc', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ 
+      background: '#f8fafc', 
+      height: step === 4 ? '100vh' : 'auto', 
+      minHeight: step === 4 ? '0px' : '100vh', 
+      display: 'flex', 
+      flexDirection: 'column', 
+      overflow: step === 4 ? 'hidden' : 'auto',
+      paddingTop: step === 4 ? '68px' : '0px'
+    }}>
       <Navbar />
 
       {/* Top Wizard Steps Tracker */}
@@ -230,7 +238,7 @@ export default function CreateWizardPage() {
       )}
 
       {/* Main Container Panels */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: step === 4 ? 'calc(100vh - 64px)' : 'auto' }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: step === 4 ? '100%' : 'auto', overflow: 'hidden' }}>
         <AnimatePresence mode="wait">
           {/* STEP 1: Upload resume */}
           {step === 1 && (
