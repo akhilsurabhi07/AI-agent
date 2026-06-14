@@ -2,6 +2,14 @@
 
 const features = [
   {
+    icon: '✨',
+    bg: '#e0e7ff',
+    title: 'Resume → Portfolio',
+    desc: 'Transform your static resume into an interactive, animated web portfolio in just 1-Click. Choose premium templates and host on custom domains.',
+    color: '#4f46e5',
+    badge: 'New',
+  },
+  {
     icon: '🧠',
     bg: '#ede9fe',
     title: 'AI Resume Builder',

@@ -11,6 +11,7 @@ const navItems = [
   { href: "/admin/users",     label: "Members",   icon: "👥" },
   { href: "/admin/payments",  label: "Payments",  icon: "💳" },
   { href: "/admin/emails",    label: "Emails",    icon: "📧" },
+  { href: "/admin/domains",   label: "Domains",   icon: "🌐" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

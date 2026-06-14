@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import { supabase } from "@/lib/supabase";
 import { getScoreColor } from "@/lib/data";
@@ -19,6 +20,10 @@ export default function DashboardPage() {
   const [plan, setPlan]         = useState("free");
   const [loading, setLoading]   = useState(true);
 
+  // Resume -> Portfolio generator popup state
+  const [showPortfolioPopup, setShowPortfolioPopup] = useState(false);
+  const [selectedResumeId, setSelectedResumeId] = useState("");
+
   useEffect(() => {
     const load = async () => {
       try {
@@ -34,7 +39,12 @@ export default function DashboardPage() {
         if (data.name) setUserName(data.name.split(" ")[0]);
         else setUserName(session.user.email?.split("@")[0] ?? "there");
 
-        if (data.resumes) setResumes(data.resumes);
+        if (data.resumes) {
+          setResumes(data.resumes);
+          if (data.resumes.length > 0) {
+            setSelectedResumeId(data.resumes[0].id);
+          }
+        }
         setCredits({ used: data.creditsUsed ?? 0, limit: data.creditsLimit ?? 10 });
         if (data.plan) setPlan(data.plan);
       } catch (e) {
@@ -44,6 +54,16 @@ export default function DashboardPage() {
       }
     };
     load();
+  }, []);
+
+  useEffect(() => {
+    const dismissed = localStorage.getItem("portfolio_popup_dismissed");
+    if (!dismissed) {
+      const timer = setTimeout(() => {
+        setShowPortfolioPopup(true);
+      }, 1500);
+      return () => clearTimeout(timer);
+    }
   }, []);
 
   const isPremium   = plan === "premium";
@@ -173,6 +193,54 @@ export default function DashboardPage() {
             </div>
           )}
 
+          {/* Highlighted Portfolio Generator Banner */}
+          <div style={{
+            background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+            borderRadius: 16,
+            padding: '24px 28px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 20,
+            color: 'white',
+            boxShadow: '0 10px 25px -5px rgba(79, 70, 229, 0.4)',
+            position: 'relative',
+            overflow: 'hidden',
+            flexWrap: 'wrap',
+          }}>
+            <div style={{ position: 'absolute', right: -15, top: -15, fontSize: 100, opacity: 0.12, pointerEvents: 'none' }}>🌐</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, zIndex: 1, minWidth: 0, flex: 1 }}>
+              <div style={{ fontSize: 32 }}>✨</div>
+              <div style={{ minWidth: 0 }}>
+                <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: 18, fontWeight: 800, margin: '0 0 4px', color: 'white' }}>
+                  Resume → Web Portfolio Generator
+                </h3>
+                <p style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.85)', margin: 0 }}>
+                  Transform your static resume into a live, interactive, animated web portfolio with custom domains and themes in 1-Click!
+                </p>
+              </div>
+            </div>
+            <button 
+              onClick={() => setShowPortfolioPopup(true)} 
+              style={{
+                padding: '12px 24px',
+                borderRadius: 12,
+                background: 'white',
+                color: '#4f46e5',
+                fontSize: 13,
+                fontWeight: 700,
+                border: 'none',
+                cursor: 'pointer',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                transition: 'all 0.2s',
+                whiteSpace: 'nowrap',
+                zIndex: 1
+              }}
+            >
+              Convert Now ⚡
+            </button>
+          </div>
+
           {/* Stats */}
           <section>
             <p style={sectionLabel}>Overview</p>
@@ -288,6 +356,203 @@ export default function DashboardPage() {
 
         </div>
       </div>
+
+      {/* 1-Click Resume to Portfolio Popup Modal */}
+      <AnimatePresence>
+        {showPortfolioPopup && (
+          <div style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+          }}>
+            {/* Backdrop Blur Overlay */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => {
+                setShowPortfolioPopup(false);
+                localStorage.setItem("portfolio_popup_dismissed", "true");
+              }}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'rgba(15, 23, 42, 0.5)',
+                backdropFilter: 'blur(8px)',
+              }}
+            />
+
+            {/* Modal Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              transition={{ type: 'spring', duration: 0.45 }}
+              style={{
+                position: 'relative',
+                background: 'white',
+                borderRadius: 24,
+                padding: '36px',
+                maxWidth: '480px',
+                width: '100%',
+                boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+                zIndex: 1010,
+                border: '1px solid #e2e8f0',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '24px',
+              }}
+            >
+              <div style={{ textAlign: 'center' }}>
+                <div style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: 99,
+                  background: '#e0e7ff',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: 28,
+                  marginBottom: 16,
+                  color: '#4f46e5',
+                }}>
+                  ✨
+                </div>
+                <h3 style={{
+                  fontFamily: 'Syne, sans-serif',
+                  fontSize: 22,
+                  fontWeight: 800,
+                  color: '#0f172a',
+                  margin: '0 0 8px',
+                }}>
+                  1-Click Portfolio Generator
+                </h3>
+                <p style={{
+                  fontSize: 14,
+                  color: '#64748b',
+                  lineHeight: 1.6,
+                  margin: 0,
+                }}>
+                  Convert any of your existing resumes into a beautiful, interactive web portfolio hosted instantly.
+                </p>
+              </div>
+
+              {resumes.length > 0 ? (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <label style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                    Select Resume to Convert
+                  </label>
+                  <select
+                    value={selectedResumeId}
+                    onChange={(e) => setSelectedResumeId(e.target.value)}
+                    style={{
+                      width: '100%',
+                      padding: '12px 14px',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: 10,
+                      background: '#f8fafc',
+                      fontSize: 14,
+                      color: '#1e293b',
+                      outline: 'none',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {resumes.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.title} ({r.ats_score ? `ATS: ${r.ats_score}` : 'Draft'})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ) : (
+                <div style={{
+                  background: '#f8fafc',
+                  border: '2px dashed #e2e8f0',
+                  borderRadius: 12,
+                  padding: '20px',
+                  textAlign: 'center',
+                  fontSize: 13,
+                  color: '#64748b',
+                }}>
+                  You don't have any resumes saved yet. Click below to upload a resume file and generate your portfolio!
+                </div>
+              )}
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '4px' }}>
+                {resumes.length > 0 ? (
+                  <Link
+                    href={`/create?resumeId=${selectedResumeId}`}
+                    onClick={() => {
+                      setShowPortfolioPopup(false);
+                      localStorage.setItem("portfolio_popup_dismissed", "true");
+                    }}
+                    style={{
+                      width: '100%',
+                      padding: '14px',
+                      borderRadius: 12,
+                      background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+                      color: 'white',
+                      fontWeight: 700,
+                      fontSize: 14,
+                      textAlign: 'center',
+                      textDecoration: 'none',
+                      boxShadow: '0 4px 14px rgba(79, 70, 229, 0.3)',
+                    }}
+                  >
+                    Generate Portfolio Now ⚡
+                  </Link>
+                ) : (
+                  <Link
+                    href="/create"
+                    onClick={() => {
+                      setShowPortfolioPopup(false);
+                      localStorage.setItem("portfolio_popup_dismissed", "true");
+                    }}
+                    style={{
+                      width: '100%',
+                      padding: '14px',
+                      borderRadius: 12,
+                      background: '#4f46e5',
+                      color: 'white',
+                      fontWeight: 700,
+                      fontSize: 14,
+                      textAlign: 'center',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    Upload Resume & Generate 🚀
+                  </Link>
+                )}
+                
+                <button
+                  onClick={() => {
+                    setShowPortfolioPopup(false);
+                    localStorage.setItem("portfolio_popup_dismissed", "true");
+                  }}
+                  style={{
+                    width: '100%',
+                    padding: '12px',
+                    borderRadius: 12,
+                    background: 'white',
+                    color: '#64748b',
+                    fontWeight: 600,
+                    fontSize: 13,
+                    border: '1px solid #e2e8f0',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Maybe Later
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
