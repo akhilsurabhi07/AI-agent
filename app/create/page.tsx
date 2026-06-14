@@ -64,6 +64,18 @@ export default function CreateWizardPage() {
     return () => clearInterval(interval);
   }, [step]);
 
+  // Lock body scroll when editor is active (step === 4)
+  useEffect(() => {
+    if (step === 4) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [step]);
+
   // Auto-load if resumeId is in query params
   useEffect(() => {
     if (typeof window === 'undefined' || !authHeader) return;
@@ -556,7 +568,7 @@ export default function CreateWizardPage() {
                 </div>
 
                 {/* Scaled Live Portfolio Canvas Preview */}
-                <div style={{ flex: 1, overflowY: 'auto', padding: 24, display: 'flex', justifyContent: 'center' }}>
+                <div style={{ flex: 1, overflowY: 'auto', padding: 24, display: 'flex', justifyContent: 'center', alignItems: 'flex-start' }}>
                   <div style={{ width: '100%', maxWidth: 800, background: 'white', borderRadius: 16, overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
                     <PortfolioCanvas portfolio={portfolio} isPreview={true} />
                   </div>
