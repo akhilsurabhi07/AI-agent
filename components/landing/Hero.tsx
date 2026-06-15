@@ -230,7 +230,7 @@ export default function Hero() {
                 letterSpacing: '-0.03em',
               }}
             >
-              Build{' '}
+              Build an{' '}
               <span
                 style={{
                   background: 'linear-gradient(135deg, #5b52e8 0%, #7b74f0 100%)',
@@ -239,10 +239,10 @@ export default function Hero() {
                   backgroundClip: 'text',
                 }}
               >
-                ATS-Optimized
+                Awesome Portfolio
               </span>
               <br />
-              Resumes in Seconds
+              from Your Resume
             </h1>
           </div>
 
@@ -258,16 +258,15 @@ export default function Hero() {
                 fontFamily: 'DM Sans, sans-serif',
               }}
             >
-              Your AI career assistant that crafts resumes tailored to every job
-              description — getting you past the bots and into interviews.
+              Turn your static resume PDF into a live, interactive, and beautifully animated portfolio website hosted instantly. Powered by Groq AI.
             </p>
           </div>
 
           {/* CTAs */}
           <div className="anim-4">
             <div className="hero-cta-row">
-              <Link href="/auth/signup" className="hero-btn-primary">
-                Start Free — No credit card
+              <Link href="/create" className="hero-btn-primary">
+                Create Your Portfolio ⚡
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
