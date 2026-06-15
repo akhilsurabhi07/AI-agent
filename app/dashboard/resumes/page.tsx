@@ -1,10 +1,74 @@
 'use client';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import ResumeCard from '@/components/dashboard/ResumeCard';
-import { mockResumes } from '@/lib/data';
+import { useAuthHeader } from '@/lib/auth-context';
+import { Resume } from '@/types';
+
+// Helper to format date as relative time
+function formatRelativeTime(dateStr: string): string {
+  try {
+    const date = new Date(dateStr);
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMins = Math.floor(diffMs / (1000 * 60));
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+    if (diffMins < 1) return 'just now';
+    if (diffMins < 60) return `${diffMins}m ago`;
+    if (diffHours < 24) return `${diffHours}h ago`;
+    if (diffDays === 1) return 'yesterday';
+    if (diffDays < 7) return `${diffDays}d ago`;
+    
+    return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  } catch {
+    return 'recently';
+  }
+}
 
 export default function ResumesPage() {
+  const authHeader = useAuthHeader();
+  const [resumes, setResumes] = useState<Resume[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    if (!authHeader) return;
+    
+    setLoading(true);
+    fetch('/api/resume', {
+      headers: {
+        Authorization: authHeader,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.resumes) {
+          // Map database response to Resume types
+          const mapped = data.resumes.map((r: any) => ({
+            id: r.id,
+            userId: r.user_id,
+            title: r.title,
+            template: r.template || 'modern',
+            atsScore: r.ats_score ?? 0,
+            lastEdited: formatRelativeTime(r.updated_at),
+            status: r.status || 'draft',
+            data: r.data || {},
+          }));
+          setResumes(mapped);
+        }
+      })
+      .catch((err) => console.error('Failed to load resumes:', err))
+      .finally(() => setLoading(false));
+  }, [authHeader]);
+
+  // Filter resumes by search query
+  const filteredResumes = resumes.filter((r) =>
+    r.title.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <>
       <style>{`
@@ -34,12 +98,18 @@ export default function ResumesPage() {
             padding: 16px 16px 48px;
           }
         }
+        @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+        .shimmer-card {
+          height: 240px; border-radius: 18px; border: 1px solid #e5e1da;
+          background: linear-gradient(90deg, #faf7f4 25%, #f0ede8 50%, #faf7f4 75%);
+          background-size: 200% 100%; animation: shimmer 1.4s infinite;
+        }
       `}</style>
 
       <div>
         <DashboardHeader
           title="My Resumes"
-          subtitle={`${mockResumes.length} resumes`}
+          subtitle={loading ? 'Loading resumes...' : `${resumes.length} resumes`}
           action={{ label: 'New Resume', href: '/dashboard/resume-builder' }}
         />
         <div className="resumes-layout-container">
@@ -50,30 +120,39 @@ export default function ResumesPage() {
                 style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
                 <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
               </svg>
-              <input placeholder="Search resumes..." className="search-input" />
+              <input
+                placeholder="Search resumes..."
+                className="search-input"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
             </div>
-            <button style={{ padding: '11px 18px', borderRadius: 12, background: '#faf7f4', border: '1px solid #cdc8c0', color: '#57534e', fontSize: 14, fontFamily: 'DM Sans, sans-serif', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, transition: 'all 0.2s' }}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-              </svg>
-              Filter
-            </button>
           </div>
 
           {/* Grid */}
           <div className="grid-3">
-            {mockResumes.map(r => <ResumeCard key={r.id} resume={r} />)}
-            <Link href="/dashboard/resume-builder" className="new-card">
-              <div style={{ width: 48, height: 48, borderRadius: 14, background: 'rgba(91,82,232,0.08)', border: '1px solid rgba(91,82,232,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b52e8" strokeWidth="2.5">
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
-              </div>
-              <div style={{ textAlign: 'center' }}>
-                <p style={{ fontSize: 14, fontWeight: 600, color: '#1c1917', fontFamily: 'DM Sans, sans-serif', margin: '0 0 4px' }}>Create New Resume</p>
-                <p style={{ fontSize: 13, color: '#a8a29e', fontFamily: 'DM Sans, sans-serif', margin: 0 }}>AI-powered builder</p>
-              </div>
-            </Link>
+            {loading ? (
+              <>
+                <div className="shimmer-card" />
+                <div className="shimmer-card" />
+                <div className="shimmer-card" />
+              </>
+            ) : (
+              <>
+                {filteredResumes.map(r => <ResumeCard key={r.id} resume={r} />)}
+                <Link href="/dashboard/resume-builder" className="new-card">
+                  <div style={{ width: 48, height: 48, borderRadius: 14, background: 'rgba(91,82,232,0.08)', border: '1px solid rgba(91,82,232,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b52e8" strokeWidth="2.5">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </div>
+                  <div style={{ textAlign: 'center' }}>
+                    <p style={{ fontSize: 14, fontWeight: 600, color: '#1c1917', fontFamily: 'DM Sans, sans-serif', margin: '0 0 4px' }}>Create New Resume</p>
+                    <p style={{ fontSize: 13, color: '#a8a29e', fontFamily: 'DM Sans, sans-serif', margin: 0 }}>AI-powered builder</p>
+                  </div>
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>

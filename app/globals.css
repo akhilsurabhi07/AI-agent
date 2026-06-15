@@ -242,3 +242,73 @@ img, video { max-width: 100%; height: auto; }
     .show-mobile-flex { display: flex !important; }
   }
 }
+
+/* ── Portfolio specific components & animations ── */
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: #36E0C8;
+  }
+
+  .container-x {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 1200px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  /* Subtle glass surface used by cards and nav */
+  .glass {
+    background: rgba(20, 26, 48, 0.55);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(42, 51, 88, 0.7);
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(to right, #7C5CFF, #36E0C8, #FF8A5C);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50%       { transform: scale(2.2); filter: brightness(3); }
+}
+
+@keyframes scanBeam {
+  0%   { top: -2px; opacity: 0; }
+  4%   { opacity: 0.35; }
+  96%  { opacity: 0.35; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes pulseRing {
+  0%   { transform: scale(0.8); opacity: 0.55; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  33%      { transform: translateY(-18px) scale(1.15); }
+  66%      { transform: translateY(10px) scale(0.9); }
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate(8%, 6%) rotate(180deg) scale(1.08); }
+  100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+}
+
