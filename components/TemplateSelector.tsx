@@ -240,7 +240,7 @@ export default function TemplateSelector({ data, onSelect }: Props) {
                   <button
                     type="button"
                     onClick={() => onSelect(t.id)}
-                    className="mt-5 w-full rounded-xl bg-surface-2 py-2.5 text-sm font-medium transition-all group-hover:bg-violet group-hover:text-white"
+                    className="mt-5 w-full rounded-xl border border-line bg-white/5 py-2.5 text-sm font-medium transition-all group-hover:border-violet group-hover:bg-violet group-hover:text-white"
                   >
                     Use this template →
                   </button>
