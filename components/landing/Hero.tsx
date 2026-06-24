@@ -185,44 +185,14 @@ export default function Hero() {
             textAlign: 'center',
           }}
         >
-          {/* Badge */}
-          <div className="anim-1">
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '8px 20px',
-                borderRadius: 99,
-                background: '#faf7f4',
-                border: '1px solid #cdc8c0',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-                marginBottom: 36,
-              }}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="#5b52e8">
-                <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z" />
-              </svg>
-              <span
-                style={{
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: '#5b52e8',
-                  fontFamily: 'DM Sans, sans-serif',
-                  letterSpacing: '0.01em',
-                }}
-              >
-                Powered by Groq AI — llama-3.3-70b
-              </span>
-            </div>
-          </div>
+          {/* No badge — removed tagline */}
 
           {/* Headline */}
-          <div className="anim-2">
+          <div className="anim-1">
             <h1
               style={{
                 fontFamily: 'Syne, sans-serif',
-                fontSize: 'clamp(40px, 7vw, 72px)',
+                fontSize: 'clamp(38px, 6.5vw, 68px)',
                 fontWeight: 800,
                 lineHeight: 1.06,
                 color: '#1c1917',
@@ -230,7 +200,7 @@ export default function Hero() {
                 letterSpacing: '-0.03em',
               }}
             >
-              Build an{' '}
+              Your Career,{' '}
               <span
                 style={{
                   background: 'linear-gradient(135deg, #5b52e8 0%, #7b74f0 100%)',
@@ -239,51 +209,72 @@ export default function Hero() {
                   backgroundClip: 'text',
                 }}
               >
-                Awesome Portfolio
+                Supercharged
               </span>
               <br />
-              from Your Resume
+              by AI
             </h1>
           </div>
 
           {/* Sub */}
-          <div className="anim-3">
+          <div className="anim-2">
             <p
               style={{
                 fontSize: 18,
                 color: '#57534e',
                 lineHeight: 1.7,
-                maxWidth: 540,
-                margin: '0 auto 44px',
+                maxWidth: 600,
+                margin: '0 auto 28px',
                 fontFamily: 'DM Sans, sans-serif',
               }}
             >
-              Turn your static resume PDF into a live, interactive, and beautifully animated portfolio website hosted instantly. Powered by Groq AI.
+              Build your portfolio, ace ATS scores, match jobs with AI, chat with your resume, and land your dream role — all in one platform.
             </p>
+            {/* Feature pills */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginBottom: 44 }}>
+              {[
+                { icon: '🚀', label: 'Portfolio Builder' },
+                { icon: '📊', label: 'ATS Score Checker' },
+                { icon: '🤖', label: 'AI Resume Assistant' },
+                { icon: '🎯', label: 'Job Match Analyzer' },
+                { icon: '🌐', label: 'Free Hosting on Reshire' },
+              ].map((f, i) => (
+                <span key={i} style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  padding: '7px 16px', borderRadius: 99,
+                  background: '#faf7f4', border: '1px solid #cdc8c0',
+                  fontSize: 13, fontWeight: 600, color: '#1c1917',
+                  fontFamily: 'DM Sans, sans-serif',
+                  boxShadow: '0 1px 4px rgba(0,0,0,0.05)',
+                }}>
+                  {f.icon} {f.label}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* CTAs */}
-          <div className="anim-4">
+          <div className="anim-3">
             <div className="hero-cta-row">
-              <Link href="/create" className="hero-btn-primary">
-                Create Your Portfolio ⚡
+              <Link href="/auth/signup" className="hero-btn-primary">
+                Get Started Free ⚡
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </Link>
               <Link href="#features" className="hero-btn-secondary">
-                See how it works
+                See all features
               </Link>
             </div>
           </div>
 
           {/* Social proof */}
-          <div className="anim-5">
+          <div className="anim-4">
             <div className="hero-proof-row">
               {[
                 { icon: '✓', text: 'Free to start — no card needed', color: '#16a34a' },
-                { icon: '⚡', text: 'Powered by Groq AI (llama-3.3-70b)', color: '#5b52e8' },
-                { icon: '✓', text: 'ATS-optimized in minutes', color: '#16a34a' },
+                { icon: '⚡', text: 'Publish on reshire.in instantly', color: '#5b52e8' },
+                { icon: '✓', text: 'Used by students & professionals', color: '#16a34a' },
               ].map((p, i) => (
                 <div key={i} className="proof-pill">
                   <span style={{ color: p.color, fontWeight: 700, fontSize: 14 }}>{p.icon}</span>
@@ -331,7 +322,7 @@ export default function Hero() {
                     fontWeight: 500,
                   }}
                 >
-                  app.resumeai.in/dashboard
+                  reshire.in/dashboard
                 </div>
               </div>
 

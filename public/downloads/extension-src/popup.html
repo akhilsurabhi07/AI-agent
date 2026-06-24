@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reshire AI Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 380px;
+      min-height: 500px;
+      font-family: 'DM Sans', sans-serif;
+      background: #0f0c1d;
+      color: #f5f5f4;
+      overflow-x: hidden;
+    }
+
+    /* ── Screens ─────────────────── */
+    .screen { display: none; flex-direction: column; }
+    .screen.active { display: flex; }
+
+    /* ── Header ──────────────────── */
+    .header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      padding: 16px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-brand { display: flex; align-items: center; gap: 10px; }
+    .header-logo { font-size: 20px; }
+    .header-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: white; }
+    .header-sub { font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 1px; }
+    .plan-badge {
+      font-size: 9px; font-weight: 800; padding: 3px 9px; border-radius: 99px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .plan-badge.gold { background: rgba(245,158,11,0.2); color: #f59e0b; border: 1px solid rgba(245,158,11,0.35); }
+    .plan-badge.pro  { background: rgba(91,82,232,0.2);  color: #818cf8; border: 1px solid rgba(91,82,232,0.35);  }
+    .plan-badge.free { background: rgba(255,255,255,0.08); color: #9ca3af; border: 1px solid rgba(255,255,255,0.12); }
+
+    /* ── Auth Screen ─────────────── */
+    #screen-auth { padding: 32px 24px; align-items: center; text-align: center; gap: 20px; }
+    .auth-icon { font-size: 48px; }
+    .auth-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: white; }
+    .auth-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; max-width: 280px; }
+    .btn-primary {
+      width: 100%; padding: 13px; border-radius: 12px;
+      background: linear-gradient(135deg, #5b52e8, #7c3aed);
+      color: white; font-weight: 700; font-size: 14px; border: none;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      box-shadow: 0 4px 16px rgba(91,82,232,0.4);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #1e1b4b; box-shadow: 0 4px 16px rgba(217,119,6,0.4);
+    }
+    .btn-secondary {
+      width: 100%; padding: 11px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7);
+      font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+    /* ── Free Screen ─────────────── */
+    #screen-free { padding: 0; }
+    .upgrade-wall { padding: 28px 22px; text-align: center; position: relative; overflow: hidden; }
+    .upgrade-wall::before {
+      content: ''; position: absolute; top: -80px; right: -80px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(91,82,232,0.15); filter: blur(40px); pointer-events: none;
+    }
+    .upgrade-wall::after {
+      content: ''; position: absolute; bottom: -60px; left: -60px;
+      width: 160px; height: 160px; border-radius: 50%;
+      background: rgba(217,119,6,0.12); filter: blur(40px); pointer-events: none;
+    }
+    .upgrade-emoji { font-size: 44px; margin-bottom: 14px; position: relative; z-index: 1; }
+    .upgrade-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: white; margin-bottom: 8px; position: relative; z-index: 1; }
+    .upgrade-desc { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 20px; position: relative; z-index: 1; }
+    .steps-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 22px; position: relative; z-index: 1; }
+    .step-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 12px; flex: 1; text-align: center; }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(91,82,232,0.4); border: 2px solid #5b52e8; display: grid; place-items: center; font-weight: 800; font-size: 13px; margin: 0 auto 8px; }
+    .step-label { font-size: 11px; font-weight: 700; color: white; }
+    .step-sub { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+    .cta-buttons { display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 1; }
+
+    /* ── Pro / Gold screens ───────── */
+    #screen-jobs { flex-direction: column; }
+    .tab-bar { display: flex; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .tab-btn { flex: 1; padding: 10px 6px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    .tab-btn.active { color: #818cf8; border-bottom-color: #5b52e8; background: rgba(91,82,232,0.06); }
+
+    /* Job list */
+    .jobs-panel { flex: 1; overflow-y: auto; padding: 12px; max-height: 360px; }
+    .job-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px; margin-bottom: 8px; transition: background 0.2s; }
+    .job-card:hover { background: rgba(255,255,255,0.08); }
+    .job-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: white; margin-bottom: 2px; }
+    .job-company { font-size: 11px; color: #818cf8; font-weight: 600; margin-bottom: 4px; }
+    .job-location { font-size: 11px; color: rgba(255,255,255,0.4); }
+    .job-badges { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
+    .badge { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+    .badge-linkedin { background: rgba(0,119,181,0.2); color: #60a5fa; }
+    .badge-naukri   { background: rgba(224,90,43,0.2);  color: #fb923c; }
+    .badge-other    { background: rgba(91,82,232,0.2);  color: #818cf8; }
+    .badge-admin    { background: rgba(124,58,237,0.2); color: #c4b5fd; }
+    .badge-gold     { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    .badge-live     { background: rgba(22,163,74,0.2);  color: #4ade80; animation: pulse 2s infinite; }
+    .job-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .btn-apply { padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; transition: opacity 0.15s; }
+    .btn-tailor { background: rgba(91,82,232,0.15); color: #818cf8; border: 1px solid rgba(91,82,232,0.3); }
+    .btn-tailor:hover { background: rgba(91,82,232,0.25); }
+    .btn-score { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.1); }
+    .btn-gold-lock { background: rgba(217,119,6,0.1); color: #fbbf24; border: 1px solid rgba(217,119,6,0.25); font-size: 10px; cursor: pointer; }
+
+    /* ── Score / Tailor panel ─────── */
+    .result-panel { margin: 8px 12px; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; font-size: 12px; }
+    .result-panel .label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .score-ring { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; }
+    .score-ring.good { color: #4ade80; }
+    .score-ring.mid  { color: #818cf8; }
+    .score-ring.low  { color: #f87171; }
+    .tailor-text { font-size: 11px; color: rgba(255,255,255,0.7); line-height: 1.5; max-height: 100px; overflow-y: auto; white-space: pre-wrap; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 8px; margin-top: 6px; }
+
+    /* ── Tracker ─────────────────── */
+    .tracker-panel { padding: 12px; }
+    .stage-col { margin-bottom: 12px; }
+    .stage-title { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .stage-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 9px; padding: 9px 10px; margin-bottom: 5px; }
+    .stage-card .job-title { font-size: 12px; }
+    .stage-card .job-company { font-size: 10px; }
+
+    /* ── Upload panel ─────────────── */
+    .upload-panel { padding: 12px; }
+    .upload-box { border: 2px dashed rgba(255,255,255,0.15); border-radius: 14px; padding: 24px; text-align: center; cursor: pointer; transition: border-color 0.2s; }
+    .upload-box:hover { border-color: rgba(91,82,232,0.5); }
+    .upload-box input { display: none; }
+    .upload-icon { font-size: 32px; margin-bottom: 8px; }
+    .upload-label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.7); margin-bottom: 4px; }
+    .upload-sub { font-size: 11px; color: rgba(255,255,255,0.35); }
+
+    /* ── Status / loading ─────────── */
+    .loading { padding: 24px; text-align: center; color: rgba(255,255,255,0.4); font-size: 12px; }
+    .spinner { width: 24px; height: 24px; border: 2px solid rgba(255,255,255,0.1); border-top-color: #818cf8; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 10px; }
+    .error-msg { padding: 10px 14px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 9px; font-size: 12px; color: #f87171; margin: 8px 12px; }
+    .success-msg { padding: 10px 14px; background: rgba(22,163,74,0.1); border: 1px solid rgba(22,163,74,0.2); border-radius: 9px; font-size: 12px; color: #4ade80; margin: 8px 12px; }
+
+    /* Footer */
+    .footer { padding: 10px 18px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; }
+    .footer-link { font-size: 10px; color: rgba(255,255,255,0.3); text-decoration: none; }
+    .footer-link:hover { color: rgba(255,255,255,0.6); }
+    .logout-btn { font-size: 10px; color: rgba(255,255,255,0.3); background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .logout-btn:hover { color: #f87171; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  </style>
+</head>
+<body>
+
+<!-- ── AUTH SCREEN ─────────────────────────── -->
+<div id="screen-auth" class="screen active">
+  <div style="background:linear-gradient(135deg,#1e1b4b,#312e81);padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.08)">
+    <div style="font-size:44px;margin-bottom:8px">⚡</div>
+    <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:white">Reshire AI Agent</div>
+    <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:3px">AI job matching · Resume tailoring · Auto-apply</div>
+  </div>
+  <div style="padding:28px 22px;display:flex;flex-direction:column;gap:14px">
+    <div class="auth-icon" style="text-align:center">🔐</div>
+    <div class="auth-title" style="text-align:center">Sign in to continue</div>
+    <div class="auth-desc" style="text-align:center;margin:0 auto">Access your Reshire account to activate the AI Job Agent in your browser.</div>
+    <div style="height:1px;background:rgba(255,255,255,0.07)"></div>
+    <div id="auth-error" class="error-msg" style="display:none"></div>
+    <input id="auth-email" type="email" placeholder="your@email.com"
+      style="padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:white;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;width:100%;" />
+    <input id="auth-password" type="password" placeholder="Password"
+      style="padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:white;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;width:100%;" />
+    <button id="btn-signin" class="btn-primary">Sign In</button>
+    <a href="https://reshire.in/auth/signup" target="_blank" class="btn-secondary" style="text-align:center;text-decoration:none;display:block;padding:11px;">
+      Create Free Account ↗
+    </a>
+    <div id="auth-loading" class="loading" style="display:none">
+      <div class="spinner"></div>Signing in…
+    </div>
+  </div>
+</div>
+
+<!-- ── FREE PLAN SCREEN ────────────────────── -->
+<div id="screen-free" class="screen">
+  <div class="header">
+    <div class="header-brand">
+      <div class="header-logo">⚡</div>
+      <div><div class="header-title">Reshire Agent</div><div class="header-sub">Upgrade to access jobs</div></div>
+    </div>
+    <span class="plan-badge free">Free</span>
+  </div>
+  <div class="upgrade-wall">
+    <div class="upgrade-emoji">🚀</div>
+    <div class="upgrade-title">Enable Membership to Get Hired</div>
+    <div class="upgrade-desc">Unlock live jobs from LinkedIn, Naukri, and Reshire-exclusive openings. Get matched and hired in 2 steps.</div>
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-label">Upload Resume</div>
+        <div class="step-sub">One-time setup</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-label">Get Hired</div>
+        <div class="step-sub">AI applies for you</div>
+      </div>
+    </div>
+    <div class="cta-buttons">
+      <a href="https://reshire.in/dashboard/settings" target="_blank" class="btn-primary" style="text-decoration:none;text-align:center;display:block;padding:13px">
+        ⚡ Upgrade to Pro — ₹149<span style="font-size:11px;opacity:.7;text-decoration:line-through">₹299</span>/mo
+      </a>
+      <a href="https://reshire.in/dashboard/settings" target="_blank" class="btn-primary btn-gold" style="text-decoration:none;text-align:center;display:block;padding:13px">
+        👑 Gold — ₹299<span style="font-size:11px;opacity:.7;text-decoration:line-through">₹599</span>/mo · Full AI access
+      </a>
+      <button id="free-logout-btn" class="btn-secondary" style="font-size:12px">Sign Out</button>
+    </div>
+    <div style="font-size:10px;color:rgba(255,255,255,0.25);margin-top:14px">20-day offer pricing · Cancel anytime</div>
+  </div>
+</div>
+
+<!-- ── PRO / GOLD JOBS SCREEN ──────────────── -->
+<div id="screen-jobs" class="screen">
+  <div class="header">
+    <div class="header-brand">
+      <div class="header-logo">⚡</div>
+      <div>
+        <div class="header-title">Reshire Agent</div>
+        <div class="header-sub" id="header-sub">Fetching jobs…</div>
+      </div>
+    </div>
+    <span class="plan-badge" id="plan-badge">—</span>
+  </div>
+
+  <!-- Tab bar -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="jobs">⚡ Jobs</button>
+    <button class="tab-btn" data-tab="tracker">📋 Tracker</button>
+    <button class="tab-btn" data-tab="resume">📄 Resume</button>
+    <button class="tab-btn" data-tab="ats">🎯 ATS</button>
+  </div>
+
+  <!-- Jobs tab -->
+  <div id="tab-jobs" class="tab-content">
+    <div style="padding:8px 12px;display:flex;gap:6px;border-bottom:1px solid rgba(255,255,255,0.06)">
+      <input id="job-search" placeholder="Search roles, companies…"
+        style="flex:1;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);color:white;font-size:12px;font-family:'DM Sans',sans-serif;outline:none;" />
+      <button id="btn-search" style="padding:8px 12px;border-radius:8px;background:rgba(91,82,232,0.3);color:#818cf8;border:1px solid rgba(91,82,232,0.3);font-size:11px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">
+        Search
+      </button>
+    </div>
+    <div id="jobs-loading" class="loading"><div class="spinner"></div>Loading live jobs…</div>
+    <div id="jobs-error" class="error-msg" style="display:none"></div>
+    <div id="jobs-list" class="jobs-panel" style="display:none"></div>
+  </div>
+
+  <!-- Tracker tab -->
+  <div id="tab-tracker" class="tab-content" style="display:none">
+    <div id="tracker-lock" style="padding:28px 20px;text-align:center;display:none">
+      <div style="font-size:36px;margin-bottom:12px">📋</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:white;margin-bottom:8px">Application Tracker</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:16px;line-height:1.6">Track every application from Applied to Offer. Gold feature.</div>
+      <a href="https://reshire.in/dashboard/settings" target="_blank" class="btn-primary btn-gold" style="text-decoration:none;text-align:center;display:block;padding:11px;font-size:13px">👑 Upgrade to Gold</a>
+    </div>
+    <div id="tracker-content" class="tracker-panel" style="display:none">
+      <div id="tracker-list"></div>
+    </div>
+  </div>
+
+  <!-- Resume tab -->
+  <div id="tab-resume" class="tab-content" style="display:none">
+    <div class="upload-panel">
+      <label class="upload-box">
+        <input type="file" id="resume-file" accept=".pdf,.doc,.docx,.txt" />
+        <div class="upload-icon">📄</div>
+        <div class="upload-label" id="resume-label">Upload your resume</div>
+        <div class="upload-sub">PDF, DOC, DOCX, TXT</div>
+      </label>
+      <div id="resume-status" style="margin-top:10px"></div>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+        <input id="resume-headline" placeholder="Headline (e.g. Frontend Engineer)"
+          style="padding:9px 12px;border-radius:9px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);color:white;font-size:12px;font-family:'DM Sans',sans-serif;outline:none;width:100%;" />
+        <input id="resume-location" placeholder="Location (e.g. Bengaluru)"
+          style="padding:9px 12px;border-radius:9px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);color:white;font-size:12px;font-family:'DM Sans',sans-serif;outline:none;width:100%;" />
+        <button id="btn-save-profile" class="btn-primary" style="font-size:13px;padding:11px">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATS tab -->
+  <div id="tab-ats" class="tab-content" style="display:none">
+    <div class="upload-panel">
+      <div id="ats-gold-lock" style="padding:20px;text-align:center;display:none">
+        <div style="font-size:36px;margin-bottom:10px">🎯</div>
+        <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:white;margin-bottom:8px">ATS Score Check</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:14px">Analyse your resume against any job description. Gold only.</div>
+        <a href="https://reshire.in/dashboard/settings" target="_blank" class="btn-primary btn-gold" style="text-decoration:none;text-align:center;display:block;padding:11px;font-size:13px">👑 Upgrade to Gold</a>
+      </div>
+      <div id="ats-content" style="display:none;flex-direction:column;gap:10px">
+        <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.6)">Paste Job Description</div>
+        <textarea id="ats-jd" rows="5" placeholder="Paste the full job description here…"
+          style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);color:white;font-size:12px;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;width:100%;"></textarea>
+        <button id="btn-ats-score" class="btn-primary" style="font-size:13px;padding:11px">🎯 Check ATS Score</button>
+        <div id="ats-result" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="https://reshire.in/dashboard/chrome-agent" target="_blank" class="footer-link">Open Dashboard ↗</a>
+    <span style="font-size:10px;color:rgba(255,255,255,0.2)">v2.0 · Reshire AI</span>
+    <button id="main-logout-btn" class="logout-btn">Sign Out</button>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

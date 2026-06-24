@@ -71,7 +71,7 @@ export default function Page() {
   }
 
   return (
-    <div className="bg-ink text-fg min-h-screen font-body antialiased selection:bg-violet/35">
+    <div className="text-fg min-h-screen font-body antialiased selection:bg-violet/35">
       <AnimatePresence mode="wait">
         {view === "loading" && <Loader key="loader" />}
 

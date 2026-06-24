@@ -130,7 +130,7 @@ export default function Navbar() {
               </svg>
             </div>
             <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 19, fontWeight: 700, color: '#1c1917' }}>
-              Resume<span style={{ color: '#5b52e8' }}>AI</span>
+              Reshire<span style={{ color: '#5b52e8' }}>AI</span>
             </span>
           </Link>
 

@@ -4,12 +4,13 @@ import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
-const ADMIN_EMAIL = "harshavarun872@gmail.com";
+const ADMIN_EMAIL = "admin@reshire.in";
 
 const navItems = [
   { href: "/admin/dashboard", label: "Overview",  icon: "📊" },
   { href: "/admin/users",     label: "Members",   icon: "👥" },
   { href: "/admin/payments",  label: "Payments",  icon: "💳" },
+  { href: "/admin/jobs",      label: "Chrome Agent", icon: "🤖" },
   { href: "/admin/emails",    label: "Emails",    icon: "📧" },
   { href: "/admin/domains",   label: "Domains",   icon: "🌐" },
 ];
@@ -54,7 +55,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <Link href="/dashboard" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", marginBottom: 18 }}>
           <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg, #5b52e8, #a78bfa)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14 }}>⚡</div>
           <div>
-            <p style={{ fontSize: 14, fontWeight: 800, color: "#fff", margin: 0, fontFamily: "Syne, sans-serif" }}>ResumeAI</p>
+            <p style={{ fontSize: 14, fontWeight: 800, color: "#fff", margin: 0, fontFamily: "Syne, sans-serif" }}>ReshireAI</p>
             <p style={{ fontSize: 10, color: "#78716c", margin: 0 }}>Admin Console</p>
           </div>
         </Link>

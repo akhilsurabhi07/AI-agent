@@ -5,13 +5,27 @@
 
 -- 1. Create page_views table
 CREATE TABLE IF NOT EXISTS public.page_views (
-  id          uuid DEFAULT gen_random_uuid() PRIMARY KEY,
-  path        text NOT NULL,
-  user_id     uuid REFERENCES auth.users(id) ON DELETE SET NULL,
-  user_agent  text,
-  referer     text,
-  created_at  timestamptz DEFAULT now()
+  id              uuid DEFAULT gen_random_uuid() PRIMARY KEY,
+  path            text NOT NULL,
+  user_id         uuid REFERENCES auth.users(id) ON DELETE SET NULL,
+  user_agent      text,
+  referer         text,
+  ip              text,
+  country         text,
+  city            text,
+  country_region  text,
+  device          text,
+  browser         text,
+  created_at      timestamptz DEFAULT now()
 );
+
+-- In case the table was created previously without tracking columns, add them now
+ALTER TABLE public.page_views ADD COLUMN IF NOT EXISTS ip text;
+ALTER TABLE public.page_views ADD COLUMN IF NOT EXISTS country text;
+ALTER TABLE public.page_views ADD COLUMN IF NOT EXISTS city text;
+ALTER TABLE public.page_views ADD COLUMN IF NOT EXISTS country_region text;
+ALTER TABLE public.page_views ADD COLUMN IF NOT EXISTS device text;
+ALTER TABLE public.page_views ADD COLUMN IF NOT EXISTS browser text;
 
 -- 2. Indexes for fast admin queries
 CREATE INDEX IF NOT EXISTS page_views_created_at_idx ON public.page_views(created_at DESC);

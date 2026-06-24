@@ -13,7 +13,7 @@ const features = [
     icon: '🧠',
     bg: '#ede9fe',
     title: 'AI Resume Builder',
-    desc: 'Generate professional bullet points and descriptions instantly using Groq AI. Just describe your experience and watch AI craft compelling content.',
+    desc: 'Generate professional bullet points and descriptions instantly using Reshire AI. Just describe your experience and watch AI craft compelling content.',
     color: '#5b52e8',
     badge: 'Most Popular',
   },

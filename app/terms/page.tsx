@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Terms of Service — ResumeAI',
-  description: 'Terms and conditions governing your use of the ResumeAI platform.',
+  title: 'Terms of Service — ReshireAI',
+  description: 'Terms and conditions governing your use of the ReshireAI platform.',
 };
 
 export default function TermsPage() {
@@ -44,11 +44,11 @@ export default function TermsPage() {
         {[
           {
             title: '1. Acceptance',
-            body: 'By creating an account or using ResumeAI ("Service"), you agree to these Terms of Service. If you do not agree, do not use the Service.',
+            body: 'By creating an account or using ReshireAI ("Service"), you agree to these Terms of Service. If you do not agree, do not use the Service.',
           },
           {
             title: '2. Description of Service',
-            body: 'ResumeAI provides AI-powered tools to help users build, optimize, and tailor resumes. The Service includes an ATS score checker, job-description matcher, AI writing assistant, and resume templates. Features vary by subscription plan.',
+            body: 'ReshireAI provides AI-powered tools to help users build, optimize, and tailor resumes. The Service includes an ATS score checker, job-description matcher, AI writing assistant, and resume templates. Features vary by subscription plan.',
           },
           {
             title: '3. Account Responsibilities',
@@ -60,7 +60,7 @@ export default function TermsPage() {
           },
           {
             title: '5. AI-Generated Content',
-            body: 'The Service uses Groq\'s AI models to generate resume content and suggestions. AI output may be inaccurate or incomplete. You are solely responsible for reviewing, editing, and verifying all content before using it in job applications. ResumeAI does not guarantee employment outcomes.',
+            body: 'The Service uses advanced AI models to generate resume content and suggestions. AI output may be inaccurate or incomplete. You are solely responsible for reviewing, editing, and verifying all content before using it in job applications. Reshire does not guarantee employment outcomes.',
           },
           {
             title: '6. Payments and Subscriptions',
@@ -68,11 +68,11 @@ export default function TermsPage() {
           },
           {
             title: '7. Intellectual Property',
-            body: 'You retain ownership of the resume content you create. By using the Service, you grant ResumeAI a limited, non-exclusive licence to process your content solely to provide the features. ResumeAI owns all rights to the platform, design, and software.',
+            body: 'You retain ownership of the resume content you create. By using the Service, you grant ReshireAI a limited, non-exclusive licence to process your content solely to provide the features. ReshireAI owns all rights to the platform, design, and software.',
           },
           {
             title: '8. Limitation of Liability',
-            body: 'To the maximum extent permitted by Indian law, ResumeAI is not liable for indirect, incidental, or consequential damages including lost employment opportunities. Our total liability to you for any claim shall not exceed the amount you paid us in the last 3 months.',
+            body: 'To the maximum extent permitted by Indian law, ReshireAI is not liable for indirect, incidental, or consequential damages including lost employment opportunities. Our total liability to you for any claim shall not exceed the amount you paid us in the last 3 months.',
           },
           {
             title: '9. Termination',
@@ -88,7 +88,7 @@ export default function TermsPage() {
           },
           {
             title: '12. Contact',
-            body: 'Questions about these Terms? Email harshavarun872@gmail.com.',
+            body: 'Questions about these Terms? Email admin@reshire.in.',
           },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 36 }}>

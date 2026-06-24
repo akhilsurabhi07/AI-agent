@@ -12,15 +12,19 @@ interface SectionProps {
 
 export default function Section({ id, eyebrow, title, children }: SectionProps) {
   return (
-    <section id={id} className="relative scroll-mt-24 py-24 md:py-32">
-      <div className="container-x">
+    <section id={id} className="relative scroll-mt-24 py-24">
+      <div className="container-x flex flex-col items-center">
         <Reveal>
-          <p className="eyebrow mb-4">{eyebrow}</p>
-          <h2 className="mb-12 max-w-3xl font-display text-3xl font-bold leading-tight md:text-5xl">
-            {title}
-          </h2>
+          <div className="flex flex-col items-center text-center">
+            <p className="eyebrow mb-4">{eyebrow}</p>
+            <h2 className="section-title mb-12 max-w-3xl">
+              {title}
+            </h2>
+          </div>
         </Reveal>
-        {children}
+        <div className="w-full text-left">
+          {children}
+        </div>
       </div>
     </section>
   );

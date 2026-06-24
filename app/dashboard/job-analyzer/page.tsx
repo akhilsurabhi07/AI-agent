@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
@@ -69,7 +70,7 @@ const STEPS = [
   {
     num: 1,
     title: 'Install the Extension',
-    desc: 'Add ResumeAI Chrome Extension from the Chrome Web Store. It takes under 10 seconds.',
+    desc: 'Add ReshireAI Chrome Extension from the Chrome Web Store. It takes under 10 seconds.',
     icon: '🧩',
     accent: '#5b52e8',
   },
@@ -83,7 +84,7 @@ const STEPS = [
   {
     num: 3,
     title: 'Click the extension',
-    desc: 'Click the ResumeAI icon in your Chrome toolbar. It scans the page automatically.',
+    desc: 'Click the ReshireAI icon in your Chrome toolbar. It scans the page automatically.',
     icon: '⚡',
     accent: '#5b52e8',
   },
@@ -95,6 +96,20 @@ const STEPS = [
     accent: '#16a34a',
   },
 ];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] as const }
+  })
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.05 } }
+};
 
 export default function JobAnalyzerPage() {
   const [isPro, setIsPro] = useState(false);
@@ -145,8 +160,8 @@ export default function JobAnalyzerPage() {
 
   if (loading) {
     return (
-      <div style={{ background: '#efece7', minHeight: '100vh' }}>
-        <DashboardHeader title="Chrome Extension" subtitle="Scan any job profile in one click" />
+      <div style={{ background: '#efece7', minHeight: '100vh', fontFamily: 'DM Sans, sans-serif' }}>
+        <DashboardHeader title="Chrome Extension 🧩" subtitle="Scan any job profile in one click" />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: 80 }}>
           <div style={{ width: 32, height: 32, border: '3px solid #e0dbd3', borderTopColor: '#5b52e8', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
           <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
@@ -158,42 +173,82 @@ export default function JobAnalyzerPage() {
   // ── PRO gate ──────────────────────────────────────────────────────────────
   if (!isPro) {
     return (
-      <>
-        <style>{`@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }`}</style>
-        <div style={{ background: '#efece7', minHeight: '100vh' }}>
-          <DashboardHeader title="Chrome Extension" subtitle="Scan any job profile in one click" />
-          <div style={{ maxWidth: 560, margin: '60px auto', padding: '0 24px', textAlign: 'center', animation: 'fadeUp 0.4s ease' }}>
-            <div style={{ width: 80, height: 80, borderRadius: 24, background: 'linear-gradient(135deg,#5b52e8,#7c3aed)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', fontSize: 36, boxShadow: '0 8px 28px rgba(91,82,232,0.32)' }}>🧩</div>
-            <div style={{ display: 'inline-block', padding: '5px 16px', borderRadius: 99, background: 'rgba(91,82,232,0.10)', border: '1px solid rgba(91,82,232,0.25)', color: '#5b52e8', fontSize: 12, fontWeight: 700, fontFamily: 'DM Sans,sans-serif', marginBottom: 16 }}>⚡ PRO FEATURE</div>
-            <h2 style={{ fontFamily: 'Syne,sans-serif', fontSize: 28, fontWeight: 800, color: '#1c1917', marginBottom: 12, letterSpacing: '-0.02em' }}>
-              Chrome Extension
-            </h2>
-            <p style={{ fontSize: 15, color: '#57534e', lineHeight: 1.75, fontFamily: 'DM Sans,sans-serif', marginBottom: 28 }}>
-              Instantly scan your LinkedIn, Naukri, Foundit, and other profiles with one click — and get your full resume content extracted and ready to edit.
-            </p>
+      <div style={{ background: '#efece7', minHeight: '100vh', fontFamily: 'DM Sans, sans-serif' }}>
+        <DashboardHeader title="Chrome Extension 🧩" subtitle="Scan any job profile in one click" />
+        <div style={{ maxWidth: 560, margin: '60px auto', padding: '0 24px', textAlign: 'center' }}>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: 'spring', damping: 15 }}
+            style={{ width: 80, height: 80, borderRadius: 24, background: 'linear-gradient(135deg,#5b52e8,#7c3aed)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', fontSize: 36, boxShadow: '0 8px 28px rgba(91,82,232,0.32)' }}
+          >
+            🧩
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            style={{ display: 'inline-block', padding: '5px 16px', borderRadius: 99, background: 'rgba(91,82,232,0.10)', border: '1px solid rgba(91,82,232,0.25)', color: '#5b52e8', fontSize: 12, fontWeight: 700, marginBottom: 16 }}
+          >
+            ⚡ PRO FEATURE
+          </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            style={{ fontFamily: 'Syne,sans-serif', fontSize: 28, fontWeight: 800, color: '#1c1917', marginBottom: 12, letterSpacing: '-0.02em' }}
+          >
+            Chrome Extension
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            style={{ fontSize: 15, color: '#57534e', lineHeight: 1.75, marginBottom: 28 }}
+          >
+            Instantly scan your LinkedIn, Naukri, Foundit, and other profiles with one click — and get your full resume content extracted and ready to edit.
+          </motion.p>
 
-            <div className="analyzer-features-grid" style={{ marginBottom: 28, textAlign: 'left' }}>
-              {[
-                '✅ Scan LinkedIn profiles',
-                '✅ Scan Naukri resumes',
-                '✅ Scan Foundit profiles',
-                '✅ Scan Shine & Indeed',
-                '✅ Instant AI formatting',
-                '✅ One-click import to builder',
-              ].map(f => (
-                <div key={f} style={{ padding: '10px 14px', background: 'white', border: '1px solid #e0dbd3', borderRadius: 10, fontSize: 13, color: '#374151', fontFamily: 'DM Sans,sans-serif', fontWeight: 500 }}>{f}</div>
-              ))}
-            </div>
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="analyzer-features-grid"
+            style={{ marginBottom: 28, textAlign: 'left' }}
+          >
+            {[
+              '✅ Scan LinkedIn profiles',
+              '✅ Scan Naukri resumes',
+              '✅ Scan Foundit profiles',
+              '✅ Scan Shine & Indeed',
+              '✅ Instant AI formatting',
+              '✅ One-click import to builder',
+            ].map((f, idx) => (
+              <motion.div
+                key={f}
+                variants={fadeUp}
+                custom={idx}
+                style={{ padding: '10px 14px', background: 'white', border: '1px solid #e0dbd3', borderRadius: 10, fontSize: 13, color: '#374151', fontWeight: 500 }}
+              >
+                {f}
+              </motion.div>
+            ))}
+          </motion.div>
 
-            <Link href="/dashboard/settings" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '16px 32px', borderRadius: 14, background: 'linear-gradient(135deg,#5b52e8,#7c3aed)', color: 'white', fontSize: 16, fontWeight: 700, textDecoration: 'none', fontFamily: 'DM Sans,sans-serif', boxShadow: '0 6px 22px rgba(91,82,232,0.32)', marginBottom: 14 }}>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+          >
+            <Link href="/dashboard/settings" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '16px 32px', borderRadius: 14, background: 'linear-gradient(135deg,#5b52e8,#7c3aed)', color: 'white', fontSize: 16, fontWeight: 700, textDecoration: 'none', boxShadow: '0 6px 22px rgba(91,82,232,0.32)', marginBottom: 14 }}>
               ⚡ Upgrade to Pro — ₹79/mo
             </Link>
-            <p style={{ fontSize: 13, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif' }}>
+            <p style={{ fontSize: 13, color: '#a8a29e' }}>
               Includes unlimited AI credits, all templates, and full Chrome Extension access
             </p>
-          </div>
+          </motion.div>
         </div>
-      </>
+      </div>
     );
   }
 
@@ -201,8 +256,6 @@ export default function JobAnalyzerPage() {
   return (
     <>
       <style>{`
-        @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
-        @keyframes pulse  { 0%,100%{opacity:1} 50%{opacity:0.4} }
         .plat-card {
           display:flex; flex-direction:column; gap:10px; padding:18px 20px;
           background:white; border:1.5px solid #e0dbd3; border-radius:16px;
@@ -290,104 +343,105 @@ export default function JobAnalyzerPage() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 32px;
-          flex-wrap: wrap;
-          animation: fadeUp 0.4s ease;
+          gap: 40px;
           position: relative;
           overflow: hidden;
         }
-        .hero-banner-features {
-          position: relative;
-          z-index: 1;
-          display: flex;
-          gap: 12px;
-          flex-shrink: 0;
+        
+        /* Mock extension styles */
+        @keyframes pulseDot {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.5; transform: scale(0.75); }
         }
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-6px); }
+        }
+        .ext-popup-btn-primary {
+          display: block;
+          width: 100%;
+          padding: 10px;
+          border-radius: 8px;
+          background: #5b52e8;
+          color: white;
+          font-size: 12px;
+          font-weight: 700;
+          text-align: center;
+          border: none;
+          cursor: pointer;
+          font-family: 'DM Sans', sans-serif;
+          transition: all 0.2s;
+          box-sizing: border-box;
+        }
+        .ext-popup-btn-primary:hover { background: #4f47d0; }
+        .ext-popup-btn-secondary {
+          display: block;
+          width: 100%;
+          padding: 10px;
+          border-radius: 8px;
+          background: #efece7;
+          color: #57534e;
+          font-size: 12px;
+          font-weight: 700;
+          text-align: center;
+          border: 1px solid #cdc8c0;
+          cursor: pointer;
+          font-family: 'DM Sans', sans-serif;
+          transition: all 0.2s;
+          box-sizing: border-box;
+        }
+        .ext-popup-btn-secondary:hover { border-color: #a8a29e; background: #e8e4de; }
 
         @media (max-width: 992px) {
-          .platforms-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-          .steps-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
+          .platforms-grid { grid-template-columns: repeat(2, 1fr); }
+          .steps-grid { grid-template-columns: repeat(2, 1fr); }
         }
-
+        @media (max-width: 900px) {
+          .ext-mock-wrap { display: none !important; }
+        }
         @media (max-width: 768px) {
-          .hero-banner-wrap {
-            padding: 32px 24px;
-            flex-direction: column;
-            align-items: flex-start;
-          }
-          .hero-banner-features {
-            width: 100%;
-            justify-content: space-between;
-          }
-          .wishlist-form {
-            flex-direction: column;
-            width: 100%;
-          }
-          .wishlist-submit {
-            width: 100%;
-          }
+          .hero-banner-wrap { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+          .wishlist-form { flex-direction: column; width: 100%; }
+          .wishlist-submit { width: 100%; }
         }
-
         @media (max-width: 576px) {
-          .platforms-grid {
-            grid-template-columns: 1fr;
-          }
-          .steps-grid {
-            grid-template-columns: 1fr;
-          }
-          .hero-banner-features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            width: 100%;
-          }
+          .platforms-grid { grid-template-columns: 1fr; }
+          .steps-grid { grid-template-columns: 1fr; }
         }
-
-        .analyzer-features-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 10px;
-        }
-        .analyzer-tips-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 10px;
-        }
+        .analyzer-features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .analyzer-tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         @media (max-width: 640px) {
-          .analyzer-features-grid {
-            grid-template-columns: 1fr;
-          }
-          .analyzer-tips-grid {
-            grid-template-columns: 1fr;
-          }
+          .analyzer-features-grid { grid-template-columns: 1fr; }
+          .analyzer-tips-grid { grid-template-columns: 1fr; }
         }
       `}</style>
 
-      <div style={{ background: '#efece7', minHeight: '100vh' }}>
+      <div style={{ background: '#efece7', minHeight: '100vh', fontFamily: 'DM Sans, sans-serif' }}>
         <DashboardHeader
-          title="Chrome Extension"
+          title="Chrome Extension 🧩"
           subtitle="Scan any job profile — LinkedIn, Naukri, Foundit and more — in one click"
         />
 
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 28px', display: 'flex', flexDirection: 'column', gap: 32 }}>
 
           {/* ── Hero CTA ── */}
-          <div className="hero-banner-wrap">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="hero-banner-wrap"
+          >
             <div style={{ position: 'absolute', top: -60, right: -60, width: 240, height: 240, borderRadius: '50%', background: 'rgba(167,139,250,0.10)', pointerEvents: 'none' }} />
             <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle,rgba(255,255,255,0.05) 1px,transparent 1px)', backgroundSize: '28px 28px', pointerEvents: 'none' }} />
             <div style={{ position: 'relative', zIndex: 1, flex: 1, minWidth: 280 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
                 <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 0 3px rgba(74,222,128,0.25)', animation: 'pulse 2s infinite' }} />
-                <span style={{ fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,0.7)', fontFamily: 'DM Sans,sans-serif' }}>PRO · Active on your account</span>
+                <span style={{ fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,0.7)' }}>PRO · Active on your account</span>
               </div>
               <h2 style={{ fontFamily: 'Syne,sans-serif', fontSize: 28, fontWeight: 800, color: 'white', margin: '0 0 10px', letterSpacing: '-0.02em' }}>
-                ResumeAI Chrome Extension
+                ReshireAI Chrome Extension
               </h2>
-              <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.65)', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.65, margin: '0 0 16px', maxWidth: 520 }}>
+              <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.65)', lineHeight: 1.65, margin: '0 0 16px', maxWidth: 520 }}>
                 Instantly scan your LinkedIn, Naukri, Foundit, and other profiles with one click — and get your full resume content extracted and ready to edit.
               </p>
 
@@ -395,7 +449,7 @@ export default function JobAnalyzerPage() {
               <div style={{ marginTop: 24 }}>
                 <span style={{ fontSize: 12, fontWeight: 700, color: '#a78bfa', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: 8 }}>🚀 Chrome Extension — Coming Soon</span>
                 {submitted ? (
-                  <div style={{ color: '#4ade80', fontWeight: 600, fontSize: 14 }}>{msg}</div>
+                  <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} style={{ color: '#4ade80', fontWeight: 600, fontSize: 14 }}>{msg}</motion.div>
                 ) : (
                   <form onSubmit={handleJoinWishlist} className="wishlist-form">
                     <input
@@ -411,59 +465,235 @@ export default function JobAnalyzerPage() {
                     </button>
                   </form>
                 )}
-                {!submitted && msg && <p style={{ fontSize: 12, color: '#ef4444', marginTop: 6, margin: '6px 0 0' }}>{msg}</p>}
+                {!submitted && msg && <p style={{ fontSize: 12, color: '#ef4444', marginTop: 6 }}>{msg}</p>}
               </div>
 
             </div>
-            <div className="hero-banner-features">
-              {[
-                { icon: '🔍', label: 'Auto-scan' },
-                { icon: '⚡', label: 'Instant extract' },
-                { icon: '📋', label: 'Copy-ready' },
-              ].map(b => (
-                <div key={b.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '16px 18px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)', borderRadius: 14, minWidth: 80, flex: 1, textAlign: 'center' }}>
-                  <span style={{ fontSize: 24 }}>{b.icon}</span>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.8)', fontFamily: 'DM Sans,sans-serif' }}>{b.label}</span>
+            
+            {/* RIGHT Column: browser mockup & extension popup */}
+            <div
+              className="ext-mock-wrap"
+              style={{ flexShrink: 0, position: 'relative', width: 370, zIndex: 1 }}
+            >
+              {/* Browser window */}
+              <div
+                style={{
+                  background: '#faf7f4',
+                  border: '1px solid #cdc8c0',
+                  borderRadius: 20,
+                  overflow: 'hidden',
+                  boxShadow: '0 14px 44px rgba(0,0,0,0.11)',
+                }}
+              >
+                {/* Browser bar */}
+                <div
+                  style={{
+                    background: '#e8e4de',
+                    borderBottom: '1px solid #cdc8c0',
+                    padding: '11px 14px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 8,
+                  }}
+                >
+                  <div style={{ display: 'flex', gap: 5 }}>
+                    {['#ff5f57', '#febc2e', '#28c840'].map(c => (
+                      <div key={c} style={{ width: 10, height: 10, borderRadius: '50%', background: c }} />
+                    ))}
+                  </div>
+                  <div
+                    style={{
+                      flex: 1,
+                      background: '#faf7f4',
+                      border: '1px solid #cdc8c0',
+                      borderRadius: 6,
+                      padding: '5px 10px',
+                      fontSize: 11,
+                      color: '#a8a29e',
+                      fontFamily: 'DM Sans, sans-serif',
+                    }}
+                  >
+                    linkedin.com/jobs/view/...
+                  </div>
                 </div>
-              ))}
+                {/* Fake page */}
+                <div style={{ padding: 16 }}>
+                  <div
+                    style={{
+                      background: '#efece7',
+                      border: '1px solid #cdc8c0',
+                      borderRadius: 12,
+                      padding: 14,
+                    }}
+                  >
+                    <div style={{ display: 'flex', gap: 10, marginBottom: 12 }}>
+                      <div style={{ width: 38, height: 38, background: '#dedad3', borderRadius: 8, flexShrink: 0 }} />
+                      <div style={{ flex: 1 }}>
+                        <div style={{ height: 10, background: '#dedad3', borderRadius: 4, marginBottom: 7, width: '70%' }} />
+                        <div style={{ height: 8, background: '#e8e4de', borderRadius: 4, width: '50%' }} />
+                      </div>
+                    </div>
+                    {[100, 100, 60].map((w, j) => (
+                      <div key={j} style={{ height: 7, background: '#e0dbd3', borderRadius: 4, marginBottom: 6, width: `${w}%` }} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Extension popup */}
+              <div
+                style={{
+                  position: 'absolute',
+                  right: -24,
+                  top: 52,
+                  width: 234,
+                  background: '#faf7f4',
+                  border: '1px solid #cdc8c0',
+                  borderRadius: 20,
+                  overflow: 'hidden',
+                  boxShadow: '0 20px 56px rgba(0,0,0,0.14), 0 4px 16px rgba(0,0,0,0.07)',
+                  animation: 'floatUp 3s ease-in-out infinite',
+                }}
+              >
+                {/* Header */}
+                <div
+                  style={{
+                    background: '#efece7',
+                    borderBottom: '1px solid #cdc8c0',
+                    padding: '12px 16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div
+                      style={{
+                        width: 26,
+                        height: 26,
+                        borderRadius: 8,
+                        background: 'linear-gradient(135deg, #5b52e8, #a78bfa)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                      </svg>
+                    </div>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: '#1c1917', fontFamily: 'Syne, sans-serif' }}>
+                      ReshireAI
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      width: 9,
+                      height: 9,
+                      borderRadius: '50%',
+                      background: '#16a34a',
+                      boxShadow: '0 0 0 3px rgba(22,163,74,0.22)',
+                      animation: 'pulseDot 2s ease-in-out infinite',
+                    }}
+                  />
+                </div>
+
+                {/* Body */}
+                <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <div>
+                    <p style={{ fontSize: 11, fontWeight: 600, color: '#a8a29e', marginBottom: 4, fontFamily: 'DM Sans, sans-serif' }}>
+                      Job Detected
+                    </p>
+                    <p style={{ fontSize: 14, fontWeight: 700, color: '#1c1917', marginBottom: 2, fontFamily: 'Syne, sans-serif' }}>
+                      Senior Software Engineer
+                    </p>
+                    <p style={{ fontSize: 12, fontWeight: 600, color: '#5b52e8', fontFamily: 'DM Sans, sans-serif' }}>
+                      Stripe · San Francisco
+                    </p>
+                  </div>
+
+                  <div
+                    style={{
+                      background: 'rgba(22,163,74,0.08)',
+                      border: '1px solid rgba(22,163,74,0.22)',
+                      borderRadius: 10,
+                      padding: '10px 12px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                    }}
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2">
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M22 12l-2-2M2 12l2-2M12 2l2 2M12 22l-2-2" />
+                    </svg>
+                    <div>
+                      <p style={{ fontSize: 13, fontWeight: 700, color: '#16a34a', fontFamily: 'DM Sans, sans-serif' }}>74% Match</p>
+                      <p style={{ fontSize: 11, color: '#57534e', fontFamily: 'DM Sans, sans-serif' }}>5 skills missing</p>
+                    </div>
+                  </div>
+
+                  <button className="ext-popup-btn-primary" type="button">Use this job for resume</button>
+                  <button className="ext-popup-btn-secondary" type="button">Customize resume for role</button>
+                </div>
+              </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* ── How it works ── */}
-          <div style={{ animation: 'fadeUp 0.4s ease 0.08s both', opacity: 0 }}>
-            <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.10em', fontFamily: 'DM Sans,sans-serif', margin: '0 0 16px' }}>How it works</p>
-            <div className="steps-grid">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+          >
+            <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.10em', margin: '0 0 16px' }}>How it works</p>
+            <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="steps-grid">
               {STEPS.map((s, i) => (
-                <div key={s.num} className="step-card" style={{ flexDirection: 'column', gap: 12, animationDelay: `${i * 0.07}s` }}>
+                <motion.div
+                  key={s.num}
+                  variants={fadeUp}
+                  custom={i}
+                  className="step-card"
+                  style={{ flexDirection: 'column', gap: 12 }}
+                >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <div style={{ width: 34, height: 34, borderRadius: 10, background: `${s.accent}14`, border: `1px solid ${s.accent}28`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }}>{s.icon}</div>
                     <div style={{ width: 24, height: 24, borderRadius: '50%', background: s.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 800, color: 'white', fontFamily: 'Syne,sans-serif', flexShrink: 0 }}>{s.num}</div>
                   </div>
                   <div>
-                    <p style={{ fontSize: 14, fontWeight: 700, color: '#1c1917', fontFamily: 'Syne,sans-serif', margin: '0 0 5px' }}>{s.title}</p>
-                    <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.6, margin: 0 }}>{s.desc}</p>
+                    <h3 style={{ fontSize: 14, fontWeight: 700, color: '#1c1917', fontFamily: 'Syne,sans-serif', margin: '0 0 5px' }}>{s.title}</h3>
+                    <p style={{ fontSize: 13, color: '#57534e', lineHeight: 1.6, margin: 0 }}>{s.desc}</p>
                   </div>
-                </div>
+                </motion.div>
               ))}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* ── Supported platforms ── */}
-          <div style={{ animation: 'fadeUp 0.4s ease 0.14s both', opacity: 0 }}>
-            <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.10em', fontFamily: 'DM Sans,sans-serif', margin: '0 0 16px' }}>Supported platforms</p>
-            <div className="platforms-grid">
-              {PLATFORMS.map(p => (
-                <div key={p.name} className="plat-card">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+          >
+            <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.10em', margin: '0 0 16px' }}>Supported platforms</p>
+            <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="platforms-grid">
+              {PLATFORMS.map((p, i) => (
+                <motion.div
+                  key={p.name}
+                  variants={fadeUp}
+                  custom={i}
+                  className="plat-card"
+                >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <div style={{ width: 44, height: 44, borderRadius: 13, background: p.bg, border: `1px solid ${p.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                       {p.icon}
                     </div>
                     <div>
-                      <p style={{ fontSize: 15, fontWeight: 700, color: '#1c1917', fontFamily: 'Syne,sans-serif', margin: '0 0 2px' }}>{p.name}</p>
-                      <span style={{ fontSize: 11, fontWeight: 600, color: p.color, background: p.bg, border: `1px solid ${p.border}`, borderRadius: 99, padding: '2px 9px', fontFamily: 'DM Sans,sans-serif' }}>Supported</span>
+                      <h3 style={{ fontSize: 15, fontWeight: 700, color: '#1c1917', fontFamily: 'Syne,sans-serif', margin: '0 0 2px' }}>{p.name}</h3>
+                      <span style={{ fontSize: 11, fontWeight: 600, color: p.color, background: p.bg, border: `1px solid ${p.border}`, borderRadius: 99, padding: '2px 9px' }}>Supported</span>
                     </div>
                   </div>
-                  <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.6, margin: 0 }}>{p.desc}</p>
+                  <p style={{ fontSize: 13, color: '#57534e', lineHeight: 1.6, margin: 0 }}>{p.desc}</p>
                   <a
                     href={p.url}
                     target="_blank"
@@ -474,13 +704,18 @@ export default function JobAnalyzerPage() {
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" /></svg>
                     Open {p.name} →
                   </a>
-                </div>
+                </motion.div>
               ))}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* ── Usage tips ── */}
-          <div style={{ background: 'white', border: '1px solid #e0dbd3', borderRadius: 18, padding: '24px 28px', animation: 'fadeUp 0.4s ease 0.20s both', opacity: 0 }}>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.5 }}
+            style={{ background: 'white', border: '1px solid #e0dbd3', borderRadius: 18, padding: '24px 28px' }}
+          >
             <p style={{ fontSize: 14, fontWeight: 700, color: '#1c1917', fontFamily: 'Syne,sans-serif', margin: '0 0 16px' }}>💡 Tips for best results</p>
             <div className="analyzer-tips-grid">
               {[
@@ -493,14 +728,19 @@ export default function JobAnalyzerPage() {
               ].map((tip, i) => (
                 <div key={i} style={{ display: 'flex', gap: 10, padding: '12px 14px', background: '#faf7f4', border: '1px solid #e0dbd3', borderRadius: 10 }}>
                   <div style={{ width: 20, height: 20, borderRadius: '50%', background: 'rgba(91,82,232,0.10)', border: '1px solid rgba(91,82,232,0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 800, color: '#5b52e8', flexShrink: 0, fontFamily: 'Syne,sans-serif' }}>{i + 1}</div>
-                  <p style={{ fontSize: 13, color: '#374151', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.55, margin: 0 }}>{tip}</p>
+                  <p style={{ fontSize: 13, color: '#374151', lineHeight: 1.55, margin: 0 }}>{tip}</p>
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* ── Bottom Waitlist Form ── */}
-          <div style={{ textAlign: 'center', padding: '8px 0 16px', animation: 'fadeUp 0.4s ease 0.25s both', opacity: 0 }}>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.5 }}
+            style={{ textAlign: 'center', padding: '8px 0 16px' }}
+          >
             {submitted ? (
               <div style={{ color: '#5b52e8', fontWeight: 700, fontSize: 15 }}>{msg}</div>
             ) : (
@@ -522,10 +762,10 @@ export default function JobAnalyzerPage() {
                 </button>
               </form>
             )}
-            <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', marginTop: 12 }}>
+            <p style={{ fontSize: 12, color: '#a8a29e', marginTop: 12 }}>
               Extension launching soon for Chrome, Brave, Edge, and all Chromium browsers
             </p>
-          </div>
+          </motion.div>
 
         </div>
       </div>

@@ -13,8 +13,8 @@ export default function Skills({ data }: { data: ResumeData }) {
       <div className="grid gap-6 md:grid-cols-3">
         {data.skills.map((group, gi) => (
           <Reveal key={gi} delay={gi * 0.08}>
-            <div className="glass h-full rounded-2xl p-6">
-              <p className="eyebrow mb-5">{group.category}</p>
+            <div className="portfolio-glass p-6 h-full">
+              <p className="eyebrow mb-6">{group.category}</p>
               <motion.ul
                 className="flex flex-wrap gap-2"
                 initial="hidden"
@@ -32,7 +32,7 @@ export default function Skills({ data }: { data: ResumeData }) {
                       hidden: { opacity: 0, scale: 0.8 },
                       show: { opacity: 1, scale: 1 },
                     }}
-                    className="rounded-full border border-line bg-surface/60 px-3 py-1.5 text-sm text-fg/90 transition-colors hover:border-violet/60 hover:text-fg"
+                    className="rounded-full border border-line bg-surface/60 px-4 py-2 small-text text-fg/90 transition-colors hover:border-violet/60 hover:text-fg"
                   >
                     {item}
                   </motion.li>

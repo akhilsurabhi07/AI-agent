@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
 
     if (!subscriptionId) {
       return NextResponse.json({
-        error: 'No active subscription found. If you believe this is wrong, contact harshavarun872@gmail.com.',
+        error: 'No active subscription found. If you believe this is wrong, contact admin@reshire.in.',
       }, { status: 404 });
     }
 

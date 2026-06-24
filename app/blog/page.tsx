@@ -24,7 +24,7 @@ const POSTS = [
     categoryColor: '#5b52e8',
     categoryBg: 'rgba(91,82,232,0.10)',
     title: 'Why AI Resume Builders Are the Future of Job Applications',
-    excerpt: 'AI doesn\'t just fill in templates — it analyzes thousands of successful resumes to understand what hiring managers actually want. Here\'s how ResumeAI creates resumes that land interviews.',
+    excerpt: 'AI doesn\'t just fill in templates — it analyzes thousands of successful resumes to understand what hiring managers actually want. Here\'s how ReshireAI creates resumes that land interviews.',
     readTime: '5 min read',
     date: 'May 10, 2025',
     icon: '🤖',
@@ -92,7 +92,7 @@ const NEWSLETTER_BENEFITS = [
   '100% ATS-optimized resume templates every month',
   'Weekly job market insights for India',
   'AI writing tips to improve your resume score',
-  'Early access to new ResumeAI features',
+  'Early access to new ReshireAI features',
 ];
 
 export default function BlogPage() {
@@ -143,7 +143,7 @@ export default function BlogPage() {
             <span style={{ fontSize: 13, fontWeight: 700, color: '#c4b5fd', fontFamily: 'DM Sans,sans-serif' }}>Resume & Career Insights</span>
           </div>
           <h1 style={{ fontFamily: 'Syne,sans-serif', fontSize: 'clamp(36px,5.5vw,62px)', fontWeight: 800, lineHeight: 1.08, color: 'white', marginBottom: 18, letterSpacing: '-0.03em' }}>
-            The ResumeAI Blog
+            The ReshireAI Blog
           </h1>
           <p style={{ fontSize: 18, color: 'rgba(255,255,255,0.65)', lineHeight: 1.7, fontFamily: 'DM Sans,sans-serif', maxWidth: 540, margin: '0 auto 36px' }}>
             Expert advice on resumes, ATS optimization, career growth, and AI tools — written for students and professionals building their future.
@@ -253,7 +253,7 @@ export default function BlogPage() {
             Get 100% ATS Score. Grow Your Career.
           </h2>
           <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.65)', lineHeight: 1.7, fontFamily: 'DM Sans,sans-serif', marginBottom: 32, maxWidth: 520, margin: '0 auto 32px' }}>
-            Subscribe to the ResumeAI newsletter — weekly resume tips, job market insights, and AI tools to help students and professionals land their dream job.
+            Subscribe to the ReshireAI newsletter — weekly resume tips, job market insights, and AI tools to help students and professionals land their dream job.
           </p>
 
           {/* Benefits */}
@@ -268,7 +268,7 @@ export default function BlogPage() {
 
           {/* Email form */}
           <form
-            onSubmit={e => { e.preventDefault(); alert('Thank you for subscribing! Welcome to the ResumeAI community.'); }}
+            onSubmit={e => { e.preventDefault(); alert('Thank you for subscribing! Welcome to the ReshireAI community.'); }}
             style={{ display: 'flex', gap: 10, maxWidth: 480, margin: '0 auto', flexWrap: 'wrap', justifyContent: 'center' }}
           >
             <input
@@ -291,10 +291,10 @@ export default function BlogPage() {
         </div>
       </section>
 
-      {/* ── Why ResumeAI strip ── */}
+      {/* ── Why ReshireAI strip ── */}
       <section style={{ background: '#faf7f4', borderTop: '1px solid #e0dbd3', padding: '52px 24px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.10em', fontFamily: 'DM Sans,sans-serif', marginBottom: 32, textAlign: 'center' }}>Why ResumeAI</p>
+          <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.10em', fontFamily: 'DM Sans,sans-serif', marginBottom: 32, textAlign: 'center' }}>Why ReshireAI</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 }}>
             {[
               { icon: '🎯', title: '100% ATS Score', desc: 'Our AI analyzes top-hiring resumes to ensure yours passes every filter.' },

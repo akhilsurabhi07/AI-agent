@@ -14,19 +14,19 @@ export async function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  const baseDomain = process.env.NEXT_PUBLIC_BASE_DOMAIN || 'resumeai.app';
+  const baseDomain = process.env.NEXT_PUBLIC_BASE_DOMAIN || 'ReshireAI.app';
 
-  // 1. Check if the request is for a Subdomain (e.g., john-doe.resumeai.app)
-  const isSubdomain = hostname.endsWith(`.${baseDomain}`) && hostname !== baseDomain;
+  // 1. Check if the request is for a Subdomain (e.g., john-doe.ReshireAI.app)
+  const isSubdomain = hostname.endsWith(`.${baseDomain}`) && hostname !== baseDomain && !hostname.startsWith('www.');
 
   if (isSubdomain) {
     const slug = hostname.replace(`.${baseDomain}`, '');
-    // Rewrite internally to /portfolio/[slug]
-    return NextResponse.rewrite(new URL(`/portfolio/${slug}${url.pathname}`, req.url));
+    // Rewrite internally to /p/[slug]
+    return NextResponse.rewrite(new URL(`/p/${slug}${url.pathname}`, req.url));
   }
 
   // 2. Check if the request is for a Custom Domain (e.g., myname.com)
-  const isMainDomain = hostname === baseDomain || hostname === 'localhost:3002' || hostname === 'localhost:3000';
+  const isMainDomain = hostname === baseDomain || hostname === `www.${baseDomain}` || hostname === 'localhost:3002' || hostname === 'localhost:3000';
 
   if (!isMainDomain) {
     try {
@@ -48,8 +48,8 @@ export async function middleware(req: NextRequest) {
         const data = await dbRes.json();
         if (Array.isArray(data) && data.length > 0) {
           const portfolioId = data[0].id;
-          // Rewrite internally to /portfolio/[portfolioId]
-          return NextResponse.rewrite(new URL(`/portfolio/${portfolioId}${url.pathname}`, req.url));
+          // Rewrite internally to /p/[portfolioId]
+          return NextResponse.rewrite(new URL(`/p/${portfolioId}${url.pathname}`, req.url));
         }
       }
     } catch (err) {

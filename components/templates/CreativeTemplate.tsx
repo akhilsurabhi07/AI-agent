@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { ArrowDown, MapPin, ExternalLink } from "lucide-react";
+import { ArrowDown, MapPin, ExternalLink, RotateCcw, Globe } from "lucide-react";
 import type { ResumeData } from "@/lib/types";
 
 // ─── helpers ────────────────────────────────────────────────────────────────
@@ -73,8 +73,12 @@ function SectionWrapper({
 }) {
   const words = heading.split(" ");
   return (
-    <section className="relative py-20 md:py-28 px-8 border-t border-white/5">
-      <div className="max-w-7xl mx-auto">
+    <section
+      className="relative border-t border-white/5"
+      style={{ padding: "clamp(80px, 8vw, 112px) clamp(24px, 4vw, 48px)" }}
+    >
+      {/* max-width container */}
+      <div style={{ maxWidth: 1280, margin: "0 auto", width: "100%" }}>
         {/* huge faded number */}
         <span
           aria-hidden
@@ -83,16 +87,20 @@ function SectionWrapper({
           {num}
         </span>
 
-        <p className="text-xs font-mono tracking-[0.4em] text-[#7C5CFF] uppercase mb-2">
-          {eyebrow}
-        </p>
-        <h2 className="text-4xl md:text-6xl font-black mb-12 md:mb-16">
-          <span style={gradientTextStyle()}>{words[0]}</span>
-          {words.length > 1 && (
-            <span className="text-white/80"> {words.slice(1).join(" ")}</span>
-          )}
-        </h2>
-        {children}
+        <div className="flex flex-col items-center text-center">
+          <p className="text-xs font-mono tracking-[0.4em] text-[#7C5CFF] uppercase mb-2">
+            {eyebrow}
+          </p>
+          <h2 className="text-4xl md:text-6xl font-black mb-12 md:mb-16">
+            <span style={gradientTextStyle()}>{words[0]}</span>
+            {words.length > 1 && (
+              <span className="text-white/80"> {words.slice(1).join(" ")}</span>
+            )}
+          </h2>
+        </div>
+        <div className="w-full">
+          {children}
+        </div>
       </div>
     </section>
   );
@@ -158,7 +166,7 @@ export default function CreativeTemplate({
     <div className="bg-[#080818] text-[#E8ECF8] min-h-screen">
       {/* ──────────────────────── NAVIGATION ──────────────────────────── */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#080818]/80 backdrop-blur-xl border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-[clamp(24px,4vw,48px)] py-4 flex justify-between items-center">
           {/* left: name with violet dot */}
           <a href="#top" className="flex items-center gap-2 group">
             <span className="text-[#7C5CFF] text-lg leading-none">●</span>
@@ -186,17 +194,19 @@ export default function CreativeTemplate({
             {!isPublic && onPublish && (
               <button
                 onClick={onPublish}
-                className="bg-gradient-to-r from-[#7C5CFF] to-[#5B3ECC] text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg shadow-[#7C5CFF]/30 hover:shadow-[#7C5CFF]/50 transition-shadow"
+                className="btn-accent btn-sm"
               >
+                <Globe size={12} />
                 Publish
               </button>
             )}
             {!isPublic && (
               <button
                 onClick={onReset}
-                className="border border-[#7C5CFF]/40 hover:border-[#7C5CFF] text-[#7C5CFF] text-xs px-4 py-2 rounded-full transition-colors"
+                className="btn-secondary btn-sm"
               >
-                ← Reset
+                <RotateCcw size={12} />
+                New resume
               </button>
             )}
           </div>
@@ -287,13 +297,13 @@ export default function CreativeTemplate({
           >
             <a
               href="#projects"
-              className="bg-gradient-to-r from-[#7C5CFF] to-[#36E0C8] text-black font-bold rounded-full px-7 py-3 hover:scale-105 transition-transform"
+              className="btn-accent"
             >
               View Projects
             </a>
             <a
               href="#contact"
-              className="border border-white/20 rounded-full px-7 py-3 hover:border-[#7C5CFF] transition-colors text-white/80"
+              className="btn-secondary"
             >
               Get in Touch
             </a>
@@ -565,7 +575,12 @@ export default function CreativeTemplate({
       )}
 
       {/* ──────────────────────── CONTACT ─────────────────────────────── */}
-      <div id="contact" className="px-8 py-20 md:py-28 max-w-7xl mx-auto">
+      <div
+        id="contact"
+        className="border-t border-white/5"
+        style={{ padding: "clamp(80px, 8vw, 112px) clamp(24px, 4vw, 48px)" }}
+      >
+        <div style={{ maxWidth: 1280, margin: "0 auto", width: "100%" }}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -600,7 +615,7 @@ export default function CreativeTemplate({
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-white/20 hover:border-[#7C5CFF] hover:text-[#7C5CFF] text-white/50 transition-colors rounded-full px-5 py-2 text-sm flex items-center gap-2"
+                  className="btn-chip"
                 >
                   {s.label}
                   <ExternalLink className="w-3 h-3" />
@@ -609,6 +624,7 @@ export default function CreativeTemplate({
             </div>
           )}
         </motion.div>
+        </div>
       </div>
 
       {/* ──────────────────────── FOOTER ──────────────────────────────── */}

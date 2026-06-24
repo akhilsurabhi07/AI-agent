@@ -48,7 +48,7 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
       >
         <Wrapper
           {...(project.url ? { href: project.url, target: "_blank", rel: "noopener noreferrer" } : {})}
-          className="relative block h-full overflow-hidden rounded-3xl border border-line p-7"
+          className="relative block h-full overflow-hidden rounded-2xl border border-line p-6"
         >
           {/* themed scene background */}
           <div
@@ -62,11 +62,11 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
             style={{ background: scene.glow }}
           />
 
-          <div className="flex items-start justify-between">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <h3 className="font-display text-2xl font-bold">{project.name}</h3>
+              <h3 className="card-title">{project.name}</h3>
               {project.tagline && (
-                <p className="mt-1 text-sm font-medium" style={{ color: scene.glow }}>
+                <p className="mt-2 small-text font-medium" style={{ color: scene.glow }}>
                   {project.tagline}
                 </p>
               )}
@@ -78,14 +78,14 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
             )}
           </div>
 
-          <p className="mt-4 text-fg/75">{project.description}</p>
+          <p className="mt-4 body-text text-fg/75">{project.description}</p>
 
           {project.tech?.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-2">
               {project.tech.map((t, i) => (
                 <span
                   key={i}
-                  className="rounded-md bg-ink/40 px-2.5 py-1 font-mono text-xs text-fg/80"
+                  className="rounded-md bg-ink/40 px-3 py-1.5 font-mono small-text text-fg/80"
                 >
                   {t}
                 </span>

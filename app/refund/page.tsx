@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Refund Policy — ResumeAI',
-  description: 'ResumeAI cancellation and refund policy.',
+  title: 'Refund Policy — ReshireAI',
+  description: 'ReshireAI cancellation and refund policy.',
 };
 
 export default function RefundPage() {
@@ -44,11 +44,11 @@ export default function RefundPage() {
         {[
           {
             title: '1. Overview',
-            body: 'We want you to be satisfied with ResumeAI. If you are not happy with your purchase, this policy explains when and how you can request a refund.',
+            body: 'We want you to be satisfied with ReshireAI. If you are not happy with your purchase, this policy explains when and how you can request a refund.',
           },
           {
             title: '2. Subscription Plans (Pro & Premium)',
-            body: 'If you purchased a Pro or Premium subscription and are not satisfied, you may request a full refund within 7 days of your first payment for that plan. Refund requests made after 7 days will not be eligible. To request a refund, email harshavarun872@gmail.com with your registered email address and order details.',
+            body: 'If you purchased a Pro or Premium subscription and are not satisfied, you may request a full refund within 7 days of your first payment for that plan. Refund requests made after 7 days will not be eligible. To request a refund, email admin@reshire.in with your registered email address and order details.',
           },
           {
             title: '3. AI Credit Top-Ups',
@@ -64,11 +64,11 @@ export default function RefundPage() {
           },
           {
             title: '6. Payment Failures',
-            body: 'If you were charged but did not receive access to your plan, email us immediately at harshavarun872@gmail.com with your payment details (Razorpay payment ID or UPI transaction reference). We will resolve this within 1 business day.',
+            body: 'If you were charged but did not receive access to your plan, email us immediately at admin@reshire.in with your payment details (Razorpay payment ID or UPI transaction reference). We will resolve this within 1 business day.',
           },
           {
             title: '7. Contact',
-            body: 'To request a refund or report a payment issue, email harshavarun872@gmail.com. Please include your registered email address and the Razorpay order or payment ID from your confirmation email.',
+            body: 'To request a refund or report a payment issue, email admin@reshire.in. Please include your registered email address and the Razorpay order or payment ID from your confirmation email.',
           },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 36 }}>

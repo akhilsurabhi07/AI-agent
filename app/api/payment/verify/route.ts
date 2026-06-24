@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        message: `✅ ${credits?.toLocaleString()} AI tokens added to your account!`,
+        message: `✅ ${credits?.toLocaleString()} AI credits added to your account!`,
       });
     }
 
@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
       .eq('id', user.id);
 
     if (upgradeErr) {
-      console.error('[Verify] Plan upgrade failed:', upgradeErr);
+      console.error('[Verify] plan upgrade failed:', upgradeErr);
       return NextResponse.json({ error: 'Payment verified but plan upgrade failed — contact support' }, { status: 500 });
     }
 
@@ -116,7 +116,7 @@ export async function POST(req: NextRequest) {
     try {
       const { data: profile } = await admin
         .from('profiles').select('name').eq('id', user.id).single();
-      const amountINR = plan === 'premium' ? 299 : 79;
+      const amountINR = plan === 'premium' ? 299 : 149;
       sendPaymentSuccessEmail({
         to:     user.email ?? '',
         name:   profile?.name ?? '',
@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
     const planLabel = plan === 'premium' ? 'Gold' : 'Pro';
     return NextResponse.json({
       success: true,
-      message: `🎉 ${planLabel} plan activated! You now have ${PLAN_LIMITS[plan]?.toLocaleString()} AI tokens.`,
+      message: `🎉 ${planLabel} plan activated! You now have ${PLAN_LIMITS[plan]?.toLocaleString()} AI credits.`,
     });
 
   } catch (err) {

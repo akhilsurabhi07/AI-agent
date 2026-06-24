@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { prisma } from '@/lib/prisma';
 
-const ADMIN_EMAIL = 'harshavarun872@gmail.com';
+const ADMIN_EMAIL = 'admin@reshire.in';
 
 export async function GET(req: NextRequest) {
   try {

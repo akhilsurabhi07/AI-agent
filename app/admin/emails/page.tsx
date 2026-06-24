@@ -67,7 +67,7 @@ export default function AdminEmailsPage() {
         body: getTemplateBody("create_resume", appUrl),
       },
       upgrade_pro: {
-        subject: "⚡ Unlock the full power of ResumeAI Pro",
+        subject: "⚡ Unlock the full power of ReshireAI Pro",
         body: getTemplateBody("upgrade_pro", appUrl),
       },
       new_feature: {
@@ -75,7 +75,7 @@ export default function AdminEmailsPage() {
         body: getTemplateBody("new_feature", appUrl),
       },
       special_offer: {
-        subject: "🎉 Limited Time: 50% OFF ResumeAI Pro!",
+        subject: "🎉 Limited Time: 50% OFF ReshireAI Pro!",
         body: getTemplateBody("special_offer", appUrl),
       },
       resume_tips: {
@@ -530,7 +530,7 @@ function getTemplateBody(id: string, appUrl: string): string {
   <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto;">
     <tr>
       <td style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.2);text-align:center;vertical-align:middle;font-size:18px;line-height:36px;">⚡</td>
-      <td style="padding-left:10px;font-family:'DM Sans',system-ui,sans-serif;font-size:20px;font-weight:800;color:#ffffff;letter-spacing:-0.02em;">ResumeAI</td>
+      <td style="padding-left:10px;font-family:'DM Sans',system-ui,sans-serif;font-size:20px;font-weight:800;color:#ffffff;letter-spacing:-0.02em;">ReshireAI</td>
     </tr>
   </table>
   <p style="margin:12px 0 0;font-size:22px;font-weight:700;color:#ffffff;line-height:1.3;">${title}</p>
@@ -542,9 +542,9 @@ function getTemplateBody(id: string, appUrl: string): string {
   <a href="${ctaUrl}" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#5b52e8,#7c3aed);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:10px;font-family:'DM Sans',system-ui,sans-serif;letter-spacing:0.02em;">${ctaText}</a>
 </td></tr>
 <tr><td style="padding:20px 32px;border-top:1px solid #f0ede8;text-align:center;">
-  <p style="margin:0 0 6px;font-size:12px;color:#a8a29e;">You're receiving this because you signed up for ResumeAI.</p>
+  <p style="margin:0 0 6px;font-size:12px;color:#a8a29e;">You're receiving this because you signed up for ReshireAI.</p>
   <a href="${ctaUrl}/unsubscribe" style="font-size:12px;color:#78716c;text-decoration:underline;">Unsubscribe</a>
-  <p style="margin:10px 0 0;font-size:11px;color:#d6d3d1;">&copy; ${year} ResumeAI. All rights reserved.</p>
+  <p style="margin:10px 0 0;font-size:11px;color:#d6d3d1;">&copy; ${year} ReshireAI. All rights reserved.</p>
 </td></tr>
 </table>
 </td></tr>
@@ -570,7 +570,7 @@ function getTemplateBody(id: string, appUrl: string): string {
     create_resume: {
       title: "Create Your First Resume",
       content: `<p style="margin:0 0 16px;font-size:15px;color:#1c1917;line-height:1.6;">Welcome {{name}}! 👋</p>
-<p style="margin:0 0 16px;font-size:15px;color:#44403c;line-height:1.6;">Thanks for joining ResumeAI! You're one step away from creating a resume that <strong style="color:#5b52e8;">actually gets interviews</strong>.</p>
+<p style="margin:0 0 16px;font-size:15px;color:#44403c;line-height:1.6;">Thanks for joining ReshireAI! You're one step away from creating a resume that <strong style="color:#5b52e8;">actually gets interviews</strong>.</p>
 <p style="margin:0 0 16px;font-size:15px;color:#44403c;line-height:1.6;">Our AI-powered builder helps you craft a professional, ATS-optimized resume in minutes — not hours.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 16px;background:#f9f7f4;border-radius:12px;">
   <tr><td style="padding:16px 24px;">
@@ -585,7 +585,7 @@ function getTemplateBody(id: string, appUrl: string): string {
     upgrade_pro: {
       title: "Upgrade to Pro",
       content: `<p style="margin:0 0 16px;font-size:15px;color:#1c1917;line-height:1.6;">Hey {{name}},</p>
-<p style="margin:0 0 16px;font-size:15px;color:#44403c;line-height:1.6;">You've been using ResumeAI — and we think you're ready to <strong style="color:#5b52e8;">take it to the next level</strong>.</p>
+<p style="margin:0 0 16px;font-size:15px;color:#44403c;line-height:1.6;">You've been using ReshireAI — and we think you're ready to <strong style="color:#5b52e8;">take it to the next level</strong>.</p>
 <p style="margin:0 0 16px;font-size:15px;color:#44403c;line-height:1.6;">With Pro, you get everything you need to land your dream job:</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:0 0 16px;">
   <tr><td style="padding:12px 16px;background:#f9f7f4;border-radius:10px;">
@@ -630,7 +630,7 @@ function getTemplateBody(id: string, appUrl: string): string {
 <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:0 0 20px;">
   <tr><td style="padding:24px;background:linear-gradient(135deg,#fef2f2,#fff1f2);border-radius:12px;text-align:center;border:1px solid #fecdd3;">
     <p style="margin:0 0 4px;font-size:40px;font-weight:800;color:#e11d48;font-family:'DM Sans',system-ui,sans-serif;">50% OFF</p>
-    <p style="margin:0 0 8px;font-size:15px;color:#44403c;font-weight:600;">ResumeAI Pro — Limited Time Only</p>
+    <p style="margin:0 0 8px;font-size:15px;color:#44403c;font-weight:600;">ReshireAI Pro — Limited Time Only</p>
     <p style="margin:0;font-size:13px;color:#78716c;">Use code <strong style="color:#e11d48;background:#fef2f2;padding:2px 8px;border-radius:4px;">RESUME50</strong> at checkout</p>
   </td></tr>
 </table>

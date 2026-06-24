@@ -10,7 +10,7 @@ import { sendMonthlyRenewalEmail } from '@/lib/email';
 // Handles one-time payments AND monthly subscription renewals.
 //
 // Setup in Razorpay Dashboard → Settings → Webhooks:
-//   URL:    https://resumeai-ivory-beta.vercel.app/api/webhooks/razorpay
+//   URL:    https://ReshireAI-ivory-beta.vercel.app/api/webhooks/razorpay
 //   Events: payment.captured, payment.failed,
 //           subscription.charged, subscription.cancelled,
 //           subscription.halted,  subscription.completed

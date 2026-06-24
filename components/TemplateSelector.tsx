@@ -63,7 +63,7 @@ function AuroraPreview() {
       {/* nav */}
       <div className="absolute left-3 right-3 top-3 h-6 rounded-full" style={{ background: "rgba(20,26,48,0.7)", border: "1px solid rgba(42,51,88,0.7)" }} />
       {/* content */}
-      <div className="absolute left-5" style={{ bottom: 56 }}>
+      <div className="absolute left-5" style={{ bottom: 52 }}>
         <div className="mb-1.5 h-5 rounded" style={{ background: "#E8ECF8", width: 120 }} />
         <div className="mb-1.5 h-3 rounded" style={{ background: "linear-gradient(90deg,#7C5CFF,#36E0C8,#FF8A5C)", width: 80 }} />
         <div className="h-2 rounded" style={{ background: "rgba(232,236,248,0.3)", width: 100 }} />
@@ -83,7 +83,7 @@ function CinematicPreview() {
       {/* scene label */}
       <p className="absolute left-4 top-3 text-[7px] tracking-widest" style={{ color: "rgba(255,255,255,0.25)" }}>REEL NO. 001</p>
       {/* giant name */}
-      <div className="absolute" style={{ left: 16, bottom: 60 }}>
+      <div className="absolute" style={{ left: 16, bottom: 52 }}>
         <div className="mb-1 font-black" style={{ color: "#fff", fontSize: 28, lineHeight: 1, letterSpacing: "-0.04em" }}>NAME</div>
         {/* violet line */}
         <div style={{ height: 1, width: 90, background: "#7C5CFF", marginBottom: 6 }} />
@@ -160,9 +160,9 @@ function CreativePreview() {
   );
 }
 
-/* ── Main selector ───────────────────────────────────────────────────────── */
+/* ── Card animation ──────────────────────────────────────────────────────── */
 
-const card = {
+const cardVariants = {
   hidden: { opacity: 0, y: 32 },
   show: (i: number) => ({
     opacity: 1,
@@ -171,83 +171,211 @@ const card = {
   }),
 };
 
+/* ── Main selector ───────────────────────────────────────────────────────── */
+
 export default function TemplateSelector({ data, onSelect }: Props) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="relative min-h-screen px-6 py-16"
+      className="relative min-h-screen"
     >
       <AuroraBackground />
 
-      <div className="relative z-10 mx-auto max-w-6xl">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-14 text-center"
-        >
-          <p className="eyebrow mb-4">Portfolio ready</p>
-          <h1 className="font-display text-4xl font-bold md:text-6xl">
-            Choose your{" "}
-            <span className="gradient-text">style</span>
-          </h1>
-          <p className="mt-4 text-muted">
-            Hi <span className="text-fg font-medium">{data.name}</span> — pick how the world sees you.
-          </p>
-        </motion.div>
+      {/* ── Page layout: full-height flex column, vertically centered ── */}
+      <div
+        className="relative z-10 flex flex-col items-center justify-center"
+        style={{
+          minHeight: "100vh",
+          padding: "clamp(48px, 8vw, 96px) clamp(16px, 4vw, 48px)",
+        }}
+      >
+        {/* ── Inner container: max 1280px, centered ─── */}
+        <div style={{ width: "100%", maxWidth: 1280 }}>
 
-        {/* Template grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {templates.map((t, i) => (
-            <motion.div
-              key={t.id}
-              custom={i}
-              variants={card}
-              initial="hidden"
-              animate="show"
-              whileHover={{ y: -6, transition: { duration: 0.2 } }}
-              className="group cursor-pointer"
-              onClick={() => onSelect(t.id)}
+          {/* ── Header ─────────────────────────────── */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            style={{ textAlign: "center", marginBottom: "clamp(40px, 5vw, 64px)" }}
+          >
+            <p className="eyebrow" style={{ marginBottom: 16 }}>Portfolio ready</p>
+            <h1 className="hero-title" style={{ lineHeight: 1.1 }}>
+              Choose your{" "}
+              <span className="gradient-text">style</span>
+            </h1>
+            <p
+              className="body-text text-muted"
+              style={{ marginTop: 20, maxWidth: 480, marginLeft: "auto", marginRight: "auto" }}
             >
-              <div className="overflow-hidden rounded-2xl border border-line transition-all duration-300 group-hover:border-violet/60 group-hover:shadow-[0_0_40px_rgba(124,92,255,0.15)]">
-                {/* Visual preview */}
-                <div className="relative h-52 w-full">
-                  {t.preview}
-                  {/* Tag badge */}
-                  <span className="absolute right-3 top-3 rounded-full bg-violet/90 px-2.5 py-0.5 text-[10px] font-mono font-medium tracking-wide text-white backdrop-blur-sm">
-                    {t.tag}
-                  </span>
-                </div>
+              Hi <span className="text-fg font-medium">{data.name}</span> — pick how the world sees you.
+            </p>
+          </motion.div>
 
-                {/* Card body */}
-                <div className="glass p-5">
-                  <h3 className="font-display text-lg font-bold">{t.name}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{t.description}</p>
-
-                  {/* Keywords */}
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {t.keywords.map((k) => (
-                      <span key={k} className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-muted">
-                        {k}
-                      </span>
-                    ))}
+          {/* ── Template grid ──────────────────────── */}
+          {/*
+            grid-cols-1 → 2 → 4 across breakpoints.
+            Each card is a flex column so the button always sticks to the bottom.
+            Equal heights enforced by `align-items: stretch` (grid default).
+          */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "clamp(16px, 2vw, 24px)",
+              alignItems: "stretch",
+            }}
+          >
+            {templates.map((t, i) => (
+              <motion.div
+                key={t.id}
+                custom={i}
+                variants={cardVariants}
+                initial="hidden"
+                animate="show"
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  cursor: "pointer",
+                  height: "100%",
+                }}
+                onClick={() => onSelect(t.id)}
+              >
+                {/* Card wrapper */}
+                <div
+                  className="group"
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    height: "100%",
+                    overflow: "hidden",
+                    borderRadius: 16,
+                    border: "1px solid rgba(42, 51, 88, 0.7)",
+                    transition: "border-color 0.3s, box-shadow 0.3s",
+                  }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(124,92,255,0.6)";
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 40px rgba(124,92,255,0.15)";
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(42, 51, 88, 0.7)";
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
+                  }}
+                >
+                  {/* ── Preview thumbnail ── */}
+                  <div style={{ position: "relative", height: 200, flexShrink: 0, width: "100%" }}>
+                    {t.preview}
+                    {/* Tag badge */}
+                    <span
+                      style={{
+                        position: "absolute",
+                        top: 12,
+                        right: 12,
+                        background: "rgba(124,92,255,0.9)",
+                        color: "#fff",
+                        fontSize: 10,
+                        fontFamily: "monospace",
+                        fontWeight: 500,
+                        letterSpacing: "0.05em",
+                        padding: "3px 10px",
+                        borderRadius: 999,
+                        backdropFilter: "blur(8px)",
+                      }}
+                    >
+                      {t.tag}
+                    </span>
                   </div>
 
-                  {/* CTA */}
-                  <button
-                    type="button"
-                    onClick={() => onSelect(t.id)}
-                    className="mt-5 w-full rounded-xl border border-line bg-white/5 py-2.5 text-sm font-medium transition-all group-hover:border-violet group-hover:bg-violet group-hover:text-white"
+                  {/* ── Card body ── */}
+                  <div
+                    className="portfolio-glass"
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      flex: 1,
+                      padding: "clamp(16px, 2vw, 24px)",
+                      borderRadius: "0 0 16px 16px",
+                      borderTop: "none",
+                    }}
                   >
-                    Use this template →
-                  </button>
+                    {/* Text content */}
+                    <div style={{ flex: 1 }}>
+                      <h3
+                        style={{
+                          fontFamily: "var(--font-display), 'Syne', sans-serif",
+                          fontSize: 18,
+                          fontWeight: 700,
+                          color: "#f8fafc",
+                          marginBottom: 8,
+                        }}
+                      >
+                        {t.name}
+                      </h3>
+                      <p
+                        style={{
+                          fontSize: 13,
+                          lineHeight: 1.6,
+                          color: "#94a3b8",
+                          marginBottom: 14,
+                        }}
+                      >
+                        {t.description}
+                      </p>
+
+                      {/* Keywords */}
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                        {t.keywords.map((k) => (
+                          <span
+                            key={k}
+                            style={{
+                              fontSize: 10,
+                              fontFamily: "monospace",
+                              color: "#94a3b8",
+                              border: "1px solid rgba(42, 51, 88, 0.7)",
+                              borderRadius: 999,
+                              padding: "3px 10px",
+                            }}
+                          >
+                            {k}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* ── CTA button — always at bottom ── */}
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); onSelect(t.id); }}
+                      className="btn-secondary"
+                      style={{
+                        marginTop: 20,
+                        width: "100%",
+                        borderRadius: 12,
+                        transition: "background 0.25s, border-color 0.25s, color 0.25s",
+                      }}
+                      onMouseEnter={e => {
+                        const el = e.currentTarget;
+                        el.style.background = "#7C5CFF";
+                        el.style.borderColor = "#7C5CFF";
+                        el.style.color = "#fff";
+                      }}
+                      onMouseLeave={e => {
+                        const el = e.currentTarget;
+                        el.style.background = "";
+                        el.style.borderColor = "";
+                        el.style.color = "";
+                      }}
+                    >
+                      Use this template →
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </motion.div>

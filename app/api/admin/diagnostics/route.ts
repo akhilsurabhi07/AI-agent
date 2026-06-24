@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 
-const ADMIN_EMAIL = 'harshavarun872@gmail.com';
+const ADMIN_EMAIL = 'admin@reshire.in';
 
 // GET /api/admin/diagnostics — checks all Razorpay config is correct
 export async function GET(req: NextRequest) {

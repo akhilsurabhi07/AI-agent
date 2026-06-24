@@ -153,6 +153,7 @@ export default function ResumeUploader({ onResult, jobDescription, resumeId, tok
                 onDragLeave={onDragLeave}
                 onKeyDown={e => e.key === 'Enter' && inputRef.current?.click()}
                 style={{
+                    position: 'relative',
                     border: `2px dashed ${dragging ? '#5b52e8' : file ? '#16a34a' : '#d6d2cc'}`,
                     borderRadius: 16,
                     padding: '40px 24px',
@@ -167,7 +168,7 @@ export default function ResumeUploader({ onResult, jobDescription, resumeId, tok
                     ref={inputRef}
                     type="file"
                     accept=".pdf,.docx,.txt"
-                    style={{ display: 'none' }}
+                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: 10 }}
                     onChange={e => { const f = e.target.files?.[0]; if (f) pickFile(f); }}
                 />
 

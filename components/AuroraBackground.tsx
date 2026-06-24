@@ -165,7 +165,7 @@ export default function AuroraBackground() {
 
       {/* ── 2. 3-D perspective grid (bottom half) ──────────────────────── */}
       {!reduce && (
-        <div className="absolute bottom-0 left-0 right-0 h-[55vh] opacity-[0.17]">
+        <div className="absolute bottom-0 left-0 right-0 h-[55vh] opacity-[0.06]">
           <svg
             viewBox="0 0 1440 500"
             className="h-full w-full"
@@ -283,6 +283,7 @@ export default function AuroraBackground() {
               "linear-gradient(90deg,transparent 0%,#36E0C8 25%,#7C5CFF 50%,#36E0C8 75%,transparent 100%)",
             animation: "scanBeam 12s linear infinite",
             top: 0,
+            opacity: 0.06,
           }}
         />
       )}

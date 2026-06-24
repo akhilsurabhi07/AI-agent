@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Contact — ResumeAI',
-  description: 'Get in touch with the ResumeAI support team.',
+  title: 'Contact — ReshireAI',
+  description: 'Get in touch with the ReshireAI support team.',
 };
 
 export default function ContactPage() {
@@ -56,17 +56,17 @@ export default function ContactPage() {
             {
               icon: '✉',
               title: 'Email Support',
-              detail: 'harshavarun872@gmail.com',
+              detail: 'admin@reshire.in',
               desc: 'For account help, billing questions, and refund requests.',
-              href: 'mailto:harshavarun872@gmail.com',
+              href: 'mailto:admin@reshire.in',
               cta: 'Send an email',
             },
             {
               icon: '💳',
               title: 'Payment Issues',
-              detail: 'harshavarun872@gmail.com',
+              detail: 'admin@reshire.in',
               desc: 'If you were charged but did not receive access, email us with your Razorpay payment ID or UPI reference number.',
-              href: 'mailto:harshavarun872@gmail.com?subject=Payment Issue',
+              href: 'mailto:admin@reshire.in?subject=Payment Issue',
               cta: 'Report a payment issue',
             },
           ].map((card, i) => (

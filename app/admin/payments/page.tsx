@@ -180,7 +180,7 @@ export default function AdminPaymentsPage() {
               {
                 step: 3,
                 title: "Configure Webhook",
-                desc: `Settings → Webhooks → Add New Webhook. Paste the webhook URL above. Enable all 5 events. Set secret to: resumeai_webhook_secret_2025`,
+                desc: `Settings → Webhooks → Add New Webhook. Paste the webhook URL above. Enable all 5 events. Set secret to: ReshireAI_webhook_secret_2025`,
                 action: "Go to Webhooks",
                 url: "https://dashboard.razorpay.com/app/webhooks",
               },

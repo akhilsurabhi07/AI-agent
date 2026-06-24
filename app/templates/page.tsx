@@ -254,10 +254,10 @@ function ProModal({ templateName, onClose }: { templateName: string; onClose: ()
                     Pro Template
                 </h2>
                 <p style={{ fontSize: 14, color: '#57534e', lineHeight: 1.65, fontFamily: 'DM Sans,sans-serif', marginBottom: 8 }}>
-                    <strong style={{ color: '#1c1917' }}>{templateName}</strong> is a Pro template. Upgrade to unlock all premium templates and unlimited AI tokens.
+                    <strong style={{ color: '#1c1917' }}>{templateName}</strong> is a Pro template. Upgrade to unlock all premium templates and premium AI credits.
                 </p>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, margin: '20px 0 24px', textAlign: 'left' }}>
-                    {['All premium templates', 'Unlimited AI tokens', 'Priority AI processing', 'PDF & DOCX export'].map(f => (
+                    {['All premium templates', 'Premium AI credits', 'Priority AI processing', 'PDF & DOCX export'].map(f => (
                         <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
                             <div style={{ width: 16, height: 16, borderRadius: '50%', background: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                                 <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="3"><path d="M20 6L9 17l-5-5" /></svg>

@@ -179,11 +179,21 @@ export default function PaymentModal({ isOpen, onClose, defaultPlan }: PaymentMo
                           <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{plan.features[0]}</p>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <p className="text-lg font-display font-700" style={{ color: isSelected ? 'var(--accent-bright)' : 'var(--text)' }}>
+                      <div className="text-right flex flex-col items-end">
+                        {plan.originalPrice && (
+                          <div className="flex items-center gap-1.5 mb-0.5">
+                            <span className="text-xs line-through" style={{ color: 'var(--text-muted)' }}>
+                              {plan.currency}{billing === 'annual' ? Math.round(plan.originalPrice * 0.8) : plan.originalPrice}
+                            </span>
+                            <span className="text-[8px] font-bold px-1 py-0.5 rounded" style={{ background: 'rgba(220,38,38,0.1)', color: '#dc2626' }}>
+                              20d Offer
+                            </span>
+                          </div>
+                        )}
+                        <p className="text-lg font-display font-700" style={{ color: isSelected ? 'var(--accent-bright)' : 'var(--text)', margin: 0, lineHeight: 1 }}>
                           {plan.currency}{price}
                         </p>
-                        <p className="text-xs" style={{ color: 'var(--text-subtle)' }}>/month</p>
+                        <p className="text-xs" style={{ color: 'var(--text-subtle)', margin: 0 }}>/month</p>
                       </div>
                     </div>
                     {isSelected && (
@@ -225,7 +235,7 @@ export default function PaymentModal({ isOpen, onClose, defaultPlan }: PaymentMo
                 <div>
                   <p className="text-xs font-medium uppercase tracking-wider mb-0.5" style={{ color: 'var(--text-muted)' }}>Order Summary</p>
                   <p className="font-display font-700" style={{ color: 'var(--text)' }}>
-                    ResumeAI {selectedPlan.name} — {billing === 'annual' ? 'Annual' : 'Monthly'}
+                    ReshireAI {selectedPlan.name} — {billing === 'annual' ? 'Annual' : 'Monthly'}
                   </p>
                 </div>
                 <div className="text-right">
@@ -375,13 +385,13 @@ export default function PaymentModal({ isOpen, onClose, defaultPlan }: PaymentMo
             <div>
               <p className="font-display font-700 text-2xl mb-2" style={{ color: 'var(--text)' }}>Payment Successful! 🎉</p>
               <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                Welcome to <strong>ResumeAI {selectedPlan.name}</strong>! Your account has been upgraded.
+                Welcome to <strong>ReshireAI {selectedPlan.name}</strong>! Your account has been upgraded.
               </p>
             </div>
             <div className="p-4 rounded-2xl w-full" style={{ background: 'var(--accent-glow)', border: '1px solid rgba(108,99,255,0.2)' }}>
               <div className="flex justify-between text-sm mb-2">
                 <span style={{ color: 'var(--text-muted)' }}>Plan</span>
-                <span className="font-medium" style={{ color: 'var(--text)' }}>ResumeAI {selectedPlan.name}</span>
+                <span className="font-medium" style={{ color: 'var(--text)' }}>ReshireAI {selectedPlan.name}</span>
               </div>
               <div className="flex justify-between text-sm mb-2">
                 <span style={{ color: 'var(--text-muted)' }}>Amount paid</span>

@@ -236,7 +236,7 @@ export default function AIAssistantPage() {
           background: "#efece7",
         }}
       >
-        <DashboardHeader title="AI Assistant" subtitle="Powered by Groq" />
+        <DashboardHeader title="AI Assistant" subtitle="Powered by Reshire AI" />
 
         <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
           {/* Chat Area */}
@@ -445,7 +445,7 @@ export default function AIAssistantPage() {
                   textAlign: "center",
                 }}
               >
-                Streaming via Groq AI · Press Enter to send · Shift+Enter for
+                Streaming via Reshire AI · Press Enter to send · Shift+Enter for
                 new line
               </p>
             </div>
@@ -597,7 +597,7 @@ export default function AIAssistantPage() {
                     fontFamily: "DM Sans,sans-serif",
                   }}
                 >
-                  Groq Speed
+                  Reshire AI Speed
                 </span>
               </div>
               <p
@@ -609,8 +609,7 @@ export default function AIAssistantPage() {
                   margin: 0,
                 }}
               >
-                Real-time streaming at ~500 tokens/sec for instant resume
-                feedback.
+                Real-time streaming for instant, ultra-fast resume feedback.
               </p>
             </div>
           </div>

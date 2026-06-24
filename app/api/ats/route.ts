@@ -22,12 +22,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // ── Credits — ATS analysis costs 5000 tokens (free users get 2 uses from 10000 tokens) ──
-    const credits = await checkAndIncrementCredits(user.id, 5000);
+    // ── Credits — ATS analysis costs 1 credit ──
+    const credits = await checkAndIncrementCredits(user.id, 1);
     if (!credits.allowed) {
       return NextResponse.json(
         {
-          error: 'You have used all your ATS analysis tokens. Upgrade to Pro for more analyses.',
+          error: 'You have used all your ATS analysis credits. Upgrade to Pro for more analyses.',
           creditLimit: true,
         },
         { status: 429 }

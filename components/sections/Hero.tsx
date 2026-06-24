@@ -15,17 +15,17 @@ export default function Hero({ data }: { data: ResumeData }) {
   };
 
   return (
-    <section className="relative flex min-h-screen items-center">
+    <section className="relative flex min-h-screen items-center justify-center">
       <motion.div
         variants={container}
         initial="hidden"
         animate="show"
-        className="container-x"
+        className="container-x flex flex-col items-center text-center"
       >
         {data.location && (
           <motion.p
             variants={item}
-            className="eyebrow mb-6 flex items-center gap-2"
+            className="eyebrow mb-6 flex items-center justify-center gap-2"
           >
             <MapPin size={13} /> {data.location}
           </motion.p>
@@ -33,7 +33,7 @@ export default function Hero({ data }: { data: ResumeData }) {
 
         <motion.h1
           variants={item}
-          className="font-display text-5xl font-bold leading-[1.02] tracking-tight md:text-8xl"
+          className="hero-title"
         >
           {data.name}
         </motion.h1>
@@ -41,7 +41,7 @@ export default function Hero({ data }: { data: ResumeData }) {
         {data.title && (
           <motion.p
             variants={item}
-            className="mt-4 font-display text-2xl font-medium text-muted md:text-4xl"
+            className="mt-6 font-display text-2xl font-medium text-muted md:text-4xl"
           >
             <span className="gradient-text">{data.title}</span>
           </motion.p>
@@ -50,22 +50,22 @@ export default function Hero({ data }: { data: ResumeData }) {
         {data.tagline && (
           <motion.p
             variants={item}
-            className="mt-8 max-w-2xl text-lg leading-relaxed text-fg/80 md:text-xl"
+            className="mt-8 max-w-2xl body-text text-fg/80"
           >
             {data.tagline}
           </motion.p>
         )}
 
-        <motion.div variants={item} className="mt-10 flex flex-wrap gap-4">
+        <motion.div variants={item} className="mt-12 flex flex-wrap justify-center gap-4">
           <a
             href="#projects"
-            className="rounded-full bg-fg px-6 py-3 font-medium text-ink transition-transform hover:scale-[1.03]"
+            className="btn-primary"
           >
             View work
           </a>
           <a
             href="#contact"
-            className="glass rounded-full px-6 py-3 font-medium transition-colors hover:bg-surface-2"
+            className="btn-secondary"
           >
             Get in touch
           </a>
@@ -75,7 +75,7 @@ export default function Hero({ data }: { data: ResumeData }) {
       <motion.a
         href="#about"
         aria-label="Scroll to about"
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-muted"
+        className="absolute bottom-12 left-1/2 -translate-x-1/2 text-muted"
         animate={{ y: [0, 8, 0] }}
         transition={{ repeat: Infinity, duration: 1.8 }}
       >
@@ -84,3 +84,4 @@ export default function Hero({ data }: { data: ResumeData }) {
     </section>
   );
 }
+

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabase, createAdminClient } from '@/lib/supabase';
 import { PLAN_LIMITS } from '@/lib/db';
 
-const ADMIN_EMAIL = 'harshavarun872@gmail.com';
+const ADMIN_EMAIL = 'admin@reshire.in';
 
 async function checkAdmin(req: NextRequest) {
   const token = (req.headers.get('authorization') ?? '').replace('Bearer ', '');

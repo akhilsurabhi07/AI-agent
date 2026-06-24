@@ -426,7 +426,7 @@ export default function ResumeBuilderInner() {
                     <p className="dsec">Professional Summary</p>
                     <textarea className="di" value={data.summary} onChange={e => update(d => ({ ...d, summary: e.target.value }))} rows={5} placeholder="2-3 lines about your experience and value..." style={{ resize: 'vertical', lineHeight: 1.65 }} />
                     <button onClick={rewriteSummary} disabled={aiLoading === 'summary'} className="abtn" style={{ marginTop: 10 }}>
-                      {aiLoading === 'summary' ? <><div style={{ width: 14, height: 14, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />Writing...</> : '✨ Rewrite with Groq AI'}
+                      {aiLoading === 'summary' ? <><div style={{ width: 14, height: 14, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />Writing...</> : '✨ Rewrite with AI'}
                     </button>
                   </div>
                 )}
@@ -612,7 +612,7 @@ export default function ResumeBuilderInner() {
                     placeholder="Ask about your resume..." style={{ marginBottom: 8 }}
                     onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); askAI(); } }} />
                   <button onClick={askAI} disabled={aiStreaming || !aiQuestion.trim()} className="abtn">
-                    {aiStreaming ? <><div style={{ width: 14, height: 14, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />Thinking…</> : '✨ Ask Groq AI'}
+                    {aiStreaming ? <><div style={{ width: 14, height: 14, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />Thinking…</> : '✨ Ask AI'}
                   </button>
                   {aiAnswer && (
                     <div style={{ marginTop: 12, padding: 14, background: 'rgba(91,82,232,0.08)', border: '1px solid rgba(91,82,232,0.2)', borderRadius: 12, animation: 'fadeIn 0.3s ease' }}>
@@ -778,8 +778,8 @@ export default function ResumeBuilderInner() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
                     <div style={{ width: 28, height: 28, borderRadius: 8, background: 'linear-gradient(135deg,#5b52e8,#7c3aed)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14 }}>✨</div>
                     <div>
-                      <p style={{ fontSize: 13, fontWeight: 700, color: 'white', margin: 0, fontFamily: 'DM Sans,sans-serif' }}>Groq AI Career Coach</p>
-                      <p style={{ fontSize: 10, color: 'rgba(167,139,250,0.8)', margin: 0, fontFamily: 'DM Sans,sans-serif' }}>llama3-70b · Streaming</p>
+                      <p style={{ fontSize: 13, fontWeight: 700, color: 'white', margin: 0, fontFamily: 'DM Sans,sans-serif' }}>Reshire AI Career Coach</p>
+                      <p style={{ fontSize: 10, color: 'rgba(167,139,250,0.8)', margin: 0, fontFamily: 'DM Sans,sans-serif' }}>Reshire AI · Streaming</p>
                     </div>
                   </div>
                   <button onClick={() => setAiPanel(false)} style={{ width: 24, height: 24, borderRadius: 6, background: 'rgba(255,255,255,0.07)', border: 'none', color: 'rgba(255,255,255,0.5)', cursor: 'pointer', fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>

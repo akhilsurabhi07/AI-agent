@@ -3,7 +3,7 @@ import { supabase, createAdminClient } from '@/lib/supabase';
 import { sendBatchEmails } from '@/lib/resend';
 import { EMAIL_TEMPLATES } from '@/lib/email-templates';
 
-const ADMIN_EMAIL = 'harshavarun872@gmail.com';
+const ADMIN_EMAIL = 'admin@reshire.in';
 
 // ── GET /api/admin/emails — Campaign history ─────────────────────────────────
 export async function GET(req: NextRequest) {
@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
         try {
           const { Resend } = await import('resend');
           const resend = new Resend(process.env.RESEND_API_KEY!);
-          const from = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
+          const from = process.env.RESEND_FROM_EMAIL || 'admin@reshire.in';
           const batch = chunk.map((email: string) => ({
             from,
             to: email,

@@ -38,7 +38,7 @@ export default function BTechProjectsPage() {
   };
 
   const mockProjects = [
-    { title: 'AI Resume Parser & ATS Matcher', tech_stack: ['Next.js', 'TypeScript', 'TailwindCSS', 'Supabase', 'Groq AI'], difficulty: 'Hard', year: 4 },
+    { title: 'AI Resume Parser & ATS Matcher', tech_stack: ['Next.js', 'TypeScript', 'TailwindCSS', 'Supabase', 'Reshire AI'], difficulty: 'Hard', year: 4 },
     { title: 'Next.js 15 SaaS Starter Boilerplate', tech_stack: ['Next.js', 'React', 'TypeScript', 'TailwindCSS', 'Supabase', 'Razorpay'], difficulty: 'Medium', year: 4 },
     { title: 'Machine Learning Crop Yield Predictor', tech_stack: ['Python', 'Flask', 'Pandas', 'Scikit-Learn', 'HTML/CSS'], difficulty: 'Medium', year: 3 },
     { title: 'Personal Developer Portfolio Website', tech_stack: ['React.js', 'Framer Motion', 'TailwindCSS'], difficulty: 'Easy', year: 3 },

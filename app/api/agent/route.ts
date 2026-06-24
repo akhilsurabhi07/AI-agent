@@ -16,8 +16,8 @@ export async function POST(req: NextRequest) {
     const { data: { user }, error: authError } = await supabase.auth.getUser(token);
     if (authError || !user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    // Credit check — Job Agent costs 10000 tokens (free users get 1 use from 10000 tokens)
-    const credits = await checkAndIncrementCredits(user.id, 10000);
+    // Credit check — Job Agent costs 1 credit
+    const credits = await checkAndIncrementCredits(user.id, 1);
     if (!credits.allowed) {
       return NextResponse.json(
         {

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase, createAdminClient } from '@/lib/supabase';
 
-const ADMIN_EMAIL = 'harshavarun872@gmail.com';
+const ADMIN_EMAIL = 'admin@reshire.in';
 
 export async function GET(req: NextRequest) {
   try {
@@ -64,6 +64,8 @@ export async function GET(req: NextRequest) {
     // Page views (graceful — table may not exist yet)
     let totalPageViews = 0;
     let todayPageViews = 0;
+    let liveTraffic: any[] = [];
+
     try {
       const { count: pvTotal } = await admin
         .from('page_views')
@@ -75,6 +77,34 @@ export async function GET(req: NextRequest) {
         .select('*', { count: 'exact', head: true })
         .gte('created_at', todayStart.toISOString());
       todayPageViews = pvToday ?? 0;
+
+      // Fetch last 50 page views with user profile info joined
+      const { data: pvRows } = await admin
+        .from('page_views')
+        .select('id, path, country, city, device, browser, ip, created_at, user_id, referer')
+        .order('created_at', { ascending: false })
+        .limit(50);
+
+      if (pvRows && pvRows.length > 0) {
+        // Fetch user profiles for logged-in visitors
+        const userIds = [...new Set(pvRows.filter((r: any) => r.user_id).map((r: any) => r.user_id))];
+        let profileMap: Record<string, { name: string; email: string; plan: string }> = {};
+
+        if (userIds.length > 0) {
+          const { data: profiles } = await admin
+            .from('profiles')
+            .select('id, name, email, plan')
+            .in('id', userIds);
+          (profiles ?? []).forEach((p: any) => {
+            profileMap[p.id] = { name: p.name, email: p.email, plan: p.plan };
+          });
+        }
+
+        liveTraffic = pvRows.map((row: any) => ({
+          ...row,
+          user: row.user_id && profileMap[row.user_id] ? profileMap[row.user_id] : null,
+        }));
+      }
     } catch (_) {}
 
     // Recent signups (last 10)
@@ -95,6 +125,7 @@ export async function GET(req: NextRequest) {
       totalPageViews,
       todayPageViews,
       recentUsers: recentUsers ?? [],
+      liveTraffic,
     });
   } catch (err) {
     console.error('[Admin Stats]', err);

@@ -157,7 +157,7 @@ export default function LoginPage() {
             <div style={{ width: 42, height: 42, borderRadius: 12, background: 'rgba(91,82,232,0.3)', border: '1px solid rgba(91,82,232,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Zap size={18} fill="white" stroke="none" />
             </div>
-            <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 20, fontWeight: 700, color: 'white' }}>ResumeAI</span>
+            <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 20, fontWeight: 700, color: 'white' }}>ReshireAI</span>
           </Link>
 
           {/* Testimonial */}
@@ -170,7 +170,7 @@ export default function LoginPage() {
               ))}
             </div>
             <blockquote style={{ fontFamily: 'Syne, sans-serif', fontSize: 18, fontWeight: 500, lineHeight: 1.65, color: 'rgba(255,255,255,0.92)', marginBottom: 28, fontStyle: 'italic' }}>
-              "ResumeAI helped me get 5 interview calls in a week after months of silence."
+              "ReshireAI helped me get 5 interview calls in a week after months of silence."
             </blockquote>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(135deg,#5b52e8,#a78bfa)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Syne, sans-serif', fontSize: 14, fontWeight: 700, color: 'white', flexShrink: 0 }}>PM</div>
@@ -254,7 +254,7 @@ export default function LoginPage() {
               <div style={{ marginBottom: 10 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 7 }}>
                   <label style={{ fontSize: 12, fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Password</label>
-                  <a href="#" style={{ fontSize: 12, fontWeight: 600, color: '#5b52e8', textDecoration: 'none' }}>Forgot?</a>
+                  <Link href="/auth/forgot-password" style={{ fontSize: 12, fontWeight: 600, color: '#5b52e8', textDecoration: 'none' }}>Forgot?</Link>
                 </div>
                 <div style={{ position: 'relative' }}>
                   <Lock size={14} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: '#a8a29e', pointerEvents: 'none' }} />

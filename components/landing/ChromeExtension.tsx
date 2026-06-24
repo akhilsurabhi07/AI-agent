@@ -190,27 +190,30 @@ export default function ChromeExtension() {
                 ))}
               </ul>
 
-              <div
+              <a
+                href="/dashboard/chrome-agent"
+                className="ext-cta-btn"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 10,
                   padding: '14px 28px',
                   borderRadius: 14,
-                  background: 'rgba(91,82,232,0.06)',
-                  color: '#5b52e8',
+                  background: 'linear-gradient(135deg, #5b52e8 0%, #7c3aed 100%)',
+                  color: 'white',
                   fontSize: 15,
-                  fontWeight: 600,
-                  border: '1px solid #c4c0f8',
+                  fontWeight: 700,
+                  border: 'none',
+                  boxShadow: '0 6px 22px rgba(91,82,232,0.32)',
+                  textDecoration: 'none',
                   fontFamily: "'DM Sans', sans-serif",
                 }}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b52e8" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20" />
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                 </svg>
-                Chrome Extension — Coming Soon
-              </div>
+                Try Chrome Agent — Free
+              </a>
             </div>
 
             {/* RIGHT: mock UI */}
@@ -325,7 +328,7 @@ export default function ChromeExtension() {
                       </svg>
                     </div>
                     <span style={{ fontSize: 13, fontWeight: 700, color: '#1c1917', fontFamily: 'Syne, sans-serif' }}>
-                      ResumeAI
+                      ReshireAI
                     </span>
                   </div>
                   <div

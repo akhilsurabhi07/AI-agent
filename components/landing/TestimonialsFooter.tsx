@@ -3,12 +3,12 @@ import Link from 'next/link';
 
 const faqs = [
   {
-    q: 'Is ResumeAI free to use?',
+    q: 'Is Reshire free to use?',
     a: 'Yes — you can create an account and use the core resume builder for free. Paid plans unlock unlimited AI suggestions, advanced ATS analysis, and priority support.',
   },
   {
-    q: 'What AI model powers ResumeAI?',
-    a: 'ResumeAI uses Groq\'s llama-3.3-70b model — one of the fastest large language models available — to generate resume content, ATS analysis, and job-match suggestions.',
+    q: 'What AI model powers Reshire?',
+    a: 'Reshire uses advanced large language models — optimized for maximum speed and accuracy — to generate resume content, ATS analysis, and job-match suggestions.',
   },
   {
     q: 'How does the ATS score work?',
@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: 'Can I get a refund?',
-    a: 'Yes. If you are not satisfied within 7 days of your first paid subscription, contact us at harshavarun872@gmail.com for a full refund. See our Refund Policy for full details.',
+    a: 'Yes. If you are not satisfied within 7 days of your first paid subscription, contact us at admin@reshire.in for a full refund. See our Refund Policy for full details.',
   },
 ];
 
@@ -51,7 +51,7 @@ const footerCols = [
     title: 'Support',
     links: [
       { label: 'FAQ', href: '#faq' },
-      { label: 'Email Us', href: 'mailto:harshavarun872@gmail.com' },
+      { label: 'Email Us', href: 'mailto:admin@reshire.in' },
       { label: 'Get Started', href: '/auth/signup' },
     ],
   },
@@ -237,7 +237,7 @@ export function Footer() {
                 AI-powered resume builder that helps you get past ATS filters and into interviews.
               </p>
               <p style={{ fontSize: 13, color: '#a8a29e', lineHeight: 1.6, marginBottom: 22, maxWidth: 280, fontFamily: 'DM Sans, sans-serif' }}>
-                harshavarun872@gmail.com
+                admin@reshire.in
               </p>
               <div style={{ display: 'flex', gap: 8 }}>
                 <span className="social-icon" style={{ cursor: 'default', opacity: 0.5 }}>in</span>
@@ -263,7 +263,7 @@ export function Footer() {
           {/* Bottom */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 24, borderTop: '1px solid #cdc8c0', flexWrap: 'wrap', gap: 12 }}>
             <p style={{ fontSize: 13, color: '#a8a29e', fontFamily: 'DM Sans, sans-serif' }}>
-              © 2026 ResumeAI. All rights reserved.
+              © 2026 ReshireAI. All rights reserved.
             </p>
             <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
               <Link href="/privacy" style={{ fontSize: 13, color: '#a8a29e', fontFamily: 'DM Sans, sans-serif', textDecoration: 'none' }}>Privacy Policy</Link>

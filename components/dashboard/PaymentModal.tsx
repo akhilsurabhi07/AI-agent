@@ -93,8 +93,8 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
   const planCredits = isPremium ? 500 : isPro ? 100 : credits ?? 0;
 
   const includesText = plan === 'topup'
-    ? `${credits?.toLocaleString()} AI tokens added instantly`
-    : plan === 'pro' ? '100,000 AI tokens / month · auto-renews' : '500,000 AI tokens / month · auto-renews';
+    ? `${credits?.toLocaleString()} AI credits added instantly`
+    : plan === 'pro' ? '100 AI credits / month · auto-renews' : '500 AI credits / month · auto-renews';
 
   // ── Main payment handler ────────────────────────────────────────────────────
   const handlePay = async () => {
@@ -149,7 +149,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
           amount:      orderAmount,
           currency,
           order_id:    orderId,
-          name:        'ResumeAI',
+          name:        'ReshireAI',
           description: `${planName} Plan — ₹${price}`,
           prefill: {
             email: session.user.email ?? '',
@@ -223,8 +223,8 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
         key:         keyId,
         amount,
         currency,
-        name:        'ResumeAI',
-        description: `${credits?.toLocaleString()} AI Tokens Top-up`,
+        name:        'Reshire',
+        description: `${credits?.toLocaleString()} AI Credits Top-up`,
         order_id:    orderId,
         prefill: {
           email: session.user.email ?? '',
@@ -486,7 +486,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                 animation: 'pulse 2s ease-in-out infinite',
               }}>
                 <span style={{ fontSize: 12, fontWeight: 800, color: isPremium ? '#92400e' : isPro ? '#3730a3' : '#4f46e5', fontFamily: 'DM Sans,sans-serif' }}>
-                  {isPremium ? '✦ 500,000 AI Tokens / month' : isPro ? '✦ 100,000 AI Tokens / month' : `✦ ${credits?.toLocaleString()} AI Tokens`}
+                  {isPremium ? '✦ 500 AI Credits / month' : isPro ? '✦ 100 AI Credits / month' : `✦ ${credits?.toLocaleString()} AI Credits`}
                 </span>
               </div>
 
@@ -544,7 +544,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                 </button>
               </div>
               <p style={{ fontSize: 11, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', marginTop: 14 }}>
-                Need help? Contact <a href="mailto:harshavarun872@gmail.com" style={{ color: '#5b52e8', textDecoration: 'none', fontWeight: 600 }}>harshavarun872@gmail.com</a>
+                Need help? Contact <a href="mailto:admin@reshire.in" style={{ color: '#5b52e8', textDecoration: 'none', fontWeight: 600 }}>admin@reshire.in</a>
               </p>
             </div>
           )}

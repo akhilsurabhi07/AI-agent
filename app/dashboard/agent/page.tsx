@@ -240,7 +240,7 @@ export default function AgentPage() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
                   <div style={{ width: 44, height: 44, borderRadius: 14, background: 'rgba(167,139,250,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22 }}>🤖</div>
                   <div>
-                    <p style={{ fontSize: 16, fontWeight: 700, fontFamily: 'Syne,sans-serif', margin: 0 }}>ResumeAI Agent</p>
+                    <p style={{ fontSize: 16, fontWeight: 700, fontFamily: 'Syne,sans-serif', margin: 0 }}>ReshireAI Agent</p>
                     <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>Powered by AI</p>
                   </div>
                   <div style={{ marginLeft: 'auto', width: 9, height: 9, borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 0 3px rgba(74,222,128,0.25)', animation: 'pulse 2s infinite' }} />
@@ -269,9 +269,9 @@ export default function AgentPage() {
                   <textarea value={resumeText} onChange={e => setResumeText(e.target.value)} rows={10}
                     placeholder="Paste your full resume here — work experience, skills, education, projects..." />
                 ) : (
-                  <div onClick={() => fileRef.current?.click()}
-                    style={{ border: `2px dashed ${file ? '#16a34a' : '#cdc8c0'}`, borderRadius: 12, padding: '28px 20px', textAlign: 'center', cursor: 'pointer', background: file ? 'rgba(22,163,74,0.04)' : '#faf7f4', transition: 'all 0.2s' }}>
-                    <input ref={fileRef} type="file" accept=".pdf,.docx,.doc,.txt" style={{ display: 'none' }}
+                  <div
+                    style={{ position: 'relative', border: `2px dashed ${file ? '#16a34a' : '#cdc8c0'}`, borderRadius: 12, padding: '28px 20px', textAlign: 'center', cursor: 'pointer', background: file ? 'rgba(22,163,74,0.04)' : '#faf7f4', transition: 'all 0.2s' }}>
+                    <input ref={fileRef} type="file" accept=".pdf,.docx,.doc,.txt" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: 10 }}
                       onChange={e => { const f = e.target.files?.[0]; if (f) setFile(f); }} />
                     <p style={{ fontSize: 28, margin: '0 0 8px' }}>{file ? '✅' : '📄'}</p>
                     <p style={{ fontSize: 14, fontWeight: 600, color: file ? '#16a34a' : '#57534e', fontFamily: 'DM Sans,sans-serif', margin: '0 0 4px' }}>

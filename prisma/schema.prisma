@@ -53,3 +53,15 @@ model AnalyticsEvent {
   country     String?
   createdAt   DateTime  @default(now())
 }
+
+model AdminJob {
+  id          String   @id @default(uuid())
+  title       String
+  company     String
+  location    String
+  description String
+  techStack   String
+  applyUrl    String
+  source      String   // "linkedin" | "naukri" | "other"
+  createdAt   DateTime @default(now())
+}

@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { ExternalLink, MapPin, ArrowDown } from "lucide-react";
+import { ExternalLink, MapPin, ArrowDown, RotateCcw, Globe } from "lucide-react";
 import type { ResumeData } from "@/lib/types";
 
 function Reveal({
@@ -60,7 +60,7 @@ export default function MinimalTemplate({
     <div className="min-h-screen bg-[#F5F4EF] text-[#111111]">
       {/* Navigation */}
       <nav className="bg-[#F5F4EF] border-b border-black/10 sticky top-0 z-50">
-        <div className="max-w-5xl mx-auto px-8 py-5 flex justify-between items-center">
+        <div style={{ maxWidth: 1024, margin: "0 auto", padding: "20px 32px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span className="text-sm font-medium tracking-wide">{data.name}</span>
           <div className="flex items-center gap-6">
             {navLinks.map((link) => (
@@ -75,17 +75,19 @@ export default function MinimalTemplate({
             {!isPublic && onPublish && (
               <button
                 onClick={onPublish}
-                className="text-xs font-semibold text-white bg-[#7C5CFF] hover:bg-[#5B3ECC] px-4 py-2 rounded-full transition-colors"
+                className="inline-flex items-center gap-1.5 bg-[#7C5CFF] text-white hover:bg-[#7C5CFF]/90 px-4 py-2 rounded-full text-xs font-medium transition-all"
               >
+                <Globe size={12} />
                 Publish
               </button>
             )}
             {!isPublic && (
               <button
                 onClick={onReset}
-                className="text-xs text-[#999] hover:text-black cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 border border-black/25 hover:border-black/40 text-black px-4 py-2 rounded-full text-xs font-medium transition-all"
               >
-                ← Reset
+                <RotateCcw size={12} />
+                New resume
               </button>
             )}
           </div>
@@ -93,7 +95,7 @@ export default function MinimalTemplate({
       </nav>
 
       {/* Hero */}
-      <section className="max-w-5xl mx-auto px-8 pt-28 pb-20">
+      <section style={{ maxWidth: 1024, margin: "0 auto", padding: "112px 32px 80px" }}>
         {data.location && (
           <Reveal>
             <p className="text-xs uppercase tracking-widest text-[#999] mb-6 flex items-center gap-2">
@@ -132,15 +134,15 @@ export default function MinimalTemplate({
           <div className="mt-10 flex gap-4 flex-wrap">
             <button
               onClick={() => scrollTo("contact")}
-              className="bg-[#111] text-white rounded-full px-6 py-3 text-sm hover:bg-[#7C5CFF] transition-colors"
+              className="inline-flex items-center justify-center bg-[#111111] text-white hover:bg-black/90 px-6 py-3 rounded-full text-sm font-medium transition-all hover:-translate-y-0.5"
             >
               Get in touch
             </button>
             <button
               onClick={() => scrollTo("experience")}
-              className="border border-black/20 rounded-full px-6 py-3 text-sm hover:border-[#7C5CFF] hover:text-[#7C5CFF] transition-colors flex items-center gap-2"
+              className="inline-flex items-center justify-center border border-black/25 hover:border-black/40 text-[#111111] px-6 py-3 rounded-full text-sm font-medium transition-all hover:-translate-y-0.5"
             >
-              View work <ArrowDown size={13} />
+              View work <ArrowDown size={13} className="ml-1" />
             </button>
           </div>
         </Reveal>
@@ -148,17 +150,19 @@ export default function MinimalTemplate({
 
       {/* About */}
       <section id="about" className="border-t border-black/10">
-        <div className="py-20 max-w-5xl mx-auto px-8">
-          <Reveal>
-            <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
-              About
-            </p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-12">
-              Who I am
-            </h2>
-          </Reveal>
+        <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
+          <div className="flex flex-col items-center text-center">
+            <Reveal>
+              <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
+                About
+              </p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="text-4xl md:text-5xl font-display font-bold mb-12">
+                Who I am
+              </h2>
+            </Reveal>
+          </div>
 
           <div className="md:grid md:grid-cols-[1.5fr_1fr] gap-16">
             <Reveal delay={0.1}>
@@ -251,17 +255,19 @@ export default function MinimalTemplate({
 
       {/* Experience */}
       <section id="experience" className="border-t border-black/10">
-        <div className="py-20 max-w-5xl mx-auto px-8">
-          <Reveal>
-            <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
-              Experience
-            </p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-12">
-              Work history
-            </h2>
-          </Reveal>
+        <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
+          <div className="flex flex-col items-center text-center">
+            <Reveal>
+              <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
+                Experience
+              </p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="text-4xl md:text-5xl font-display font-bold mb-12">
+                Work history
+              </h2>
+            </Reveal>
+          </div>
 
           <div>
             {data.experience.map((exp, i) => (
@@ -307,17 +313,19 @@ export default function MinimalTemplate({
 
       {/* Skills */}
       <section id="skills" className="border-t border-black/10">
-        <div className="py-20 max-w-5xl mx-auto px-8">
-          <Reveal>
-            <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
-              Skills
-            </p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-12">
-              Toolkit
-            </h2>
-          </Reveal>
+        <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
+          <div className="flex flex-col items-center text-center">
+            <Reveal>
+              <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
+                Skills
+              </p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="text-4xl md:text-5xl font-display font-bold mb-12">
+                Toolkit
+              </h2>
+            </Reveal>
+          </div>
 
           <div className="space-y-10">
             {data.skills.map((group, i) => (
@@ -345,17 +353,19 @@ export default function MinimalTemplate({
 
       {/* Projects */}
       <section id="projects" className="border-t border-black/10">
-        <div className="py-20 max-w-5xl mx-auto px-8">
-          <Reveal>
-            <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
-              Projects
-            </p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-12">
-              Selected work
-            </h2>
-          </Reveal>
+        <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
+          <div className="flex flex-col items-center text-center">
+            <Reveal>
+              <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
+                Projects
+              </p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="text-4xl md:text-5xl font-display font-bold mb-12">
+                Selected work
+              </h2>
+            </Reveal>
+          </div>
 
           <div className="md:grid md:grid-cols-2 gap-6 space-y-6 md:space-y-0">
             {data.projects.map((project, i) => (
@@ -410,17 +420,19 @@ export default function MinimalTemplate({
       {/* Achievements */}
       {data.achievements.length > 0 && (
         <section id="achievements" className="border-t border-black/10">
-          <div className="py-20 max-w-5xl mx-auto px-8">
-            <Reveal>
-              <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
-                Achievements
-              </p>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 className="text-4xl md:text-5xl font-display font-bold mb-12">
-                By the numbers
-              </h2>
-            </Reveal>
+          <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
+            <div className="flex flex-col items-center text-center">
+              <Reveal>
+                <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
+                  Achievements
+                </p>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-4xl md:text-5xl font-display font-bold mb-12">
+                  By the numbers
+                </h2>
+              </Reveal>
+            </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {data.achievements.map((ach, i) => (
@@ -452,7 +464,7 @@ export default function MinimalTemplate({
 
       {/* Contact / Footer */}
       <section id="contact" className="border-t border-black/10">
-        <div className="py-20 max-w-5xl mx-auto px-8">
+        <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
           <Reveal>
             <div className="bg-[#111111] text-white rounded-3xl p-16 mt-0 text-center">
               <p className="text-xs uppercase tracking-[0.3em] text-white/40 mb-4 font-mono">
@@ -483,7 +495,7 @@ export default function MinimalTemplate({
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="border border-white/20 hover:border-[#7C5CFF] hover:text-[#7C5CFF] rounded-full px-5 py-2 text-sm text-white/70 transition-colors"
+                      className="btn-chip"
                     >
                       {social.label}
                     </a>

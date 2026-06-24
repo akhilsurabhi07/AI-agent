@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { ArrowDown, MapPin, ExternalLink } from "lucide-react";
+import { ArrowDown, MapPin, ExternalLink, RotateCcw, Globe } from "lucide-react";
 import type { ResumeData } from "@/lib/types";
 
 // ---------------------------------------------------------------------------
@@ -64,10 +64,7 @@ function Navigation({ name, onReset, onPublish, isPublic }: { name: string; onRe
         left: 0,
         right: 0,
         zIndex: 50,
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "20px 32px",
+        padding: "20px clamp(32px, 5vw, 80px)",
       }}
     >
       {/* Backdrop blur strip */}
@@ -80,68 +77,59 @@ function Navigation({ name, onReset, onPublish, isPublic }: { name: string; onRe
         }}
       />
 
-      {/* Logo initial */}
+      {/* Inner constrained width container */}
       <div
         style={{
-          position: "relative",
-          width: 32,
-          height: 32,
-          border: "1px solid rgba(255,255,255,0.2)",
-          borderRadius: "50%",
+          maxWidth: 1280,
+          margin: "0 auto",
+          width: "100%",
           display: "flex",
+          justifyContent: "space-between",
           alignItems: "center",
-          justifyContent: "center",
-          fontSize: 13,
-          fontWeight: 700,
-          letterSpacing: "0.15em",
-          color: "white",
+          position: "relative",
+          zIndex: 1,
         }}
       >
-        {initial}
-      </div>
+        {/* Logo initial */}
+        <div
+          style={{
+            width: 32,
+            height: 32,
+            border: "1px solid rgba(255,255,255,0.2)",
+            borderRadius: "50%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 13,
+            fontWeight: 700,
+            letterSpacing: "0.15em",
+            color: "white",
+          }}
+        >
+          {initial}
+        </div>
 
-      {/* Right controls */}
-      <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 16 }}>
-        {!isPublic && onPublish && (
-          <button
-            onClick={onPublish}
-            style={{
-              fontSize: 11,
-              letterSpacing: "0.15em",
-              color: "white",
-              background: "linear-gradient(90deg,#7C5CFF,#5B3ECC)",
-              border: "none",
-              cursor: "pointer",
-              textTransform: "uppercase",
-              padding: "6px 16px",
-              borderRadius: 20,
-              fontWeight: 600,
-            }}
-          >
-            Publish
-          </button>
-        )}
-        {!isPublic && (
-          <button
-            onClick={onReset}
-            style={{
-              fontSize: 11,
-              letterSpacing: "0.3em",
-              color: "rgba(255,255,255,0.4)",
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              transition: "color 0.2s",
-              textTransform: "uppercase",
-            }}
-            onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "white")}
-            onMouseLeave={(e) =>
-              ((e.target as HTMLElement).style.color = "rgba(255,255,255,0.4)")
-            }
-          >
-            Template
-          </button>
-        )}
+        {/* Right controls */}
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          {!isPublic && onPublish && (
+            <button
+              onClick={onPublish}
+              className="btn-accent btn-sm"
+            >
+              <Globe size={12} />
+              Publish
+            </button>
+          )}
+          {!isPublic && (
+            <button
+              onClick={onReset}
+              className="btn-secondary btn-sm"
+            >
+              <RotateCcw size={12} />
+              New resume
+            </button>
+          )}
+        </div>
       </div>
     </motion.nav>
   );
@@ -182,202 +170,181 @@ function HeroSection({ data }: { data: ResumeData }) {
         }}
       />
 
-      {/* Reel badge top-left */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.1 }}
-        style={{
-          fontFamily: "var(--font-mono), monospace",
-          position: "absolute",
-          top: 96,
-          left: "clamp(32px, 5vw, 80px)",
-          fontSize: 10,
-          letterSpacing: "0.4em",
-          color: "rgba(54,224,200,0.6)",
-          fontWeight: 600,
-          textTransform: "uppercase",
-        }}
-      >
-        Reel No. 001
-      </motion.div>
-
-      {/* Name: char-by-char blur-to-sharp */}
+      {/* Inner constrained width container */}
       <div
         style={{
-          fontFamily: "var(--font-display), system-ui, sans-serif",
-          fontSize: "clamp(52px, 12vw, 160px)",
-          fontWeight: 900,
-          lineHeight: 1,
-          letterSpacing: "-0.04em",
+          maxWidth: 1280,
+          margin: "0 auto",
+          width: "100%",
           display: "flex",
-          flexWrap: "wrap",
-          gap: "0.02em",
-          marginTop: 20,
+          flexDirection: "column",
+          justifyContent: "center",
+          height: "100%",
+          position: "relative",
+          zIndex: 10,
         }}
       >
-        {chars.map((char, i) => (
-          <motion.span
-            key={i}
-            initial={{ opacity: 0, filter: "blur(12px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
-            transition={{
-              duration: 0.55,
-              delay: 0.4 + i * 0.04,
-              ease: [0.25, 0.46, 0.45, 0.94],
-            }}
-            style={{
-              display: "inline-block",
-              color: "white",
-              whiteSpace: char === " " ? "pre" : "normal",
-            }}
-          >
-            {char === " " ? " " : char}
-          </motion.span>
-        ))}
-      </div>
+        {/* Reel badge */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          style={{
+            fontFamily: "var(--font-mono), monospace",
+            fontSize: 10,
+            letterSpacing: "0.4em",
+            color: "rgba(54,224,200,0.6)",
+            fontWeight: 600,
+            textTransform: "uppercase",
+            marginBottom: 20,
+          }}
+        >
+          Reel No. 001
+        </motion.div>
 
-      {/* Animated violet rule */}
-      <motion.div
-        initial={{ width: "0%" }}
-        animate={{ width: "60%" }}
-        transition={{ duration: 0.9, delay: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-        style={{
-          height: 1,
-          backgroundColor: VIOLET,
-          marginTop: 28,
-          maxWidth: 700,
-        }}
-      />
+        {/* Name: char-by-char blur-to-sharp */}
+        <div
+          style={{
+            fontFamily: "var(--font-display), system-ui, sans-serif",
+            fontSize: "clamp(52px, 12vw, 160px)",
+            fontWeight: 900,
+            lineHeight: 1,
+            letterSpacing: "-0.04em",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0.02em",
+            marginTop: 0,
+          }}
+        >
+          {chars.map((char, i) => (
+            <motion.span
+              key={i}
+              initial={{ opacity: 0, filter: "blur(12px)" }}
+              animate={{ opacity: 1, filter: "blur(0px)" }}
+              transition={{
+                duration: 0.55,
+                delay: 0.4 + i * 0.04,
+                ease: [0.25, 0.46, 0.45, 0.94],
+              }}
+              style={{
+                display: "inline-block",
+                color: "white",
+                whiteSpace: char === " " ? "pre" : "normal",
+              }}
+            >
+              {char === " " ? " " : char}
+            </motion.span>
+          ))}
+        </div>
 
-      {/* Title */}
-      <motion.p
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 1.5 }}
-        style={{
-          fontFamily: "var(--font-display), system-ui, sans-serif",
-          fontSize: "clamp(20px, 2.5vw, 36px)",
-          fontWeight: 300,
-          background: "linear-gradient(90deg, #7C5CFF, #36E0C8)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-          backgroundClip: "text",
-          marginTop: 24,
-          letterSpacing: "-0.01em",
-        }}
-      >
-        {data.title}
-      </motion.p>
+        {/* Animated violet rule */}
+        <motion.div
+          initial={{ width: "0%" }}
+          animate={{ width: "60%" }}
+          transition={{ duration: 0.9, delay: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+          style={{
+            height: 1,
+            backgroundColor: VIOLET,
+            marginTop: 28,
+            maxWidth: 700,
+          }}
+        />
 
-      {/* Tagline */}
-      {data.tagline && (
+        {/* Title */}
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.7 }}
+          transition={{ duration: 0.7, delay: 1.5 }}
           style={{
-            fontSize: 16,
-            color: "rgba(255,255,255,0.65)",
-            maxWidth: 560,
-            marginTop: 12,
-            lineHeight: 1.7,
+            fontFamily: "var(--font-display), system-ui, sans-serif",
+            fontSize: "clamp(20px, 2.5vw, 36px)",
+            fontWeight: 300,
+            background: "linear-gradient(90deg, #7C5CFF, #36E0C8)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundClip: "text",
+            marginTop: 24,
+            letterSpacing: "-0.01em",
           }}
         >
-          {data.tagline}
+          {data.title}
         </motion.p>
-      )}
 
-      {/* Location badge */}
-      {data.location && (
+        {/* Tagline */}
+        {data.tagline && (
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.7 }}
+            style={{
+              fontSize: 16,
+              color: "rgba(255,255,255,0.65)",
+              maxWidth: 560,
+              marginTop: 12,
+              lineHeight: 1.7,
+            }}
+          >
+            {data.tagline}
+          </motion.p>
+        )}
+
+        {/* Location badge */}
+        {data.location && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.9 }}
+            style={{
+              marginTop: 28,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              border: "1px solid rgba(255,255,255,0.2)",
+              borderRadius: 999,
+              padding: "5px 14px",
+              width: "fit-content",
+            }}
+          >
+            <MapPin size={11} color="rgba(255,255,255,0.5)" />
+            <span
+              style={{
+                fontSize: 11,
+                color: "rgba(255,255,255,0.5)",
+                letterSpacing: "0.05em",
+              }}
+            >
+              {data.location}
+            </span>
+          </motion.div>
+        )}
+
+        {/* CTA buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 8 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.9 }}
-          style={{
-            marginTop: 28,
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            border: "1px solid rgba(255,255,255,0.2)",
-            borderRadius: 999,
-            padding: "5px 14px",
-            width: "fit-content",
-          }}
+          transition={{ duration: 0.7, delay: 2.05 }}
+          style={{ display: "flex", gap: 14, marginTop: 36, flexWrap: "wrap" }}
         >
-          <MapPin size={11} color="rgba(255,255,255,0.5)" />
-          <span
-            style={{
-              fontSize: 11,
-              color: "rgba(255,255,255,0.5)",
-              letterSpacing: "0.05em",
-            }}
-          >
-            {data.location}
-          </span>
+          {data.email && (
+            <a
+              href={`mailto:${data.email}`}
+              className="btn-accent"
+            >
+              Get in Touch
+            </a>
+          )}
+          {data.website && (
+            <a
+              href={data.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              View Website
+            </a>
+          )}
         </motion.div>
-      )}
-
-      {/* CTA buttons */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 2.05 }}
-        style={{ display: "flex", gap: 14, marginTop: 36, flexWrap: "wrap" }}
-      >
-        {data.email && (
-          <a
-            href={`mailto:${data.email}`}
-            style={{
-              border: "1px solid rgba(255,255,255,0.3)",
-              borderRadius: 999,
-              padding: "12px 28px",
-              fontSize: 13,
-              color: "white",
-              textDecoration: "none",
-              letterSpacing: "0.05em",
-              transition: "background 0.25s, color 0.25s",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = "white";
-              (e.currentTarget as HTMLElement).style.color = "#000";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = "transparent";
-              (e.currentTarget as HTMLElement).style.color = "white";
-            }}
-          >
-            Get in Touch
-          </a>
-        )}
-        {data.website && (
-          <a
-            href={data.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              border: "1px solid rgba(255,255,255,0.3)",
-              borderRadius: 999,
-              padding: "12px 28px",
-              fontSize: 13,
-              color: "white",
-              textDecoration: "none",
-              letterSpacing: "0.05em",
-              transition: "background 0.25s, color 0.25s",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = "white";
-              (e.currentTarget as HTMLElement).style.color = "#000";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = "transparent";
-              (e.currentTarget as HTMLElement).style.color = "white";
-            }}
-          >
-            View Website
-          </a>
-        )}
-      </motion.div>
+      </div>
 
       {/* Bouncing arrow bottom-right */}
       <motion.div
@@ -425,50 +392,64 @@ function SectionWrapper({ sceneLabel, title, children, id }: SectionWrapperProps
         borderTop: "1px solid rgba(255,255,255,0.1)",
       }}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.75, ease: [0.25, 0.46, 0.45, 0.94] }}
-      >
-        {/* Scene label */}
-        <p
-          style={{
-            fontFamily: "var(--font-mono), monospace",
-            fontSize: 10,
-            letterSpacing: "0.4em",
-            color: "#36E0C8",
-            marginBottom: 6,
-            textTransform: "uppercase",
-            fontWeight: 600,
-          }}
+      {/* Inner max-width container — keeps content from stretching on ultra-wide */}
+      <div style={{ maxWidth: 1280, margin: "0 auto", width: "100%" }}>
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.75, ease: [0.25, 0.46, 0.45, 0.94] }}
         >
-          {sceneLabel}
-        </p>
-
-        {/* Section title with violet left border */}
-        <div
-          style={{
-            borderLeft: `2px solid ${VIOLET}`,
-            paddingLeft: 16,
-            marginBottom: "clamp(48px, 5vw, 64px)",
-          }}
-        >
-          <h2
+          {/* Scene label */}
+          <p
             style={{
-              fontFamily: "var(--font-display), system-ui, sans-serif",
-              fontSize: "clamp(28px, 4vw, 52px)",
-              fontWeight: 700,
-              color: "white",
-              letterSpacing: "-0.02em",
-              lineHeight: 1.1,
+              fontFamily: "var(--font-mono), monospace",
+              fontSize: 10,
+              letterSpacing: "0.4em",
+              color: "#36E0C8",
+              marginBottom: 6,
+              textTransform: "uppercase",
+              fontWeight: 600,
+              textAlign: "center",
             }}
           >
-            {title}
-          </h2>
-        </div>
+            {sceneLabel}
+          </p>
 
-        {children}
-      </motion.div>
+          {/* Section title centered with accent line */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+              marginBottom: "clamp(48px, 5vw, 64px)",
+            }}
+          >
+            <h2
+              style={{
+                fontFamily: "var(--font-display), system-ui, sans-serif",
+                fontSize: "clamp(28px, 4vw, 52px)",
+                fontWeight: 700,
+                color: "white",
+                letterSpacing: "-0.02em",
+                lineHeight: 1.1,
+              }}
+            >
+              {title}
+            </h2>
+            <div
+              style={{
+                width: 40,
+                height: 2,
+                background: VIOLET,
+                marginTop: 12,
+              }}
+            />
+          </div>
+
+          {children}
+        </motion.div>
+      </div>
     </section>
   );
 }
@@ -629,11 +610,8 @@ function ExperienceItem({
       initial={{ opacity: 0, x: -20 }}
       animate={inView ? { opacity: 1, x: 0 } : {}}
       transition={{ duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+      className="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-6 md:gap-12 py-8"
       style={{
-        display: "grid",
-        gridTemplateColumns: "clamp(80px, 10vw, 140px) 1fr",
-        gap: "clamp(24px, 3vw, 48px)",
-        padding: "40px 0",
         borderBottom: isLast ? "none" : "1px solid rgba(255,255,255,0.08)",
         alignItems: "start",
       }}
@@ -1075,6 +1053,8 @@ function ContactSection({ data, onReset }: { data: ResumeData; onReset: () => vo
         borderTop: "1px solid rgba(255,255,255,0.1)",
       }}
     >
+      {/* Inner max-width container */}
+      <div style={{ maxWidth: 1280, margin: "0 auto", width: "100%" }}>
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -1186,26 +1166,7 @@ function ContactSection({ data, onReset }: { data: ResumeData; onReset: () => vo
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{
-                  border: "1px solid rgba(255,255,255,0.2)",
-                  borderRadius: 999,
-                  padding: "9px 22px",
-                  fontSize: 12,
-                  color: "rgba(255,255,255,0.6)",
-                  textDecoration: "none",
-                  letterSpacing: "0.05em",
-                  transition: "border-color 0.2s, color 0.2s",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = `${VIOLET}90`;
-                  (e.currentTarget as HTMLElement).style.color = "white";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor =
-                    "rgba(255,255,255,0.2)";
-                  (e.currentTarget as HTMLElement).style.color =
-                    "rgba(255,255,255,0.6)";
-                }}
+                className="btn-chip"
               >
                 {social.label}
               </a>
@@ -1216,30 +1177,7 @@ function ContactSection({ data, onReset }: { data: ResumeData; onReset: () => vo
         {/* New resume button */}
         <button
           onClick={onReset}
-          style={{
-            background: "none",
-            border: "1px solid rgba(255,255,255,0.2)",
-            borderRadius: 999,
-            padding: "14px 36px",
-            fontSize: 13,
-            color: "rgba(255,255,255,0.5)",
-            cursor: "pointer",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            transition: "border-color 0.2s, color 0.2s, background 0.2s",
-          }}
-          onMouseEnter={(e) => {
-            const el = e.currentTarget as HTMLElement;
-            el.style.background = "white";
-            el.style.color = "#000";
-            el.style.borderColor = "white";
-          }}
-          onMouseLeave={(e) => {
-            const el = e.currentTarget as HTMLElement;
-            el.style.background = "none";
-            el.style.color = "rgba(255,255,255,0.5)";
-            el.style.borderColor = "rgba(255,255,255,0.2)";
-          }}
+          className="btn-secondary"
         >
           New Resume
         </button>
@@ -1258,6 +1196,7 @@ function ContactSection({ data, onReset }: { data: ResumeData; onReset: () => vo
       >
         {data.name} &mdash; Portfolio
       </p>
+      </div>
     </section>
   );
 }

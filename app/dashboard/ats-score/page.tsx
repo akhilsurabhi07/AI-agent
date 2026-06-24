@@ -337,12 +337,11 @@ export default function ATSScorePage() {
                       const f = e.dataTransfer.files[0];
                       if (f) handleFile(f);
                     }}
-                    onClick={() => fileRef.current?.click()}
-                    style={{ padding: '36px 20px', textAlign: 'center' }}
+                    style={{ padding: '36px 20px', textAlign: 'center', position: 'relative' }}
                   >
                     <input
                       ref={fileRef} type="file" accept=".pdf,.docx,.doc,.txt"
-                      style={{ display: 'none' }}
+                      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: 10 }}
                       onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f); }}
                     />
                     {file ? (
@@ -444,7 +443,7 @@ export default function ATSScorePage() {
               {/* Tokens */}
               {credits !== '' && (
                 <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', textAlign: 'center' }}>
-                  Tokens remaining: <strong style={{ color: '#1c1917' }}>{typeof credits === 'number' ? credits.toLocaleString() : Number(credits).toLocaleString()}</strong>
+                  Credits remaining: <strong style={{ color: '#1c1917' }}>{typeof credits === 'number' ? credits.toLocaleString() : Number(credits).toLocaleString()}</strong>
                 </p>
               )}
 

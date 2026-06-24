@@ -10,7 +10,7 @@ export function getResend(): Resend {
   return _resend;
 }
 
-const FROM = () => process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
+const FROM = () => process.env.RESEND_FROM_EMAIL || 'admin@reshire.in';
 
 // ── Send a single email ──────────────────────────────────────────────────────
 export async function sendEmail(

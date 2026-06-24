@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Privacy Policy — ResumeAI',
-  description: 'How ResumeAI collects, uses, and protects your personal data.',
+  title: 'Privacy Policy — ReshireAI',
+  description: 'How ReshireAI collects, uses, and protects your personal data.',
 };
 
 export default function PrivacyPage() {
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
         {[
           {
             title: '1. Who We Are',
-            body: 'ResumeAI ("we", "us", "our") is an AI-powered resume building service operated in India. Our contact email is harshavarun872@gmail.com.',
+            body: 'ReshireAI ("we", "us", "our") is an AI-powered resume building service operated in India. Our contact email is admin@reshire.in.',
           },
           {
             title: '2. Information We Collect',
@@ -52,11 +52,11 @@ export default function PrivacyPage() {
           },
           {
             title: '3. How We Use Your Information',
-            body: 'We use your information to: provide and improve the resume building, ATS analysis, and job-matching features; generate AI-powered content using Groq\'s API (your resume text is sent to Groq servers for processing); send transactional emails such as payment confirmations; respond to support requests; detect and prevent abuse.',
+            body: 'We use your information to: provide and improve the resume building, ATS analysis, and job-matching features; generate AI-powered content using secure large language model APIs (your resume text is processed by our AI partners); send transactional emails such as payment confirmations; respond to support requests; detect and prevent abuse.',
           },
           {
             title: '4. Data Storage and Security',
-            body: 'Your data is stored in Supabase (PostgreSQL) with row-level security enforced — only your authenticated account can read or modify your records. All data is transmitted over HTTPS. We do not share your data with third parties except Groq (AI processing) and Razorpay (payments), each bound by their own privacy policies.',
+            body: 'Your data is stored in Supabase (PostgreSQL) with row-level security enforced — only your authenticated account can read or modify your records. All data is transmitted over HTTPS. We do not share your data with third parties except our secure AI processing partners (AI processing) and Razorpay (payments), each bound by their own privacy policies.',
           },
           {
             title: '5. Data Retention',
@@ -64,7 +64,7 @@ export default function PrivacyPage() {
           },
           {
             title: '6. Your Rights',
-            body: 'You have the right to: access a copy of your personal data; correct inaccurate data; delete your account and all associated data; withdraw consent for AI processing (which means you will not be able to use AI features). To exercise these rights, email us at harshavarun872@gmail.com.',
+            body: 'You have the right to: access a copy of your personal data; correct inaccurate data; delete your account and all associated data; withdraw consent for AI processing (which means you will not be able to use AI features). To exercise these rights, email us at admin@reshire.in.',
           },
           {
             title: '7. Cookies',
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
           },
           {
             title: '8. Children',
-            body: 'ResumeAI is not directed to children under 13 years of age. We do not knowingly collect personal information from anyone under 13.',
+            body: 'ReshireAI is not directed to children under 13 years of age. We do not knowingly collect personal information from anyone under 13.',
           },
           {
             title: '9. Changes to This Policy',
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
           },
           {
             title: '10. Contact',
-            body: 'Questions about this policy? Email us at harshavarun872@gmail.com.',
+            body: 'Questions about this policy? Email us at admin@reshire.in.',
           },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 36 }}>

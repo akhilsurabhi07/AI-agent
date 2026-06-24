@@ -32,7 +32,7 @@ export const razorpay = new Proxy({} as Razorpay, {
 // Plan prices in INR (Razorpay amounts are always in paise = INR × 100)
 // ─────────────────────────────────────────────────────────────────────────────
 export const PLAN_PRICES_INR: Record<string, number> = {
-  pro:        79,
+  pro:       149,
   premium:   299,
   topup_50:   29,
   topup_150:  79,
@@ -40,8 +40,8 @@ export const PLAN_PRICES_INR: Record<string, number> = {
 };
 
 export const SUBSCRIPTION_PLAN_NAMES: Record<string, string> = {
-  pro:     'ResumeAI Pro',
-  premium: 'ResumeAI Premium',
+  pro:     'ReshireAI Pro',
+  premium: 'ReshireAI Premium',
 };
 
 /** Return INR price for a plan. For topup, pass the credits count as second arg. */

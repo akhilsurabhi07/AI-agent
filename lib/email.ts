@@ -8,8 +8,10 @@ function getResend() {
   return new Resend(key);
 }
 
-const FROM = 'ResumeAI <onboarding@resend.dev>';
-const SITE = process.env.NEXT_PUBLIC_APP_URL ?? 'https://resumeai-ivory-beta.vercel.app';
+const FROM = process.env.RESEND_FROM_EMAIL
+  ? (process.env.RESEND_FROM_EMAIL.includes('<') ? process.env.RESEND_FROM_EMAIL : `ReshireAI <${process.env.RESEND_FROM_EMAIL}>`)
+  : 'ReshireAI <admin@reshire.in>';
+const SITE = process.env.NEXT_PUBLIC_APP_URL ?? 'https://ReshireAI-ivory-beta.vercel.app';
 
 export async function sendPaymentSuccessEmail(params: {
   to:     string;
@@ -29,7 +31,7 @@ export async function sendPaymentSuccessEmail(params: {
     await getResend()?.emails.send({
       from:    FROM,
       to,
-      subject: `${icon} Your ResumeAI ${planName} Plan is Active!`,
+      subject: `${icon} Your ReshireAI ${planName} Plan is Active!`,
       html: `
 <!DOCTYPE html>
 <html>
@@ -44,7 +46,7 @@ export async function sendPaymentSuccessEmail(params: {
         ${planName} Plan Activated!
       </h1>
       <p style="color:rgba(255,255,255,0.85);margin:8px 0 0;font-size:15px;">
-        Welcome to ResumeAI ${planName}, ${firstName}
+        Welcome to ReshireAI ${planName}, ${firstName}
       </p>
     </div>
 
@@ -91,7 +93,7 @@ export async function sendPaymentSuccessEmail(params: {
       </div>
 
       <p style="font-size:13px;color:#a8a29e;line-height:1.6;margin:0;">
-        Questions? Reply to this email or contact us at <a href="mailto:harshavarun872@gmail.com" style="color:${color};text-decoration:none;">harshavarun872@gmail.com</a>.<br>
+        Questions? Reply to this email or contact us at <a href="mailto:admin@reshire.in" style="color:${color};text-decoration:none;">admin@reshire.in</a>.<br>
         To cancel your subscription, go to <a href="${SITE}/dashboard/settings" style="color:${color};text-decoration:none;">Settings → Billing</a>.
       </p>
     </div>
@@ -99,7 +101,7 @@ export async function sendPaymentSuccessEmail(params: {
     <!-- Footer -->
     <div style="background:#faf7f4;padding:20px 40px;border-top:1px solid #e8e4de;text-align:center;">
       <p style="font-size:12px;color:#a8a29e;margin:0;">
-        © 2026 ResumeAI · <a href="${SITE}/privacy" style="color:#a8a29e;">Privacy</a> · <a href="${SITE}/terms" style="color:#a8a29e;">Terms</a>
+        © 2026 ReshireAI · <a href="${SITE}/privacy" style="color:#a8a29e;">Privacy</a> · <a href="${SITE}/terms" style="color:#a8a29e;">Terms</a>
       </p>
     </div>
   </div>
@@ -128,7 +130,7 @@ export async function sendMonthlyRenewalEmail(params: {
     await getResend()?.emails.send({
       from:    FROM,
       to,
-      subject: `↻ Your ResumeAI ${planName} plan has renewed — ${credits} fresh credits ready`,
+      subject: `↻ Your ReshireAI ${planName} plan has renewed — ${credits} fresh credits ready`,
       html: `
 <!DOCTYPE html>
 <html>
@@ -161,3 +163,62 @@ export async function sendMonthlyRenewalEmail(params: {
     console.error('[Email] sendMonthlyRenewalEmail failed:', err);
   }
 }
+
+export async function sendOTPEmail(params: {
+  to:  string;
+  otp: string;
+}) {
+  const { to, otp } = params;
+  const color = '#5b52e8';
+
+  try {
+    const resend = getResend();
+    if (!resend) throw new Error('Resend is not configured');
+
+    await resend.emails.send({
+      from:    FROM,
+      to,
+      subject: `🔑 Your Password Reset OTP — ReshireAI`,
+      html: `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f0ede8;font-family:'DM Sans',Arial,sans-serif;">
+  <div style="max-width:480px;margin:40px auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+    <!-- Header -->
+    <div style="background:${color};padding:28px 36px;text-align:center;">
+      <div style="font-size:40px;margin-bottom:8px;">🔑</div>
+      <h2 style="color:#fff;font-size:22px;font-weight:800;margin:0;font-family:Arial,sans-serif;">Reset Your Password</h2>
+    </div>
+    <!-- Body -->
+    <div style="padding:32px 36px;text-align:center;">
+      <p style="font-size:15px;color:#57534e;line-height:1.7;margin:0 0 20px;text-align:left;">
+        You requested a password reset for your ReshireAI account. Please use the following One-Time Password (OTP) to reset your password. This OTP is valid for 15 minutes.
+      </p>
+      
+      <!-- OTP display box -->
+      <div style="background:#faf7f4;border:1.5px dashed #cdc8c0;border-radius:12px;padding:16px 24px;margin-bottom:24px;display:inline-block;letter-spacing:6px;font-size:32px;font-weight:800;color:${color};font-family:monospace;">
+        ${otp}
+      </div>
+
+      <p style="font-size:13px;color:#a8a29e;line-height:1.6;margin:0;text-align:left;">
+        If you did not request this, you can safely ignore this email. Your password will remain unchanged.
+      </p>
+    </div>
+    <!-- Footer -->
+    <div style="background:#faf7f4;padding:20px;border-top:1px solid #e8e4de;text-align:center;">
+      <p style="font-size:12px;color:#a8a29e;margin:0;">
+        © 2026 ReshireAI
+      </p>
+    </div>
+  </div>
+</body>
+</html>
+      `,
+    });
+  } catch (err) {
+    console.error('[Email] sendOTPEmail failed:', err);
+    throw err;
+  }
+}
+

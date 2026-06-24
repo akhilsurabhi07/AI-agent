@@ -12,8 +12,8 @@ const nav = [
   { icon: '📊', label: 'ATS Score',      href: '/dashboard/ats-score' },
   { icon: '🤖', label: 'Job Agent',      href: '/dashboard/agent',        badge: 'NEW' },
   { icon: '💬', label: 'AI Assistant',   href: '/dashboard/ai-assistant', pro: true },
-  { icon: '🧩', label: 'Chrome Ext.',    href: '/dashboard/job-analyzer', pro: true },
-  { icon: '👥', label: 'HR Database',    href: '/dashboard/hr-database',  pro: true },
+  { icon: '⚡', label: 'Chrome Agent',   href: '/dashboard/chrome-agent', badge: 'LIVE' },
+  { icon: '👥', label: 'Career Hub',    href: '/dashboard/career-hub',  pro: true },
   { icon: '📁', label: 'BTech Projects',  href: '/dashboard/btech-projects', pro: true },
   { icon: '⚙',  label: 'Settings',      href: '/dashboard/settings' },
 ];
@@ -76,7 +76,7 @@ export default function Sidebar() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
           </div>
           <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 17, fontWeight: 700, color: '#1c1917' }}>
-            Resume<span style={{ color: '#5b52e8' }}>AI</span>
+            Re<span style={{ color: '#5b52e8' }}>shire</span>
           </span>
         </Link>
       </div>
@@ -261,7 +261,7 @@ export default function Sidebar() {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
           </div>
           <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 16, fontWeight: 700, color: '#1c1917' }}>
-            Resume<span style={{ color: '#5b52e8' }}>AI</span>
+            Re<span style={{ color: '#5b52e8' }}>shire</span>
           </span>
         </Link>
         <div style={{ marginLeft: 'auto', width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg, #5b52e8, #a78bfa)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: 'white' }}>

@@ -172,6 +172,36 @@ export default function Pricing() {
                   {plan.name}
                 </p>
 
+                {plan.originalPrice && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                    <span
+                      style={{
+                        textDecoration: 'line-through',
+                        color: plan.highlighted ? 'rgba(255,255,255,0.45)' : '#a8a29e',
+                        fontSize: 18,
+                        fontWeight: 600,
+                        fontFamily: 'Syne, sans-serif'
+                      }}
+                    >
+                      {plan.currency}{plan.originalPrice}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: 10,
+                        fontWeight: 700,
+                        background: plan.highlighted ? 'rgba(255,255,255,0.2)' : 'rgba(220,38,38,0.1)',
+                        color: plan.highlighted ? 'white' : '#dc2626',
+                        padding: '2px 8px',
+                        borderRadius: 99,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.05em',
+                        fontFamily: 'DM Sans, sans-serif'
+                      }}
+                    >
+                      20 Days Offer
+                    </span>
+                  </div>
+                )}
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginBottom: 28 }}>
                   <span
                     style={{
