@@ -38,8 +38,26 @@ export default function LoginPage() {
     // Show error from callback if any
     const params = new URLSearchParams(window.location.search);
     if (params.get('error') === 'oauth_failed') setError('Sign-in failed. Please try again.');
+    
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) router.replace('/dashboard');
+      if (session) {
+        const next = (typeof window !== 'undefined' && localStorage.getItem('auth_next')) || '/dashboard';
+        const isNextAdmin = next.startsWith('/admin');
+        const isAdminUser = session.user?.email === 'admin@reshire.in';
+
+        if (isNextAdmin && !isAdminUser) {
+          // If logged in as non-admin but trying to access admin, sign out to allow logging in as admin
+          supabase.auth.signOut().then(() => {
+            if (typeof window !== 'undefined') {
+              localStorage.setItem('auth_next', next);
+            }
+            router.refresh();
+          });
+        } else {
+          if (typeof window !== 'undefined') localStorage.removeItem('auth_next');
+          router.replace(next);
+        }
+      }
     });
   }, [router]);
 
@@ -50,7 +68,10 @@ export default function LoginPage() {
     try {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      router.push('/dashboard');
+      
+      const next = (typeof window !== 'undefined' && localStorage.getItem('auth_next')) || '/dashboard';
+      if (typeof window !== 'undefined') localStorage.removeItem('auth_next');
+      router.push(next);
     } catch (e: any) {
       setError(e.message || 'Invalid email or password');
     } finally {

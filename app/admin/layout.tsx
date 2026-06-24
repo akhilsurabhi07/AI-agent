@@ -27,7 +27,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!session || session.user.email !== ADMIN_EMAIL) {
-        if (typeof window !== "undefined") localStorage.setItem("auth_next", "/admin/dashboard");
+        if (typeof window !== "undefined") {
+          localStorage.setItem("auth_next", window.location.pathname + window.location.search);
+        }
         router.replace("/auth/login");
       } else {
         setAdminEmail(session.user.email ?? "");
