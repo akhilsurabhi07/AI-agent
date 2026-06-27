@@ -200,7 +200,7 @@ export default function Hero() {
                 letterSpacing: '-0.03em',
               }}
             >
-              Your Career,{' '}
+              India's Next-Gen{' '}
               <span
                 style={{
                   background: 'linear-gradient(135deg, #5b52e8 0%, #7b74f0 100%)',
@@ -209,10 +209,10 @@ export default function Hero() {
                   backgroundClip: 'text',
                 }}
               >
-                Supercharged
+                AI Career Hub
               </span>
               <br />
-              by AI
+              & ATS Resume Builder
             </h1>
           </div>
 
@@ -223,21 +223,21 @@ export default function Hero() {
                 fontSize: 18,
                 color: '#57534e',
                 lineHeight: 1.7,
-                maxWidth: 600,
+                maxWidth: 720,
                 margin: '0 auto 28px',
                 fontFamily: 'DM Sans, sans-serif',
               }}
             >
-              Build your portfolio, ace ATS scores, match jobs with AI, chat with your resume, and land your dream role — all in one platform.
+              Bypass long queues, check your <strong>ATS ranking score</strong>, and get verified recruiter contacts in one place. Discover <strong>unlimited job opportunities daily</strong> at a fraction of the cost. India's top professionals choose ReshireAI over traditional portals.
             </p>
             {/* Feature pills */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginBottom: 44 }}>
               {[
-                { icon: '🚀', label: 'Portfolio Builder' },
-                { icon: '📊', label: 'ATS Score Checker' },
-                { icon: '🤖', label: 'AI Resume Assistant' },
-                { icon: '🎯', label: 'Job Match Analyzer' },
-                { icon: '🌐', label: 'Free Hosting on Reshire' },
+                { icon: '🚀', label: 'ATS Resume Builder' },
+                { icon: '📊', label: 'ATS Ranking Checker' },
+                { icon: '🧩', label: 'Chrome Agent Job Finder' },
+                { icon: '👥', label: 'Recruiter Career Hub' },
+                { icon: '💼', label: 'Unlimited Daily Jobs' },
               ].map((f, i) => (
                 <span key={i} style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6,
@@ -272,9 +272,9 @@ export default function Hero() {
           <div className="anim-4">
             <div className="hero-proof-row">
               {[
-                { icon: '✓', text: 'Free to start — no card needed', color: '#16a34a' },
-                { icon: '⚡', text: 'Publish on reshire.in instantly', color: '#5b52e8' },
-                { icon: '✓', text: 'Used by students & professionals', color: '#16a34a' },
+                { icon: '👑', text: "India's #1 Next-Gen Career Builder", color: '#d4a017' },
+                { icon: '⚡', text: 'Better than LinkedIn Premium for job seekers', color: '#5b52e8' },
+                { icon: '✓', text: 'Get Unlimited Opportunities at Small Cost', color: '#16a34a' },
               ].map((p, i) => (
                 <div key={i} className="proof-pill">
                   <span style={{ color: p.color, fontWeight: 700, fontSize: 14 }}>{p.icon}</span>

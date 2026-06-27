@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase';
-import { readFileSync } from 'fs';
+import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
 
 export const runtime = 'nodejs';
@@ -41,11 +41,15 @@ export async function GET(req: NextRequest) {
       }, { status: 403 });
     }
 
-    // Serve the extension ZIP
+    // Serve the extension CRX (Chrome Extension)
+    const crxPath = join(process.cwd(), 'public', 'downloads', 'reshire-chrome-agent.crx');
+    // Fallback to ZIP if CRX not present
     const zipPath = join(process.cwd(), 'public', 'downloads', 'reshire-chrome-agent.zip');
+    const useCrx  = existsSync(crxPath);
+    const filePath = useCrx ? crxPath : zipPath;
     let fileBuffer: Buffer;
     try {
-      fileBuffer = readFileSync(zipPath);
+      fileBuffer = readFileSync(filePath);
     } catch {
       return NextResponse.json({ error: 'Extension file not found. Please contact support.' }, { status: 404 });
     }
@@ -64,8 +68,10 @@ export async function GET(req: NextRequest) {
     return new NextResponse(uint8, {
       status: 200,
       headers: {
-        'Content-Type': 'application/zip',
-        'Content-Disposition': 'attachment; filename="reshire-chrome-agent.zip"',
+        'Content-Type': useCrx ? 'application/x-chrome-extension' : 'application/zip',
+        'Content-Disposition': useCrx
+          ? 'attachment; filename="reshire-chrome-agent.crx"'
+          : 'attachment; filename="reshire-chrome-agent.zip"',
         'Content-Length': fileBuffer.length.toString(),
         'Cache-Control': 'no-store, no-cache, must-revalidate',
         'X-Content-Type-Options': 'nosniff',

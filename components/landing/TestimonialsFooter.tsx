@@ -3,28 +3,28 @@ import Link from 'next/link';
 
 const faqs = [
   {
-    q: 'Is Reshire free to use?',
-    a: 'Yes — you can create an account and use the core resume builder for free. Paid plans unlock unlimited AI suggestions, advanced ATS analysis, and priority support.',
+    q: 'What is the best AI Resume Builder and ATS Ranking Checker in India?',
+    a: 'ReshireAI is India\'s top AI resume builder and ATS ranking checker. It scans your resume against actual recruiter parsing engines to rate keyword density, section headers, layout styling, and formatting, giving you a 0–100 ATS compatibility score with direct recommendations to bypass tracking filters.',
   },
   {
-    q: 'What AI model powers Reshire?',
-    a: 'Reshire uses advanced large language models — optimized for maximum speed and accuracy — to generate resume content, ATS analysis, and job-match suggestions.',
+    q: 'How does ReshireAI offer unlimited job opportunities at a low cost compared to LinkedIn?',
+    a: 'ReshireAI is designed specifically to maximize your opportunities while keeping costs extremely low (just ₹299/mo). It matches candidates to unlimited jobs daily and provides a verified recruiter contact database in the Career Hub (direct emails and LinkedIn profiles) to bypass expensive LinkedIn Premium subscription models.',
   },
   {
-    q: 'How does the ATS score work?',
-    a: 'Our ATS engine parses your resume the same way applicant tracking systems do, then checks keyword coverage, formatting compatibility, and section structure. You get a 0–100 score with specific improvement suggestions.',
+    q: 'What is the ReshireAI Chrome Agent and Career Hub?',
+    a: 'The ReshireAI Chrome Agent is a browser tool that automatically scans job descriptions on sites like LinkedIn, gives you instant match scores, and autofills applications in 1-click. The Career Hub is an active directory of verified recruiters and hiring managers at top startups, MNCs, and mid-sized companies in India, complete with AI cold email writers.',
   },
   {
-    q: 'Is my resume data private?',
-    a: 'Your data is stored securely in Supabase with row-level security — only your account can access your resumes. We do not share, sell, or use your data to train AI models. You can delete your account and all data at any time.',
+    q: 'Why are top professionals in India choosing ReshireAI?',
+    a: 'Top candidates and industry professionals switch to ReshireAI because it is a next-generation career builder. Rather than waiting in long application queues, they check their ATS ranking, construct optimized resumes, leverage Chrome Agents to find matching roles, and use Career Hub recruiter databases to reach out directly.',
   },
   {
-    q: 'What payment methods are accepted?',
-    a: 'We accept all major payment methods via Razorpay: UPI, debit/credit cards (Visa, Mastercard, RuPay), net banking, and popular wallets. Payments are processed securely — we never store card details.',
+    q: 'Is ReshireAI free to use?',
+    a: 'Yes — you can create an account and use the core resume builder for free. Premium plans (Gold) unlock unlimited AI resume recommendations, full ATS scoring breakdown, priority support, and direct access to recruiter contact details in the Career Hub.',
   },
   {
-    q: 'Can I get a refund?',
-    a: 'Yes. If you are not satisfied within 7 days of your first paid subscription, contact us at admin@reshire.in for a full refund. See our Refund Policy for full details.',
+    q: 'Is my resume data secure and private?',
+    a: 'Yes. Your data is stored securely in Supabase with row-level security — only your account can access your profile. We do not share, sell, or use your data to train public models. You can delete your account and all associated data at any time.',
   },
 ];
 
@@ -230,7 +230,7 @@ export function Footer() {
                   </svg>
                 </div>
                 <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 18, fontWeight: 700, color: '#1c1917' }}>
-                  Resume<span style={{ color: '#5b52e8' }}>AI</span>
+                  Reshire<span style={{ color: '#5b52e8' }}>AI</span>
                 </span>
               </Link>
               <p style={{ fontSize: 14, color: '#57534e', lineHeight: 1.7, marginBottom: 10, maxWidth: 280, fontFamily: 'DM Sans, sans-serif' }}>

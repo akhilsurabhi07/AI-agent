@@ -53,6 +53,8 @@ export default function CareerHubPage() {
   const [loading, setLoading] = useState(true);
   const [plan, setPlan] = useState('free');
 
+  const isGold = plan === 'gold' || plan === 'premium';
+
   // HR Contacts filters
   const [search, setSearch] = useState('');
   const [selectedType, setSelectedType] = useState<string>('All');
@@ -194,7 +196,7 @@ export default function CareerHubPage() {
   ];
 
   return (
-    <div style={{ padding: '32px 24px 80px', background: '#efece7', minHeight: '100vh', fontFamily: 'DM Sans, sans-serif', boxSizing: 'border-box' }}>
+    <div style={{ padding: 'clamp(12px,3vw,32px) clamp(12px,3vw,24px) 80px', background: '#efece7', minHeight: '100vh', fontFamily: 'DM Sans, sans-serif', boxSizing: 'border-box' }}>
       {/* Page Header */}
       <div style={{ maxWidth: 1100, margin: '0 auto 28px' }}>
         <DashboardHeader
@@ -204,9 +206,7 @@ export default function CareerHubPage() {
         />
       </div>
 
-      {/* Main Tab Navigation */}
-      <div style={{ maxWidth: 1100, margin: '0 auto 28px' }}>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        <div className="career-hub-tabs" style={{ maxWidth: 1100, margin: '0 auto 28px' }}>
           {TABS.map(t => (
             <button
               key={t.id}
@@ -228,7 +228,6 @@ export default function CareerHubPage() {
             </button>
           ))}
         </div>
-      </div>
 
       <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative' }}>
 
@@ -236,10 +235,9 @@ export default function CareerHubPage() {
         {tab === 'hr-contacts' && (
           <motion.div key="hr" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
             {/* Filters */}
-            <div style={{
-              display: 'flex', gap: 12, marginBottom: 24, flexWrap: 'wrap', alignItems: 'center',
-              filter: plan === 'free' ? 'blur(4px)' : 'none',
-              pointerEvents: plan === 'free' ? 'none' : 'auto'
+            <div className="ch-filter-row" style={{
+              filter: !isGold ? 'blur(4px)' : 'none',
+              pointerEvents: !isGold ? 'none' : 'auto'
             }}>
               <div style={{ position: 'relative', flex: '1 1 280px' }}>
                 <input type="text" placeholder="Search by name, company, or domain..."
@@ -248,7 +246,7 @@ export default function CareerHubPage() {
                 />
                 <span style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', fontSize: 16, color: '#a8a29e' }}>🔍</span>
               </div>
-              <div style={{ display: 'flex', gap: 6, background: '#e8e4de', padding: 4, borderRadius: 10 }}>
+              <div className="ch-type-pills" style={{ display: 'flex', gap: 6, background: '#e8e4de', padding: 4, borderRadius: 10 }}>
                 {['All', 'Startup', 'Mid-size', 'MNC'].map(type => (
                   <button key={type} onClick={() => setSelectedType(type)} style={{ padding: '8px 14px', borderRadius: 8, border: 'none', background: selectedType === type ? '#faf7f4' : 'transparent', color: selectedType === type ? '#1c1917' : '#78716c', fontWeight: selectedType === type ? 700 : 500, fontSize: 13, cursor: 'pointer', transition: 'all 0.15s' }}>{type}</button>
                 ))}
@@ -265,16 +263,16 @@ export default function CareerHubPage() {
 
             {/* Contacts Grid */}
             {loading ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 18 }}>
+              <div className="ch-contacts-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 18 }}>
                 {[1,2,3,4,5,6].map(i => (
                   <div key={i} style={{ background: '#faf7f4', border: '1px solid #cdc8c0', borderRadius: 18, padding: 22, height: 190 }} className="shimmer" />
                 ))}
               </div>
             ) : (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{
-                display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 18,
-                filter: plan === 'free' ? 'blur(6px)' : 'none',
-                pointerEvents: plan === 'free' ? 'none' : 'auto',
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="ch-contacts-grid" style={{
+                display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 18,
+                filter: !isGold ? 'blur(6px)' : 'none',
+                pointerEvents: !isGold ? 'none' : 'auto',
               }}>
                 {filteredContacts.map((c, i) => (
                   <motion.div key={c.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
@@ -298,7 +296,7 @@ export default function CareerHubPage() {
                       </div>
                     </div>
                     <div style={{ borderTop: '1px solid #e8e4de', paddingTop: 16, marginTop: 4 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                      <div className="ch-card-contact-info" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
                         <span style={{ fontSize: 12, fontFamily: 'monospace', color: '#78716c', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '70%' }}>✉️ {c.email}</span>
                         {c.linkedin_url && <a href={c.linkedin_url} target="_blank" rel="noreferrer" style={{ fontSize: 12, color: '#0077b5', textDecoration: 'none', fontWeight: 600 }}>LinkedIn ↗</a>}
                       </div>
@@ -311,23 +309,26 @@ export default function CareerHubPage() {
               </motion.div>
             )}
 
-            {/* Free Plan Lock */}
-            {!loading && plan === 'free' && (
+            {/* Gold Plan Lock */}
+            {!loading && !isGold && (
               <div style={{ position: 'absolute', inset: '-10px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 16px', zIndex: 20 }}>
-                <div style={{ background: 'rgba(250, 247, 244, 0.96)', backdropFilter: 'blur(16px)', border: '2px solid rgba(91,82,232,0.25)', borderRadius: 24, padding: '44px 36px', maxWidth: 480, width: '100%', textAlign: 'center', boxShadow: '0 12px 45px rgba(91,82,232,0.18)' }}>
-                  <div style={{ width: 60, height: 60, borderRadius: 18, background: 'linear-gradient(135deg, #5b52e8, #a78bfa)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', fontSize: 26 }}>🔒</div>
-                  <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: 22, fontWeight: 800, color: '#1c1917', margin: '0 0 10px' }}>Unlock HR Contacts</h2>
-                  <p style={{ fontSize: 14, color: '#57534e', lineHeight: 1.6, margin: '0 0 24px' }}>Upgrade to Pro to access our database of 1000+ verified HR contacts and generate AI-powered cold emails instantly.</p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10, textAlign: 'left', marginBottom: 28, background: 'rgba(91,82,232,0.04)', padding: '16px 20px', borderRadius: 14, border: '1.5px dashed rgba(91,82,232,0.18)' }}>
-                    {['1000+ Direct Recruiter & HR Contacts', 'Filter by startup/MNC, cities, and domains', 'AI Cold Email Writer (1 credit per email)'].map(f => (
+                <div className="ch-lock-card" style={{ background: 'rgba(250, 247, 244, 0.96)', backdropFilter: 'blur(16px)', border: '2px solid rgba(212,160,23,0.35)', borderRadius: 24, maxWidth: 480, width: '100%', textAlign: 'center', boxShadow: '0 12px 45px rgba(212,160,23,0.18)' }}>
+                  <div style={{ width: 64, height: 64, borderRadius: 18, background: 'linear-gradient(135deg, #d4a017, #f59e0b)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', fontSize: 28, boxShadow: '0 4px 16px rgba(212,160,23,0.35)' }}>👑</div>
+                  <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: 24, fontWeight: 800, color: '#1c1917', margin: '0 0 10px' }}>Gold Exclusive Feature</h2>
+                  <p style={{ fontSize: 14, color: '#57534e', lineHeight: 1.65, margin: '0 0 24px' }}>HR Contacts & Cold Email Generator is exclusively for <strong style={{ color: '#b7860d' }}>Gold members</strong>. Upgrade to access 1000+ verified recruiter contacts and AI cold email generation.</p>
+                  <div className="ch-lock-features" style={{ display: 'flex', flexDirection: 'column', gap: 10, textAlign: 'left', marginBottom: 28, background: 'rgba(212,160,23,0.06)', padding: '16px 20px', borderRadius: 14, border: '1.5px dashed rgba(212,160,23,0.3)' }}>
+                    {['1000+ Verified HR & Recruiter Contacts', 'Filter by Startup / MNC / Mid-size, City & Domain', 'AI Cold Email Writer — personalized outreach in 1 click', 'Direct email + LinkedIn access for every contact'].map(f => (
                       <div key={f} style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8, color: '#1c1917' }}>
-                        <span style={{ color: '#5b52e8', fontWeight: 'bold' }}>✓</span> {f}
+                        <span style={{ color: '#d4a017', fontWeight: 'bold', fontSize: 15 }}>★</span> {f}
                       </div>
                     ))}
                   </div>
-                  <Link href="/dashboard/settings" style={{ display: 'block', textDecoration: 'none', width: '100%', padding: 14, borderRadius: 12, background: '#5b52e8', color: 'white', fontWeight: 700, fontSize: 14, textAlign: 'center', boxShadow: '0 4px 12px rgba(91,82,232,0.25)', boxSizing: 'border-box' }}>
-                    Upgrade to Pro — ₹79/mo
+                  <Link href="/dashboard/settings" style={{ display: 'block', textDecoration: 'none', width: '100%', padding: 14, borderRadius: 12, background: 'linear-gradient(135deg, #d4a017, #f59e0b)', color: '#1e1b00', fontWeight: 800, fontSize: 14, textAlign: 'center', boxShadow: '0 4px 16px rgba(212,160,23,0.35)', boxSizing: 'border-box', letterSpacing: 0.2 }}>
+                    👑 Upgrade to Gold — ₹299/mo
                   </Link>
+                  {plan !== 'free' && (
+                    <p style={{ fontSize: 12, color: '#a8a29e', margin: '12px 0 0' }}>You're on Pro. Upgrade to Gold to unlock HR Contacts.</p>
+                  )}
                 </div>
               </div>
             )}
@@ -343,7 +344,7 @@ export default function CareerHubPage() {
                   <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: 22, fontWeight: 800, color: '#1c1917', margin: '0 0 8px' }}>Interactive Domain Roadmaps</h2>
                   <p style={{ fontSize: 14, color: '#78716c', margin: 0 }}>Step-by-step visual guides to mastering tech skills. Click any domain to explore the full interactive roadmap.</p>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 18 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 18 }} className="ch-roadmap-grid">
                   {domains.map((d, i) => (
                     <motion.div key={d.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }}
                       whileHover={{ y: -4, transition: { duration: 0.2 } }}
@@ -362,11 +363,11 @@ export default function CareerHubPage() {
               </>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div className="ch-roadmap-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
                   <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: 22, fontWeight: 800, color: '#1c1917', margin: 0 }}>{selectedRoadmap} Roadmap</h2>
                   <button onClick={() => setSelectedRoadmap(null)} style={{ padding: '9px 18px', borderRadius: 10, border: '1.5px solid #cdc8c0', background: '#faf7f4', color: '#57534e', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>← Back to Domains</button>
                 </div>
-                <div style={{ height: 680, background: '#1a1a1a', borderRadius: 18, border: '1.5px solid #333', overflow: 'hidden', position: 'relative' }}>
+                <div className="roadmap-flow-container" style={{ height: 680, background: '#1a1a1a', borderRadius: 18, border: '1.5px solid #333', overflow: 'hidden', position: 'relative' }}>
                   <ReactFlow
                     nodes={roadmapNodes}
                     edges={roadmapEdges}
@@ -391,7 +392,7 @@ export default function CareerHubPage() {
               <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: 22, fontWeight: 800, color: '#1c1917', margin: '0 0 8px' }}>High ATS Score Resume Templates</h2>
               <p style={{ fontSize: 14, color: '#78716c', margin: 0 }}>Download our proven templates that bypass automated tracking systems and get you more interviews.</p>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))', gap: 20 }}>
+            <div className="resume-cards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))', gap: 20 }}>
               {[
                 { title: 'Editable Resume Template.docx', format: 'Word Document', size: '45 KB', desc: 'Clean, ATS-optimized single-column resume. Best for software & tech roles.', url: 'https://static.topmate.io/uwCRfhGyhLe1CssgjvkT7D.docx', badge: '🔥 Most Popular' },
                 { title: 'Modern Tech Resume.pdf', format: 'PDF Template', size: '88 KB', desc: 'Modern two-column layout with skills sidebar. Perfect for experienced engineers.', url: 'https://static.topmate.io/uwCRfhGyhLe1CssgjvkT7D.docx', badge: '⚡ Pro Pick' },
@@ -420,7 +421,7 @@ export default function CareerHubPage() {
             {/* Usage Tips */}
             <div style={{ marginTop: 28, background: 'rgba(91,82,232,0.04)', border: '1.5px solid rgba(91,82,232,0.15)', borderRadius: 18, padding: 24 }}>
               <h3 style={{ fontSize: 16, fontWeight: 700, color: '#1c1917', margin: '0 0 16px' }}>💡 ATS Optimization Tips</h3>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
+              <div className="ch-tips-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
                 {['Use the exact keywords from the job description', 'Avoid tables, images, and complex formatting', 'Use standard section headings (Experience, Education, Skills)', 'Save as .docx format when applying online', 'Keep margins at 0.5-1 inch with readable font sizes', 'Quantify achievements with numbers and percentages'].map((tip, i) => (
                   <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '10px 14px', background: '#faf7f4', borderRadius: 10, border: '1px solid #e8e4de' }}>
                     <span style={{ color: '#5b52e8', fontWeight: 'bold', flexShrink: 0 }}>✓</span>
@@ -441,20 +442,34 @@ export default function CareerHubPage() {
                   <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: 22, fontWeight: 800, color: '#1c1917', margin: '0 0 8px' }}>Resource Center</h2>
                   <p style={{ fontSize: 14, color: '#78716c', margin: 0 }}>Exclusive guides and templates to help you land the job.</p>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 20 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 20 }} className="ch-resources-grid">
                   {[
-                    { id: 'email', icon: '✉️', title: 'Cold Email Templates', desc: 'Proven scripts to get referrals and interview calls from recruiters and alumni.', cta: 'View Templates', color: '#5b52e8' },
-                    { id: 'interview', icon: '🎯', title: 'The 50 Ultimate Interview Questions', desc: 'Top 50 frequently asked HR and technical questions with perfect answer structures using the STAR method.', cta: 'View Cheat Sheet', color: '#16a34a' },
-                    { id: 'hr-contacts', icon: '👥', title: 'HR Contact Database', desc: 'Access 3000+ verified HR emails from top tech companies. Copy contacts to reach out directly.', cta: 'Open Database', color: '#d97706', external: 'https://docs.google.com/spreadsheets/d/1E_WB675JtwhKzaxqeSRb52dWKhGgnKqFpyooYHm5ats/edit' },
+                    { id: 'email', icon: '✉️', title: 'Cold Email Templates', desc: 'Proven scripts to get referrals and interview calls from recruiters and alumni.', cta: 'View Templates', color: '#5b52e8', goldOnly: false },
+                    { id: 'interview', icon: '🎯', title: 'The 50 Ultimate Interview Questions', desc: 'Top 50 frequently asked HR and technical questions with perfect answer structures using the STAR method.', cta: 'View Cheat Sheet', color: '#16a34a', goldOnly: false },
+                    { id: 'hr-contacts', icon: '👥', title: 'HR Contact Database', desc: 'Access 3000+ verified HR emails from top tech companies. Copy contacts to reach out directly.', cta: 'Open Database', color: '#d97706', external: 'https://docs.google.com/spreadsheets/d/1E_WB675JtwhKzaxqeSRb52dWKhGgnKqFpyooYHm5ats/edit', goldOnly: true },
                   ].map((r, i) => (
                     <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
-                      style={{ background: '#faf7f4', border: '1.5px solid #cdc8c0', borderRadius: 18, padding: 28, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                      style={{ background: '#faf7f4', border: `1.5px solid ${r.goldOnly && !isGold ? 'rgba(212,160,23,0.35)' : '#cdc8c0'}`, borderRadius: 18, padding: 28, display: 'flex', flexDirection: 'column', gap: 14, position: 'relative', overflow: 'hidden' }}>
+                      {/* Gold badge for locked items */}
+                      {r.goldOnly && !isGold && (
+                        <div style={{ position: 'absolute', top: 14, right: 14, background: 'linear-gradient(135deg, #d4a017, #f59e0b)', color: '#1e1b00', fontSize: 10, fontWeight: 800, padding: '3px 10px', borderRadius: 99 }}>👑 GOLD</div>
+                      )}
                       <div style={{ fontSize: 36 }}>{r.icon}</div>
                       <div>
                         <h3 style={{ fontSize: 17, fontWeight: 700, color: '#1c1917', margin: '0 0 8px' }}>{r.title}</h3>
                         <p style={{ fontSize: 13, color: '#78716c', margin: 0, lineHeight: 1.6 }}>{r.desc}</p>
                       </div>
-                      {r.external ? (
+                      {/* Gold-locked: show locked button */}
+                      {r.goldOnly && !isGold ? (
+                        <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                          <div style={{ padding: '12px 16px', borderRadius: 12, background: 'rgba(212,160,23,0.08)', border: '1.5px dashed rgba(212,160,23,0.4)', color: '#b7860d', fontWeight: 700, fontSize: 13, textAlign: 'center', cursor: 'not-allowed' }}>
+                            🔒 Gold Members Only
+                          </div>
+                          <a href="/dashboard/settings" style={{ padding: '10px 16px', borderRadius: 12, background: 'linear-gradient(135deg, #d4a017, #f59e0b)', color: '#1e1b00', fontWeight: 800, fontSize: 13, textDecoration: 'none', textAlign: 'center', boxShadow: '0 4px 12px rgba(212,160,23,0.25)', display: 'block' }}>
+                            Upgrade to Gold — ₹299/mo
+                          </a>
+                        </div>
+                      ) : r.external ? (
                         <a href={r.external} target="_blank" rel="noreferrer" style={{ padding: '12px 16px', borderRadius: 12, background: r.color, color: 'white', fontWeight: 700, fontSize: 14, textDecoration: 'none', textAlign: 'center', boxShadow: `0 4px 12px ${r.color}33`, marginTop: 'auto' }}>
                           {r.cta} ↗
                         </a>
@@ -469,7 +484,7 @@ export default function CareerHubPage() {
               </>
             ) : resourceTab === 'email' ? (
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28 }}>
+                <div className="ch-roadmap-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28, gap: 12 }}>
                   <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: 22, fontWeight: 800, color: '#1c1917', margin: 0 }}>Cold Email Templates ✉️</h2>
                   <button onClick={() => setResourceTab(null)} style={{ padding: '9px 18px', borderRadius: 10, border: '1.5px solid #cdc8c0', background: '#faf7f4', color: '#57534e', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>← Back</button>
                 </div>
@@ -479,26 +494,28 @@ export default function CareerHubPage() {
                   { title: 'Template 2: Requesting an Alumni Referral', content: `Subject: Fellow [University Name] grad reaching out!\n\nHi [Alumni Name],\n\nI saw on LinkedIn that you graduated from [University Name] and are now working as a [Role] at [Company]. I'm a recent grad from [University] and I'm very interested in joining [Company].\n\nIf you have 5 minutes next week, I would love to ask you a couple of quick questions about your experience at the company and any advice you might have for an applicant.\n\nThank you for your time!\n\nBest,\n[Your Name]\n[LinkedIn Profile Link]` },
                   { title: 'Template 3: Cold Outreach for Internship', content: `Subject: Passionate CS Student Seeking Internship at [Company]\n\nHi [Name],\n\nI'm [Your Name], a [Year] year Computer Science student at [University]. I've been following [Company]'s work on [specific product/initiative] and I'm incredibly excited about the direction you're taking.\n\nI've built [project] that demonstrates my skills in [relevant tech stack]. I believe I could add real value to your [specific team].\n\nWould you be open to a brief 15-minute call to discuss potential internship opportunities?\n\nThank you for considering!\n[Your Name]` },
                 ].map((template, i) => (
-                  <div key={i} style={{ background: '#1c1917', border: '1px solid #333', borderRadius: 14, padding: 24, marginBottom: 20, position: 'relative' }}>
-                    <h4 style={{ color: '#a78bfa', marginTop: 0, marginBottom: 16, fontSize: 14, fontWeight: 700 }}>{template.title}</h4>
-                    <pre style={{ whiteSpace: 'pre-wrap', fontFamily: 'monospace', color: '#e5e7eb', margin: 0, fontSize: 13, lineHeight: 1.7 }}>{template.content}</pre>
-                    <button onClick={() => { navigator.clipboard.writeText(template.content); }} style={{ position: 'absolute', top: 16, right: 16, padding: '6px 12px', borderRadius: 8, border: 'none', background: 'rgba(91,82,232,0.2)', color: '#a78bfa', fontWeight: 600, fontSize: 11, cursor: 'pointer' }}>
-                      Copy
-                    </button>
+                  <div key={i} style={{ background: '#1c1917', border: '1px solid #333', borderRadius: 14, padding: '20px 24px 24px', marginBottom: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                      <h4 style={{ color: '#a78bfa', margin: 0, fontSize: 14, fontWeight: 700 }}>{template.title}</h4>
+                      <button onClick={() => { navigator.clipboard.writeText(template.content); }} style={{ padding: '6px 12px', borderRadius: 8, border: 'none', background: 'rgba(91,82,232,0.2)', color: '#a78bfa', fontWeight: 600, fontSize: 11, cursor: 'pointer' }}>
+                        Copy
+                      </button>
+                    </div>
+                    <pre style={{ whiteSpace: 'pre-wrap', fontFamily: 'monospace', color: '#e5e7eb', margin: 0, fontSize: 13, lineHeight: 1.7, overflowX: 'auto' }}>{template.content}</pre>
                   </div>
                 ))}
               </div>
             ) : (
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+                <div className="ch-roadmap-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, gap: 12 }}>
                   <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: 22, fontWeight: 800, color: '#1c1917', margin: 0 }}>The 50 Ultimate Interview Questions 🎯</h2>
                   <button onClick={() => setResourceTab(null)} style={{ padding: '9px 18px', borderRadius: 10, border: '1.5px solid #cdc8c0', background: '#faf7f4', color: '#57534e', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>← Back</button>
                 </div>
                 {/* STAR Method */}
-                <div style={{ background: 'linear-gradient(135deg, rgba(91,82,232,0.08), rgba(167,139,250,0.05))', border: '1.5px solid rgba(91,82,232,0.2)', borderRadius: 16, padding: 24, marginBottom: 28 }}>
+                <div className="ch-star-method" style={{ background: 'linear-gradient(135deg, rgba(91,82,232,0.08), rgba(167,139,250,0.05))', border: '1.5px solid rgba(91,82,232,0.2)', borderRadius: 16, marginBottom: 28 }}>
                   <h3 style={{ color: '#5b52e8', marginTop: 0, marginBottom: 12, fontSize: 16, fontWeight: 800 }}>⭐ The STAR Method — Your Secret Weapon</h3>
                   <p style={{ color: '#57534e', marginBottom: 12, fontSize: 14, lineHeight: 1.6 }}>Use this framework to answer ANY "Tell me about a time when..." question:</p>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 10 }}>
+                  <div className="ch-star-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 10 }}>
                     {[
                       { label: 'Situation (20%)', desc: 'Set the context — "In my final year project..."' },
                       { label: 'Task (10%)', desc: 'What was your goal? — "We had a hard deadline..."' },
@@ -554,13 +571,14 @@ export default function CareerHubPage() {
       {/* Cold Email Modal */}
       <AnimatePresence>
         {activeRecruiter && (
-          <>
+          <div className="ch-modal-container">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setActiveRecruiter(null)}
-              style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(4px)', zIndex: 100, cursor: 'pointer' }}
+              style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(4px)', cursor: 'pointer' }}
             />
             <motion.div initial={{ opacity: 0, scale: 0.95, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95, y: 16 }}
               transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-              style={{ position: 'fixed', top: '6%', left: '50%', transform: 'translateX(-50%)', width: '90%', maxWidth: 620, maxHeight: '88vh', background: '#faf7f4', border: '1.5px solid #cdc8c0', borderRadius: 24, boxShadow: '0 20px 50px rgba(0,0,0,0.15)', zIndex: 101, overflowY: 'auto', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', padding: 28 }}
+              style={{ position: 'relative', width: '100%', maxWidth: 620, maxHeight: '85vh', background: '#faf7f4', border: '1.5px solid #cdc8c0', borderRadius: 24, boxShadow: '0 20px 50px rgba(0,0,0,0.15)', zIndex: 101, overflowY: 'auto', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}
+              className="ch-email-modal"
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e8e4de', paddingBottom: 16, marginBottom: 20 }}>
                 <div>
@@ -571,7 +589,7 @@ export default function CareerHubPage() {
               </div>
 
               <form onSubmit={handleGenerateEmail} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }} className="ch-email-form-grid">
                   <div>
                     <label style={{ fontSize: 12, fontWeight: 700, color: '#1c1917', display: 'block', marginBottom: 6 }}>Target Role / Domain</label>
                     <input type="text" required placeholder="e.g. Software Engineer" value={genDomain} onChange={e => setGenDomain(e.target.value)}
@@ -590,7 +608,7 @@ export default function CareerHubPage() {
 
                 <div>
                   <label style={{ fontSize: 12, fontWeight: 700, color: '#1c1917', display: 'block', marginBottom: 6 }}>Email Tone</label>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+                  <div className="ch-tone-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
                     {['Professional', 'Direct & Confident', 'Creative & Passionate', 'Short & Casual'].map(t => (
                       <button type="button" key={t} onClick={() => setGenTone(t)}
                         style={{ padding: '10px 6px', borderRadius: 8, border: '1.5px solid', borderColor: genTone === t ? '#5b52e8' : '#cdc8c0', background: genTone === t ? 'rgba(91,82,232,0.06)' : 'white', color: genTone === t ? '#5b52e8' : '#78716c', fontWeight: genTone === t ? 700 : 500, fontSize: 11, cursor: 'pointer', transition: 'all 0.15s' }}>
@@ -620,24 +638,28 @@ export default function CareerHubPage() {
                     <h3 style={{ fontSize: 15, fontWeight: 800, color: '#1c1917', margin: 0 }}>Generated Email</h3>
                     <span style={{ fontSize: 11, color: '#16a34a', fontWeight: 700 }}>✓ Ready to send</span>
                   </div>
-                  <div style={{ background: 'white', border: '1px solid #cdc8c0', borderRadius: 10, padding: '12px 14px', position: 'relative' }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: '#78716c', marginBottom: 4 }}>SUBJECT</div>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: '#1c1917', paddingRight: 60 }}>{emailParts.subject}</div>
-                    <button onClick={() => handleCopy(emailParts.subject, 'subject')} style={{ position: 'absolute', right: 8, top: 8, padding: '6px 10px', background: '#e8e4de', border: 'none', borderRadius: 6, fontSize: 11, fontWeight: 700, cursor: 'pointer', color: copiedSubject ? '#16a34a' : '#1c1917' }}>
-                      {copiedSubject ? 'Copied! ✓' : 'Copy'}
-                    </button>
+                  <div style={{ background: 'white', border: '1px solid #cdc8c0', borderRadius: 10, padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: '#78716c' }}>SUBJECT</span>
+                      <button onClick={() => handleCopy(emailParts.subject, 'subject')} style={{ padding: '6px 10px', background: '#e8e4de', border: 'none', borderRadius: 6, fontSize: 11, fontWeight: 700, cursor: 'pointer', color: copiedSubject ? '#16a34a' : '#1c1917' }}>
+                        {copiedSubject ? 'Copied! ✓' : 'Copy'}
+                      </button>
+                    </div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: '#1c1917' }}>{emailParts.subject}</div>
                   </div>
-                  <div style={{ background: 'white', border: '1px solid #cdc8c0', borderRadius: 10, padding: '16px 14px', position: 'relative' }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: '#78716c', marginBottom: 6 }}>EMAIL BODY</div>
-                    <pre style={{ fontSize: 13, lineHeight: '1.6', color: '#1c1917', whiteSpace: 'pre-wrap', fontFamily: 'inherit', margin: 0, paddingRight: 60 }}>{emailParts.body}</pre>
-                    <button onClick={() => handleCopy(emailParts.body, 'body')} style={{ position: 'absolute', right: 8, top: 8, padding: '6px 10px', background: '#e8e4de', border: 'none', borderRadius: 6, fontSize: 11, fontWeight: 700, cursor: 'pointer', color: copiedBody ? '#16a34a' : '#1c1917' }}>
-                      {copiedBody ? 'Copied! ✓' : 'Copy'}
-                    </button>
+                  <div style={{ background: 'white', border: '1px solid #cdc8c0', borderRadius: 10, padding: '14px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: '#78716c' }}>EMAIL BODY</span>
+                      <button onClick={() => handleCopy(emailParts.body, 'body')} style={{ padding: '6px 10px', background: '#e8e4de', border: 'none', borderRadius: 6, fontSize: 11, fontWeight: 700, cursor: 'pointer', color: copiedBody ? '#16a34a' : '#1c1917' }}>
+                        {copiedBody ? 'Copied! ✓' : 'Copy'}
+                      </button>
+                    </div>
+                    <pre style={{ fontSize: 13, lineHeight: '1.6', color: '#1c1917', whiteSpace: 'pre-wrap', fontFamily: 'inherit', margin: 0 }}>{emailParts.body}</pre>
                   </div>
                 </div>
               )}
             </motion.div>
-          </>
+          </div>
         )}
       </AnimatePresence>
 

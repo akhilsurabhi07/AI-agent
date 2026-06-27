@@ -91,13 +91,13 @@ export default function DashboardPage() {
         .fade-up  { animation: fadeUp 0.45s ease forwards; opacity:0; }
         .shimmer  { background: linear-gradient(90deg,#f0ede8 25%,#e8e4de 50%,#f0ede8 75%); background-size:200% 100%; animation:shimmer 1.4s infinite; border-radius:8px; }
 
-        .stat-card { background:#fff; border:1px solid #e5e1da; border-radius:14px; padding:18px 20px; transition:transform 0.2s,box-shadow 0.2s; }
+        .stat-card { background:#fff; border:1px solid #e5e1da; border-radius:14px; padding:18px 20px; transition:transform 0.2s,box-shadow 0.2s; min-width: 0; }
         .stat-card:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.07); }
 
-        .qa-card { display:flex; align-items:center; gap:14px; padding:16px 18px; background:#fff; border:1px solid #e5e1da; border-radius:14px; text-decoration:none; transition:border-color 0.18s,transform 0.18s,box-shadow 0.18s; }
+        .qa-card { display:flex; align-items:center; gap:14px; padding:16px 18px; background:#fff; border:1px solid #e5e1da; border-radius:14px; text-decoration:none; transition:border-color 0.18s,transform 0.18s,box-shadow 0.18s; min-width: 0; }
         .qa-card:hover { border-color:#a5a0f5; transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.07); }
 
-        .res-card { background:#fff; border:1px solid #e5e1da; border-radius:14px; padding:20px; transition:transform 0.2s,box-shadow 0.2s; }
+        .res-card { background:#fff; border:1px solid #e5e1da; border-radius:14px; padding:20px; transition:transform 0.2s,box-shadow 0.2s; min-width: 0; }
         .res-card:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.07); }
 
         .fix-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 20px; border-radius:10px; background:#5b52e8; color:#fff; font-size:13px; font-weight:600; text-decoration:none; font-family:'DM Sans',sans-serif; white-space:nowrap; flex-shrink:0; transition:background 0.2s,transform 0.2s; }
@@ -127,18 +127,18 @@ export default function DashboardPage() {
         }
 
         @media (max-width: 1024px) {
-          .stats-grid   { grid-template-columns: repeat(2, 1fr); }
-          .actions-grid { grid-template-columns: repeat(2, 1fr); }
-          .resumes-grid { grid-template-columns: repeat(2, 1fr); }
+          .stats-grid   { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .resumes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 600px) {
-          .stats-grid   { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-          .actions-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-          .resumes-grid { grid-template-columns: 1fr; gap: 12px; }
+          .stats-grid   { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+          .actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+          .resumes-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
           .tip-row      { flex-direction: column; align-items: flex-start; }
           .fix-btn      { width: 100%; justify-content: center; margin-top: 8px; }
-          .stat-card    { padding: 14px 16px; }
-          .qa-card      { padding: 14px; }
+          .stat-card    { padding: 12px; }
+          .qa-card      { padding: 12px; gap: 8px; }
         }
       `}</style>
 

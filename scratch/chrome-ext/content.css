@@ -1,0 +1,6 @@
+/* Reshire content script injected styles */
+.reshire-score-badge {
+  display: inline-block;
+  margin: 4px 0;
+  line-height: 1;
+}

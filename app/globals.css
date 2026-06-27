@@ -486,3 +486,583 @@ img, video { max-width: 100%; height: auto; }
 }
 
 
+/* ══════════════════════════════════════════════════════════════════
+   COMPREHENSIVE RESPONSIVE SYSTEM — All Pages
+   Breakpoints: mobile ≤480px | ≤768px | tablet 769–1024px | desktop
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Dashboard inner-page common ────────────────────────────────── */
+.dash-page-wrap {
+  padding: 32px 28px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ── Agent layout (chrome-agent, job-agent) ─────────────────────── */
+.agent-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.agent-tab-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ── Career Hub tab bar ──────────────────────────────────────────── */
+.career-hub-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+/* ── Stat cards grid ─────────────────────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+/* ── Responsive filter row ───────────────────────────────────────── */
+.filter-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ── Card grid responsive ────────────────────────────────────────── */
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+/* ── Responsive modal ────────────────────────────────────────────── */
+.resp-modal {
+  position: fixed;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 620px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   TABLET: 769px – 1024px
+   ══════════════════════════════════════════════════════════════════ */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Sidebar slightly narrower on tablet */
+  .sb-desktop-wrap { width: 200px !important; }
+  .dash-main       { padding-left: 200px !important; }
+
+  /* Agent layout: stack on tablet */
+  .agent-layout {
+    grid-template-columns: 260px 1fr;
+    gap: 14px;
+  }
+
+  /* Stat grid: 2 columns on tablet */
+  .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Plan grid: 2 columns */
+  .plan-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Settings: keep side-by-side but narrower nav */
+  .settings-sidenav { width: 160px; }
+
+  /* Dashboard inner page padding */
+  .dash-page-wrap { padding: 24px 20px 60px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   MOBILE: ≤ 768px
+   ══════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* ── Global layout ───────────────── */
+  body { font-size: 14px; }
+
+  /* ── Dashboard pages inner padding ── */
+  .dash-page-wrap {
+    padding: 16px 14px 80px !important;
+  }
+
+  /* ── Agent layout: full stack on mobile ── */
+  .agent-layout {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  /* ── Stat grid: 2 cols on mobile ── */
+  .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* ── Filter rows: wrap and stack ── */
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .filter-row input,
+  .filter-row select { width: 100% !important; }
+
+  /* ── Career Hub tabs: scrollable ── */
+  .career-hub-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    gap: 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .career-hub-tabs::-webkit-scrollbar { display: none; }
+  .career-hub-tabs button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── Modals: bottom sheet on mobile ── */
+  .resp-modal {
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92vh !important;
+    border-radius: 24px 24px 0 0 !important;
+  }
+
+  /* ── DashboardHeader ── */
+  .dash-header-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  /* ── Career Hub: HR contact card buttons ── */
+  .hr-card-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* ── Plan cards: 1 col ── */
+  .plan-grid { grid-template-columns: 1fr !important; }
+  .topup-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* ── Settings layout ── */
+  .settings-layout {
+    flex-direction: column;
+    padding: 12px 14px 60px;
+  }
+  .settings-sidenav {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    scrollbar-width: none;
+  }
+
+  /* ── Chrome agent tab bar ── */
+  .agent-tab-bar {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .agent-tab-bar::-webkit-scrollbar { display: none; }
+  .agent-tab-bar button { flex-shrink: 0; }
+
+  /* ── Extension download card ── */
+  .ext-download-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  /* ── Resume cards grid ── */
+  .resume-cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── ATS score layout ── */
+  .ats-layout {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  /* ── Roadmap grid ── */
+  .roadmap-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Resource cards ── */
+  .resource-cards {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Table overflow ── */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* ── Prevent content from going edge to edge ── */
+  [style*="maxWidth: 1100"],
+  [style*="maxWidth: '1100"] {
+    width: 100% !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SMALL MOBILE: ≤ 480px
+   ══════════════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  /* Tighter padding */
+  .dash-page-wrap { padding: 12px 12px 80px !important; }
+  .settings-layout { padding: 12px 12px 60px !important; }
+
+  /* Topup: 1 col */
+  .topup-grid { grid-template-columns: 1fr !important; }
+
+  /* Stat grid: 2 cols still */
+  .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Typography: smaller on tiny screens */
+  h1 { font-size: clamp(24px, 7vw, 40px) !important; }
+  h2 { font-size: clamp(20px, 6vw, 30px) !important; }
+  h3 { font-size: clamp(16px, 4.5vw, 22px) !important; }
+
+  /* Chrome agent plan cards */
+  .chrome-plan-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Cold email modal inputs: full width */
+  .email-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Email tone buttons: 2 cols */
+  .tone-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   LANDING PAGE SPECIFIC
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Hero section */
+.landing-hero {
+  padding: clamp(80px, 12vw, 140px) clamp(16px, 5vw, 48px) clamp(60px, 10vw, 100px);
+  text-align: center;
+}
+
+/* Feature/Pricing section grids */
+.landing-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.landing-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 768px) {
+  /* Landing hero: stacked buttons */
+  .landing-hero-btns {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .landing-hero-btns a,
+  .landing-hero-btns button {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+
+  /* Landing nav: hide links, show only logo + CTA */
+  .landing-nav-links { display: none !important; }
+  .landing-nav-cta { font-size: 12px !important; padding: 8px 14px !important; }
+
+  /* Features/pricing: 1 col on mobile */
+  .landing-features-grid { grid-template-columns: 1fr !important; }
+  .landing-pricing-grid  { grid-template-columns: 1fr !important; }
+
+  /* Comparison table: scrollable */
+  .landing-compare-table { overflow-x: auto; }
+  .landing-compare-table table { min-width: 500px; }
+
+  /* Testimonials: 1 col */
+  .testimonial-grid { grid-template-columns: 1fr !important; }
+
+  /* FAQ: full width */
+  .faq-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   DASHBOARD HEADER RESPONSIVE
+   ══════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* DashboardHeader: stack title + badge row */
+  .dh-inner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  .dh-title { font-size: 20px !important; }
+  .dh-subtitle { font-size: 13px !important; }
+  .dh-badge-row {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .dh-plan-badge { font-size: 10px !important; padding: 3px 8px !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   CAREER HUB PAGE SPECIFIC
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Desktop & Common Layouts */
+.ch-filter-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.ch-type-pills {
+  display: flex;
+  gap: 6px;
+  background: #e8e4de;
+  padding: 4px;
+  border-radius: 10px;
+}
+.ch-modal-container {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.ch-lock-card {
+  padding: 44px 36px;
+}
+.ch-lock-features {
+  padding: 16px 20px;
+}
+.ch-roadmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.roadmap-flow-container {
+  height: 680px;
+}
+.resume-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+.ch-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.ch-star-method {
+  padding: 24px;
+}
+.ch-star-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.ch-tone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  /* HR contacts filter row: full stack */
+  .ch-filter-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .ch-filter-row > * { width: 100% !important; flex: none !important; }
+
+  /* Company type pill group: scrollable */
+  .ch-type-pills {
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+    width: 100% !important;
+  }
+  .ch-type-pills::-webkit-scrollbar {
+    display: none !important;
+  }
+  .ch-type-pills button {
+    flex-shrink: 0 !important;
+  }
+
+  /* HR Contact cards: 1 col */
+  .ch-contacts-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Lock Card responsiveness */
+  .ch-lock-card {
+    padding: 24px 20px !important;
+  }
+
+  /* Lock Features responsiveness */
+  .ch-lock-features {
+    padding: 12px 14px !important;
+  }
+
+  /* Roadmap/Resource Headers: stack */
+  .ch-roadmap-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .ch-roadmap-header button {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  /* ReactFlow flow-container size reducer */
+  .roadmap-flow-container {
+    height: 420px !important;
+  }
+
+  /* Resume templates grid: 1 col */
+  .resume-cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ATS tips grid: 1 col */
+  .ch-tips-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* STAR method block: reduce padding */
+  .ch-star-method {
+    padding: 16px !important;
+  }
+  .ch-star-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Cold email modal: bottom sheet */
+  .ch-modal-container {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+  .ch-email-modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 24px 24px 0 0 !important;
+    max-height: 92vh !important;
+    padding: 24px 16px 40px !important;
+  }
+
+  /* Email form: 1 col */
+  .ch-email-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Roadmap domains: 1 col */
+  .ch-roadmap-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Resource cards: 1 col */
+  .ch-resources-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 580px) {
+  /* Tone grid layout: 2x2 */
+  .ch-tone-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Contact card contact info line wrap/stack */
+  .ch-card-contact-info {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
+  .ch-card-contact-info > span {
+    max-width: 100% !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   CHROME AGENT PAGE SPECIFIC
+   ══════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* Extension download card: stack */
+  .ca-download-card {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+  .ca-download-card > div { min-width: unset !important; }
+
+  /* Job cards: 1 col */
+  .ca-job-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Tab bar: horizontal scroll */
+  .ca-tab-bar {
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none !important;
+    padding-bottom: 4px !important;
+  }
+  .ca-tab-bar::-webkit-scrollbar { display: none !important; }
+  .ca-tab-bar button { flex-shrink: 0 !important; }
+
+  /* Plans grid: 1 col on mobile */
+  .ca-plans-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   OVERFLOW FIX — Prevent horizontal scroll on all pages
+   ══════════════════════════════════════════════════════════════════ */
+html, body { max-width: 100vw; overflow-x: hidden; }
+.dash-main { overflow-x: hidden !important; }
+* { max-width: 100%; }
+img { max-width: 100%; height: auto; }
+
+/* ── Touch improvements ──────────────────────────────────────────── */
+@media (hover: none) and (pointer: coarse) {
+  /* Bigger tap targets on touch devices */
+  button, a, [role="button"] { min-height: 44px; }
+  .sb-link { padding: 13px 14px; }
+}

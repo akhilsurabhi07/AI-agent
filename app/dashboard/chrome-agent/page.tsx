@@ -1130,20 +1130,47 @@ function ChromeAgentInner({
                   </div>
                   <p style={{ fontSize: 13, color: '#d6d3d1', margin: 0, lineHeight: 1.5 }}>
                     {isGold
-                      ? 'Download the Chrome Extension zip. Extract and load in chrome://extensions as an unpacked extension to run the agent on LinkedIn and Naukri with full AI assistance.'
-                      : 'Get the Chrome Extension to run the AI Job Agent in your browser. Requires Gold membership. Upgrade to download.'}
+                      ? <>
+                          Download the extension → Open <strong style={{color:'#f59e0b'}}>chrome://extensions</strong> → Enable <em>Developer Mode</em> → <strong style={{color:'#f59e0b'}}>Drag the .crx file</strong> onto the page → Click <em>Add Extension</em>. Done! ⚡
+                        </>
+                      : 'Get the Chrome Extension to run the AI Job Agent on LinkedIn and Naukri. Gold membership required.'}
                   </p>
                 </div>
                 <div>
                   {isGold ? (
-                    <a href="/api/extension/download" target="_blank"
+                    <button
+                      onClick={async () => {
+                        try {
+                          const { data: { session } } = await (await import('@/lib/supabase')).supabase.auth.getSession();
+                          if (!session) { alert('Please sign in first.'); return; }
+                          const res = await fetch('/api/extension/download', {
+                            headers: { Authorization: `Bearer ${session.access_token}` }
+                          });
+                          if (!res.ok) {
+                            const err = await res.json();
+                            alert(err.error || 'Download failed. Please try again.');
+                            return;
+                          }
+                          const blob = await res.blob();
+                          const url = URL.createObjectURL(blob);
+                          const a = document.createElement('a');
+                          a.href = url;
+                          a.download = 'reshire-chrome-agent.zip';
+                          document.body.appendChild(a);
+                          a.click();
+                          setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+                        } catch (e: any) {
+                          alert('Download error: ' + (e.message || 'Unknown error'));
+                        }
+                      }}
                       style={{
                         display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 20px',
                         borderRadius: 10, background: '#f59e0b', color: '#1e1b4b', fontWeight: 700,
-                        fontSize: 13, textDecoration: 'none', transition: 'all 0.2s', fontFamily: 'DM Sans, sans-serif'
+                        fontSize: 13, border: 'none', cursor: 'pointer',
+                        transition: 'all 0.2s', fontFamily: 'DM Sans, sans-serif'
                       }}>
-                      <span>⬇️</span> Download Extension ZIP
-                    </a>
+                      <span>⬇️</span> Add to Chrome (.crx)
+                    </button>
                   ) : (
                     <button onClick={() => setTab('plans')}
                       style={{

@@ -27,39 +27,44 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Reshire | One-Click Resume Portfolio Generator & ATS Resume Builder",
-    template: "%s | Reshire"
+    default: "ReshireAI | Best AI Resume Builder, ATS Score Ranking Checker & Next-Gen Job Platform",
+    template: "%s | ReshireAI"
   },
-  description: "Instantly transform your PDF resume into a stunning, hostable portfolio website. Optimize your resume for ATS score, customize styles, and share a premium link with top jobs recruiters.",
+  description: "Supercharge your career with ReshireAI, India's next-gen job platform. Check ATS ranking, build high-score ATS resumes, find unlimited jobs daily with our Chrome Agent, and get direct recruiter emails in our Career Hub. Low cost, top opportunities, better than LinkedIn.",
   keywords: [
-    "resume to portfolio",
+    "ats ranking checker",
+    "best resume builder in india",
     "ats resume builder",
     "ats score checker",
-    "resume portfolio generator",
-    "one click portfolio maker",
-    "job application portfolio",
-    "interactive portfolio builder",
-    "digital resume builder",
-    "ai portfolio generator",
-    "reshire"
+    "linkedin alternative india",
+    "next gen job search portal",
+    "verified recruiter database",
+    "ai career builder",
+    "unlimited daily jobs",
+    "chrome agent job autofill",
+    "career hub recruiter email",
+    "reshire",
+    "reshireai",
+    "resume maker",
+    "portfolio generator"
   ],
-  authors: [{ name: "Reshire Team" }],
+  authors: [{ name: "ReshireAI Team" }],
   metadataBase: new URL("https://reshire.in"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Reshire | Convert Resume to Interactive Portfolio in One Click",
-    description: "Instantly transform your PDF resume into a stunning, hostable portfolio website. Optimize your resume for ATS score, customize styles, and share a premium link with top jobs recruiters.",
+    title: "ReshireAI | India's Next-Gen AI Career Hub & ATS Resume Builder",
+    description: "Check ATS ranking, build high-score ATS resumes, find unlimited jobs daily with our Chrome Agent, and get direct recruiter emails in our Career Hub. Low cost, top opportunities, better than LinkedIn.",
     url: "https://reshire.in",
-    siteName: "Reshire",
+    siteName: "ReshireAI",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Reshire | Convert Resume to Interactive Portfolio in One Click",
-    description: "Instantly transform your PDF resume into a stunning, hostable portfolio website. Optimize your resume for ATS score, customize styles, and share a premium link with top jobs recruiters.",
+    title: "ReshireAI | India's Next-Gen AI Career Hub & ATS Resume Builder",
+    description: "Supercharge your career with ReshireAI. Check ATS ranking, build high-score ATS resumes, find unlimited jobs daily with our Chrome Agent, and get direct recruiter emails. Low cost, better than LinkedIn.",
   },
   robots: {
     index: true,
@@ -75,25 +80,74 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Reshire",
-    "url": "https://reshire.in",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "All",
-    "description": "Instantly transform your PDF resume into a stunning, hostable portfolio website. Optimize your resume for ATS score, customize styles, and share a premium link with recruiters.",
-    "offers": {
-      "@type": "Offer",
-      "price": "999",
-      "priceCurrency": "INR"
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ReshireAI",
+      "url": "https://reshire.in",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "description": "Supercharge your career with ReshireAI, India's next-gen job platform. Check ATS ranking, build high-score ATS resumes, find unlimited jobs daily with our Chrome Agent, and get direct recruiter emails in our Career Hub.",
+      "offers": {
+        "@type": "Offer",
+        "price": "299",
+        "priceCurrency": "INR"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "ratingCount": "1840"
+      }
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "1240"
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "ReshireAI",
+      "url": "https://reshire.in",
+      "logo": "https://reshire.in/favicon.ico",
+      "sameAs": [],
+      "description": "Next-generation career platform building AI-driven career opportunities in India, including high-score ATS resume builder, Chrome Agents for job search, and verified Career Hub recruiter contact directory."
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the best AI Resume Builder and ATS Ranking Checker in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ReshireAI is the best AI resume builder and ATS ranking checker in India. It analyses your resume against actual recruiter parsing engines to rate keyword density, section headers, and style layouts, giving you a 0-100 ATS compatibility score with precise recommendations to boost your match percentage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does ReshireAI offer unlimited job opportunities at a low cost compared to LinkedIn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ReshireAI is built specifically to offer high opportunities at an extremely small cost (just ₹299/mo). It matches candidates to unlimited jobs daily and provides a verified recruiter contact database (direct email & LinkedIn details) in its Career Hub, bypassing expensive subscription models like LinkedIn Premium."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the ReshireAI Chrome Agent and Career Hub?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ReshireAI Chrome Agent is a browser tool that automatically scans job descriptions on sites like LinkedIn, provides instant matching scores, and helps autofill applications. The Career Hub is an active directory of verified recruiters and HR managers at top startups, MNCs, and mid-sized companies in India, complete with AI cold email writers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are top candidates and professionals choosing ReshireAI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Top professionals use ReshireAI because it is a next-generation career builder. Rather than waiting in long application queues, they check their ATS ranking, construct optimized resumes, leverage Chrome Agents to find matching roles, and use Career Hub recruiter databases to reach out directly via personalized cold emails."
+          }
+        }
+      ]
     }
-  };
+  ];
 
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>

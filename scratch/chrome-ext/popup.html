@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reshire AI Agent</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Loading State -->
+    <div id="loading-screen" class="screen">
+      <div class="logo-wrap">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">Re<span class="accent">shire</span></span>
+      </div>
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen hidden">
+      <div class="header">
+        <div class="logo-wrap">
+          <div class="logo-icon">⚡</div>
+          <span class="logo-text">Re<span class="accent">shire</span></span>
+        </div>
+        <p class="tagline">Apply on autopilot</p>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <div id="login-error" class="error-msg hidden"></div>
+        <button type="submit" id="login-btn" class="btn primary">
+          <span id="login-btn-text">Sign In</span>
+          <span id="login-spinner" class="btn-spinner hidden"></span>
+        </button>
+      </form>
+
+      <div class="divider">or</div>
+      <a href="https://reshire.in/auth/login" target="_blank" class="btn secondary">
+        Open reshire.in →
+      </a>
+
+      <p class="signup-link">
+        No account? <a href="https://reshire.in/auth/signup" target="_blank">Sign up free</a>
+      </p>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="main-screen" class="screen hidden">
+      <!-- Top Bar -->
+      <div class="topbar">
+        <div class="logo-wrap small">
+          <div class="logo-icon small">⚡</div>
+          <span class="logo-text small">Re<span class="accent">shire</span></span>
+        </div>
+        <div class="plan-pill" id="plan-pill">Free</div>
+        <button id="signout-btn" class="icon-btn" title="Sign out">↩</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="match">Match</button>
+        <button class="tab" data-tab="apply">Apply</button>
+        <button class="tab" data-tab="tracker">Tracker</button>
+        <button class="tab" data-tab="plans">Plans</button>
+      </div>
+
+      <!-- Tab: Match -->
+      <div id="tab-match" class="tab-content active">
+        <div class="section-label">Job Description</div>
+        <textarea id="job-desc" placeholder="Paste the job description here..." rows="6"></textarea>
+        
+        <div class="section-label" style="margin-top:10px">Your Resume</div>
+        <textarea id="resume-text" placeholder="Paste your resume text here..." rows="5"></textarea>
+
+        <button id="match-btn" class="btn primary" style="margin-top:10px;width:100%">
+          <span id="match-btn-text">⚡ Score Match</span>
+          <span id="match-spinner" class="btn-spinner hidden"></span>
+        </button>
+
+        <div id="match-result" class="match-result hidden"></div>
+      </div>
+
+      <!-- Tab: Apply -->
+      <div id="tab-apply" class="tab-content hidden">
+        <div class="section-label">Current Page Job</div>
+        <div id="page-job-info" class="job-card">
+          <p class="muted-text">Navigate to a LinkedIn Jobs or Naukri job page to auto-detect the job.</p>
+        </div>
+        <button id="detect-job-btn" class="btn secondary" style="width:100%;margin-top:8px">🔍 Detect Job on This Page</button>
+
+        <div class="section-label" style="margin-top:14px">AI Tailor Resume</div>
+        <div id="tailor-notice" class="notice">
+          <span id="tailor-lock">🔒 Pro plan required to tailor resume</span>
+        </div>
+        <button id="tailor-btn" class="btn primary" style="width:100%;margin-top:8px" disabled>
+          ✨ Tailor Resume with AI
+        </button>
+        <div id="tailor-result" class="tailor-result hidden"></div>
+      </div>
+
+      <!-- Tab: Tracker -->
+      <div id="tab-tracker" class="tab-content hidden">
+        <div class="section-label">Applications</div>
+        <div id="tracker-list">
+          <p class="muted-text">No applications tracked yet. Apply to jobs and they'll appear here.</p>
+        </div>
+        <button id="add-app-btn" class="btn secondary" style="width:100%;margin-top:8px">+ Add Application Manually</button>
+      </div>
+
+      <!-- Tab: Plans -->
+      <div id="tab-plans" class="tab-content hidden">
+        <div class="plans-grid">
+          <div class="plan-card" data-plan="free">
+            <div class="plan-name">Free</div>
+            <div class="plan-price">₹0</div>
+            <ul class="plan-features">
+              <li>✓ 5 match scores/month</li>
+              <li>✗ Resume tailoring</li>
+              <li>✗ Auto-apply</li>
+              <li>✗ Tracker</li>
+            </ul>
+          </div>
+          <div class="plan-card featured" data-plan="pro">
+            <div class="plan-badge">Popular</div>
+            <div class="plan-name">Pro</div>
+            <div class="plan-price">₹149<span>/mo</span></div>
+            <ul class="plan-features">
+              <li>✓ Unlimited match scores</li>
+              <li>✓ Resume tailoring</li>
+              <li>✗ Auto-apply</li>
+              <li>✗ Tracker</li>
+            </ul>
+          </div>
+          <div class="plan-card gold" data-plan="gold">
+            <div class="plan-badge gold-badge">Gold</div>
+            <div class="plan-name">Gold</div>
+            <div class="plan-price">₹299<span>/mo</span></div>
+            <ul class="plan-features">
+              <li>✓ Unlimited match scores</li>
+              <li>✓ Resume tailoring</li>
+              <li>✓ Auto-apply</li>
+              <li>✓ Full tracker</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://reshire.in/dashboard/settings" target="_blank" class="btn primary" style="display:block;text-align:center;margin-top:12px;text-decoration:none">
+          Upgrade on reshire.in →
+        </a>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="statusbar">
+        <span id="current-page-badge" class="page-badge">On: <span id="current-site">—</span></span>
+        <a href="https://reshire.in/dashboard/chrome-agent" target="_blank" class="open-dash-link">Dashboard →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
