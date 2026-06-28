@@ -80,6 +80,8 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
   const [step,       setStep]       = useState<Step>('idle');
   const [error,      setError]      = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const [selectedMethod, setSelectedMethod] = useState<string>('PhonePe');
+  const [vpa,            setVpa]            = useState<string>('');
 
   const isSubscription = plan === 'pro' || plan === 'premium';
   // Premium = Gold UI, Pro = Blue UI
@@ -100,6 +102,18 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
   const handlePay = async () => {
     setStep('loading');
     setError('');
+
+    let methodPrefill: any = {};
+    if (selectedMethod === 'Cards') {
+      methodPrefill = { method: 'card' };
+    } else if (selectedMethod === 'Netbank') {
+      methodPrefill = { method: 'netbanking' };
+    } else if (['GPay', 'PhonePe', 'Paytm', 'UPI'].includes(selectedMethod)) {
+      methodPrefill = { method: 'upi' };
+      if (vpa.trim()) {
+        methodPrefill.vpa = vpa.trim();
+      }
+    }
 
     try {
       // 1. Authenticate
@@ -154,6 +168,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
           prefill: {
             email: session.user.email ?? '',
             name:  profile?.name ?? '',
+            ...methodPrefill,
           },
           theme: { color: planColor },
           modal: {
@@ -229,6 +244,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
         prefill: {
           email: session.user.email ?? '',
           name:  profile?.name ?? '',
+          ...methodPrefill,
         },
         theme:  { color: planColor },
         modal: {
@@ -388,23 +404,78 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                 Pay with
               </p>
               <div className="pm-grid">
-                {PAYMENT_METHODS.map(m => (
-                  <div key={m.label} className="pm-method">
-                    {m.image && (
-                      <div style={{ width: 24, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={m.image} alt={m.label} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: m.label === 'GPay' ? '50%' : '4px' }} />
-                      </div>
-                    )}
-                    <span style={{ fontSize: 9, fontWeight: 600, color: '#57534e', fontFamily: 'DM Sans,sans-serif', whiteSpace: 'nowrap' }}>{m.label}</span>
-                  </div>
-                ))}
+                {PAYMENT_METHODS.map(m => {
+                  const isSelected = selectedMethod === m.label;
+                  return (
+                    <div
+                      key={m.label}
+                      className="pm-method"
+                      onClick={() => { setSelectedMethod(m.label); if (m.label === 'Cards' || m.label === 'Netbank') setVpa(''); }}
+                      style={{
+                        cursor: 'pointer',
+                        border: isSelected ? `2px solid ${planColor}` : '1px solid #e0dbd3',
+                        background: isSelected ? 'rgba(91,82,232,0.04)' : '#faf7f4',
+                        transform: isSelected ? 'scale(1.02)' : 'none',
+                        transition: 'all 0.15s ease',
+                      }}
+                    >
+                      {m.image && (
+                        <div style={{ width: 24, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={m.image} alt={m.label} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: m.label === 'GPay' ? '50%' : '4px' }} />
+                        </div>
+                      )}
+                      <span style={{ fontSize: 9, fontWeight: 600, color: '#57534e', fontFamily: 'DM Sans,sans-serif', whiteSpace: 'nowrap' }}>{m.label}</span>
+                    </div>
+                  );
+                })}
               </div>
+
+              {['GPay', 'PhonePe', 'Paytm', 'UPI'].includes(selectedMethod) && (
+                <div style={{ marginTop: 12, marginBottom: 16 }}>
+                  <label style={{ fontSize: 10, fontWeight: 700, color: '#78716c', display: 'block', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.05em', fontFamily: 'DM Sans, sans-serif' }}>
+                    {selectedMethod === 'UPI' ? 'Enter UPI ID (Required)' : `Enter ${selectedMethod} UPI ID (Optional)`}
+                  </label>
+                  <input
+                    type="text"
+                    placeholder={
+                      selectedMethod === 'PhonePe' ? 'mobile@ybl' :
+                      selectedMethod === 'GPay' ? 'mobile@okaxis' :
+                      selectedMethod === 'Paytm' ? 'mobile@paytm' : 'username@upi'
+                    }
+                    value={vpa}
+                    onChange={(e) => setVpa(e.target.value)}
+                    style={{
+                      width: '100%',
+                      padding: '12px 14px',
+                      borderRadius: 10,
+                      border: '1px solid #e0dbd3',
+                      background: '#faf7f4',
+                      color: '#1c1917',
+                      fontSize: 13,
+                      outline: 'none',
+                      fontFamily: 'DM Sans, sans-serif',
+                      transition: 'border-color 0.15s',
+                    }}
+                  />
+                  {selectedMethod !== 'UPI' && (
+                    <p style={{ fontSize: 10, color: '#a8a29e', margin: '4px 0 0', fontFamily: 'DM Sans, sans-serif' }}>
+                      💡 Leave blank to launch the {selectedMethod} app directly.
+                    </p>
+                  )}
+                </div>
+              )}
 
               <button
                 className="pm-pay-btn"
                 onClick={handlePay}
-                style={{ background: planColor, color: 'white', boxShadow: `0 6px 20px ${planColor}44` }}
+                disabled={selectedMethod === 'UPI' && !vpa.trim()}
+                style={{
+                  background: (selectedMethod === 'UPI' && !vpa.trim()) ? '#d8d3cb' : planColor,
+                  color: (selectedMethod === 'UPI' && !vpa.trim()) ? '#a8a29e' : 'white',
+                  boxShadow: (selectedMethod === 'UPI' && !vpa.trim()) ? 'none' : `0 6px 20px ${planColor}44`,
+                  cursor: (selectedMethod === 'UPI' && !vpa.trim()) ? 'not-allowed' : 'pointer',
+                }}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 Pay ₹{price}{isSubscription ? '/month' : ''} with Razorpay
