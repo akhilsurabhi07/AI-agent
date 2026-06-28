@@ -72,8 +72,8 @@ const PAYMENT_METHODS = [
   { label: 'PhonePe',  image: '/assets/phonepe.png' },
   { label: 'Paytm',    image: '/assets/paytm.svg' },
   { label: 'UPI',      image: '/assets/upi_logo.png' },
-  { label: 'Cards',    emoji: '💳' },
-  { label: 'Netbank',  emoji: '🏛️' },
+  { label: 'Cards',    image: '/assets/card_logo.svg' },
+  { label: 'Netbank',  image: '/assets/bank_logo.svg' },
 ];
 
 export default function PaymentModal({ plan, planName, price, credits, onClose, onSuccess }: Props) {
@@ -317,6 +317,10 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
         .pm-pay-btn:disabled { opacity:0.65; cursor:not-allowed; }
         .pm-method { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
           padding:10px 4px; border-radius:12px; background:#faf7f4; border:1px solid #e0dbd3; height:62px; min-width:0; }
+        .pm-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 22px; }
+        @media (max-width: 480px) {
+          .pm-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        }
         .pm-particle { position:absolute; border-radius:50%; pointer-events:none; animation:floatUp 1.4s ease-out forwards; }
       `}</style>
 
@@ -383,16 +387,14 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
               <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'DM Sans,sans-serif', margin: '0 0 12px' }}>
                 Pay with
               </p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 8, marginBottom: 22 }}>
+              <div className="pm-grid">
                 {PAYMENT_METHODS.map(m => (
                   <div key={m.label} className="pm-method">
-                    {m.image ? (
+                    {m.image && (
                       <div style={{ width: 24, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={m.image} alt={m.label} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: m.label === 'GPay' ? '50%' : '4px' }} />
                       </div>
-                    ) : (
-                      <span style={{ fontSize: 20, lineHeight: 1.2 }}>{m.emoji}</span>
                     )}
                     <span style={{ fontSize: 9, fontWeight: 600, color: '#57534e', fontFamily: 'DM Sans,sans-serif', whiteSpace: 'nowrap' }}>{m.label}</span>
                   </div>

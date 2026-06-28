@@ -291,6 +291,55 @@ export default function Pricing() {
           >
             Free plan available forever. No credit card required to start. Paid via Razorpay — UPI, cards, and net banking accepted.
           </p>
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: 14,
+              marginTop: 18,
+              flexWrap: 'wrap',
+            }}
+          >
+            {[
+              { label: 'GPay', image: '/assets/gpay_logo.jpg' },
+              { label: 'PhonePe', image: '/assets/phonepe.png' },
+              { label: 'Paytm', image: '/assets/paytm.svg' },
+              { label: 'UPI', image: '/assets/upi_logo.png' },
+              { label: 'Cards', image: '/assets/card_logo.svg' },
+              { label: 'Netbanking', image: '/assets/bank_logo.svg' },
+            ].map(m => (
+              <div
+                key={m.label}
+                title={m.label}
+                style={{
+                  width: 36,
+                  height: 36,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: '#faf7f4',
+                  border: '1px solid #e0dbd3',
+                  borderRadius: 8,
+                  padding: 4,
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={m.image}
+                  alt={m.label}
+                  style={{
+                    maxWidth: '100%',
+                    maxHeight: '100%',
+                    objectFit: 'contain',
+                    borderRadius: m.label === 'GPay' ? '50%' : '2px',
+                  }}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </>

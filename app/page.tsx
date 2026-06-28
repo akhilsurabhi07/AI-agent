@@ -4,6 +4,7 @@ import Features from '@/components/landing/Features';
 import ChromeExtension from '@/components/landing/ChromeExtension';
 import Pricing from '@/components/landing/Pricing';
 import { Testimonials, Footer } from '@/components/landing/TestimonialsFooter';
+import VideoWidget from '@/components/landing/VideoWidget';
 
 export default function LandingPage() {
   return (
@@ -15,6 +16,7 @@ export default function LandingPage() {
       <Pricing />
       <Testimonials />
       <Footer />
+      <VideoWidget />
     </main>
   );
 }
