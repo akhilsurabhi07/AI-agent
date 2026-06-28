@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import { supabase } from "@/lib/supabase";
 import { getScoreColor } from "@/lib/data";
+import OnboardingTour from "@/components/dashboard/OnboardingTour";
 
 const quickActions = [
   { icon: "✚", label: "New Resume",  desc: "Start from scratch with AI",   href: "/dashboard/resume-builder", bg: "#ede9fe", color: "#5b52e8" },
@@ -221,6 +222,7 @@ export default function DashboardPage() {
               </div>
             </div>
             <button 
+              id="tour-portfolio"
               onClick={() => setShowPortfolioPopup(true)} 
               style={{
                 padding: '12px 24px',
@@ -269,17 +271,23 @@ export default function DashboardPage() {
           <section>
             <p style={sectionLabel}>Quick Actions</p>
             <div className="actions-grid">
-              {quickActions.map((a, i) => (
-                <Link key={i} href={a.href} className="qa-card">
-                  <div style={{ width: 42, height: 42, borderRadius: 12, background: a.bg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
-                    {a.icon}
-                  </div>
-                  <div style={{ minWidth: 0 }}>
-                    <p style={{ fontSize: 13, fontWeight: 600, color: "#1c1917", margin: "0 0 2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.label}</p>
-                    <p style={{ fontSize: 11, color: "#a8a29e", margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.desc}</p>
-                  </div>
-                </Link>
-              ))}
+              {quickActions.map((a, i) => {
+                const tourId = a.label === "New Resume" ? "tour-new-resume" 
+                             : a.label === "ATS Score" ? "tour-ats-score"
+                             : a.label === "Job Agent" ? "tour-job-agent"
+                             : undefined;
+                return (
+                  <Link key={i} href={a.href} id={tourId} className="qa-card">
+                    <div style={{ width: 42, height: 42, borderRadius: 12, background: a.bg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
+                      {a.icon}
+                    </div>
+                    <div style={{ minWidth: 0 }}>
+                      <p style={{ fontSize: 13, fontWeight: 600, color: "#1c1917", margin: "0 0 2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.label}</p>
+                      <p style={{ fontSize: 11, color: "#a8a29e", margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.desc}</p>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </section>
 
@@ -553,6 +561,7 @@ export default function DashboardPage() {
           </div>
         )}
       </AnimatePresence>
+      <OnboardingTour />
     </>
   );
 }
