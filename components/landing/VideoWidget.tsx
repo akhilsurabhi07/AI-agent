@@ -108,51 +108,53 @@ export default function VideoWidget() {
     <>
       {/* CSS Styles and Animations */}
       <style>{`
-        @keyframes videoWidgetSlideUp {
-          from {
-            opacity: 0;
-            transform: translateY(24px) scale(0.95);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
+        @keyframes vwFadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
         }
-        @keyframes videoWidgetFadeOut {
-          from {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-          to {
-            opacity: 0;
-            transform: translateY(12px) scale(0.95);
-          }
+        @keyframes vwFadeOut {
+          from { opacity: 1; }
+          to { opacity: 0; }
+        }
+        @keyframes vwScaleIn {
+          from { transform: scale(0.95); opacity: 0; }
+          to { transform: scale(1); opacity: 1; }
         }
         
-        .vw-container {
+        .vw-overlay {
           position: fixed;
-          bottom: 24px;
-          right: 24px;
-          width: 380px;
-          background: #faf7f4;
-          border: 1px solid #e0dbd3;
-          border-radius: 16px;
-          box-shadow: 0 16px 40px rgba(0,0,0,0.12);
-          overflow: hidden;
-          z-index: 1000;
-          font-family: 'DM Sans', sans-serif;
-          animation: videoWidgetSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.6);
+          backdrop-filter: blur(4px);
+          z-index: 2000;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 16px;
+          animation: vwFadeIn 0.25s ease forwards;
         }
 
-        .vw-container.animating-out {
-          animation: videoWidgetFadeOut 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        .vw-overlay.animating-out {
+          animation: vwFadeOut 0.2s ease forwards;
+        }
+
+        .vw-container {
+          background: #faf7f4;
+          border: 1px solid #e0dbd3;
+          border-radius: 20px;
+          box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+          overflow: hidden;
+          width: 100%;
+          max-width: 640px; /* Medium size */
+          animation: vwScaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+          font-family: 'DM Sans', sans-serif;
         }
 
         .vw-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 10px 14px;
+          padding: 12px 16px;
           border-bottom: 1px solid #efece7;
         }
 
@@ -168,13 +170,13 @@ export default function VideoWidget() {
           background: #efece7;
           border: none;
           border-radius: 50%;
-          width: 22px;
-          height: 22px;
+          width: 24px;
+          height: 24px;
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          font-size: 10px;
+          font-size: 11px;
           color: #57534e;
           transition: background 0.15s;
         }
@@ -201,8 +203,8 @@ export default function VideoWidget() {
 
         .vw-controls {
           position: absolute;
-          bottom: 12px;
-          right: 12px;
+          bottom: 14px;
+          right: 14px;
           z-index: 10;
         }
 
@@ -211,7 +213,7 @@ export default function VideoWidget() {
           color: white;
           border: 1px solid rgba(255, 255, 255, 0.15);
           border-radius: 20px;
-          padding: 6px 12px;
+          padding: 6px 14px;
           font-size: 11px;
           font-weight: 600;
           cursor: pointer;
@@ -255,47 +257,17 @@ export default function VideoWidget() {
         }
 
         @media (max-width: 640px) {
+          .vw-overlay {
+            padding: 12px;
+          }
           .vw-container {
-            bottom: 0;
-            right: 0;
-            left: 0;
-            width: 100%;
-            border-radius: 20px 20px 0 0;
-            border-left: none;
-            border-right: none;
-            border-bottom: none;
-            animation: videoWidgetSlideUpMobile 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            border-radius: 16px;
           }
-
-          .vw-container.animating-out {
-            animation: videoWidgetFadeOutMobile 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-          }
-
           .vw-floating-trigger {
             bottom: 16px;
             right: 16px;
             padding: 8px 14px;
             font-size: 12px;
-          }
-
-          @keyframes videoWidgetSlideUpMobile {
-            from {
-              transform: translateY(100%);
-            }
-            to {
-              transform: translateY(0);
-            }
-          }
-
-          @keyframes videoWidgetFadeOutMobile {
-            from {
-              transform: translateY(0);
-              opacity: 1;
-            }
-            to {
-              transform: translateY(100%);
-              opacity: 0;
-            }
           }
         }
       `}</style>
@@ -315,49 +287,55 @@ export default function VideoWidget() {
       {/* Video Modal/Widget Player */}
       {isMounted && (
         <div
-          ref={containerRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Product Demo Video Player"
-          className={`vw-container ${isAnimatingOut ? 'animating-out' : ''}`}
+          className={`vw-overlay ${isAnimatingOut ? 'animating-out' : ''}`}
+          onClick={handleClose}
         >
-          {/* Header */}
-          <div className="vw-header">
-            <span className="vw-title">📺 Product Demo</span>
-            <button
-              onClick={handleClose}
-              className="vw-close-btn"
-              aria-label="Close video player"
-            >
-              ✕
-            </button>
-          </div>
-
-          {/* Video Content */}
-          <div className="vw-video-wrapper">
-            <video
-              ref={videoRef}
-              autoPlay
-              muted
-              playsInline
-              loop
-              preload="metadata"
-              className="vw-video"
-            >
-              <source src="/assets/resAi.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-
-            {/* Mute Overlay Control */}
-            <div className="vw-controls">
+          <div
+            ref={containerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Product Demo Video Player"
+            className="vw-container"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="vw-header">
+              <span className="vw-title">📺 Product Demo</span>
               <button
-                onClick={toggleMute}
-                className="vw-mute-btn"
-                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                onClick={handleClose}
+                className="vw-close-btn"
+                aria-label="Close video player"
               >
-                <span>{isMuted ? '🔇' : '🔊'}</span>
-                <span>{isMuted ? 'Unmute' : 'Mute'}</span>
+                ✕
               </button>
+            </div>
+
+            {/* Video Content */}
+            <div className="vw-video-wrapper">
+              <video
+                ref={videoRef}
+                autoPlay
+                muted
+                playsInline
+                loop
+                preload="metadata"
+                className="vw-video"
+              >
+                <source src="/assets/resAi.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+
+              {/* Mute Overlay Control */}
+              <div className="vw-controls">
+                <button
+                  onClick={toggleMute}
+                  className="vw-mute-btn"
+                  aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                >
+                  <span>{isMuted ? '🔇' : '🔊'}</span>
+                  <span>{isMuted ? 'Unmute' : 'Mute'}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
