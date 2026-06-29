@@ -1,5 +1,5 @@
 import Sidebar from "@/components/dashboard/Sidebar";
-
+import PageTransition from "@/components/dashboard/PageTransition";
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -8,7 +8,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           flex: 1;
           padding-left: 240px;
           min-height: 100vh;
-          background: #efece7;
+          background: var(--bg);
           width: 100%;
           box-sizing: border-box;
         }
@@ -19,9 +19,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           }
         }
       `}</style>
-      <div style={{ display: "flex", minHeight: "100vh", background: "#efece7" }}>
+      <div style={{ display: "flex", minHeight: "100vh", background: "var(--bg)" }}>
         <Sidebar />
-        <main className="dash-main">{children}</main>
+        <main className="dash-main">
+          <PageTransition>{children}</PageTransition>
+        </main>
       </div>
     </>
   );

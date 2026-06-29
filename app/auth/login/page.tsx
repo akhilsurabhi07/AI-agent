@@ -55,7 +55,7 @@ export default function LoginPage() {
           });
         } else {
           if (typeof window !== 'undefined') localStorage.removeItem('auth_next');
-          router.replace(next);
+          router.replace('/dashboard');
         }
       }
     });
@@ -69,9 +69,8 @@ export default function LoginPage() {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       
-      const next = (typeof window !== 'undefined' && localStorage.getItem('auth_next')) || '/dashboard';
       if (typeof window !== 'undefined') localStorage.removeItem('auth_next');
-      router.push(next);
+      router.push('/dashboard');
     } catch (e: any) {
       setError(e.message || 'Invalid email or password');
     } finally {
@@ -80,9 +79,8 @@ export default function LoginPage() {
   };
 
   const getRedirectUrl = () => {
-    const next = (typeof window !== 'undefined' && localStorage.getItem('auth_next')) || '/dashboard';
     if (typeof window !== 'undefined') localStorage.removeItem('auth_next');
-    return `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
+    return `${window.location.origin}/auth/callback?next=${encodeURIComponent('/dashboard')}`;
   };
 
   const handleGitHub = async () => {
@@ -128,32 +126,32 @@ export default function LoginPage() {
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
 
-        .login-wrap { min-height: 100vh; display: flex; background: #efece7; }
+        .login-wrap { min-height: 100vh; display: flex; background: var(--bg); }
 
         .login-panel-left {
           width: 44%; min-height: 100vh;
-          background: linear-gradient(150deg, #1c1917 0%, #292524 50%, #1c1917 100%);
+          background: linear-gradient(150deg, var(--text-primary) 0%, #292524 50%, var(--text-primary) 100%);
           display: flex; flex-direction: column; justify-content: space-between;
           padding: 48px 52px; position: relative; overflow: hidden; flex-shrink: 0;
         }
         .login-panel-right {
           flex: 1; display: flex; align-items: center; justify-content: center;
-          padding: 48px 32px; background: #efece7;
+          padding: 48px 32px; background: var(--bg);
         }
 
         .login-input { transition: border-color 0.2s, box-shadow 0.2s; }
         .login-input:focus {
-          border-color: #5b52e8 !important;
-          box-shadow: 0 0 0 3px rgba(91,82,232,0.12) !important;
+          border-color: var(--accent-primary) !important;
+          box-shadow: 0 0 0 3px rgba(200,169,81,0.12) !important;
           outline: none;
         }
         .login-btn { transition: all 0.2s; }
         .login-btn:hover:not(:disabled) {
           transform: translateY(-1px);
-          box-shadow: 0 8px 24px rgba(91,82,232,0.38) !important;
+          box-shadow: 0 8px 24px rgba(200,169,81,0.38) !important;
         }
-        .oauth-btn { transition: all 0.18s; border: 1.5px solid #e0dbd3; background: #fff; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 16px; font-size: 14px; font-weight: 600; font-family: 'DM Sans', sans-serif; width: 100%; }
-        .oauth-btn:hover:not(:disabled) { border-color: #5b52e8; background: #f8f6ff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(91,82,232,0.10); }
+        .oauth-btn { transition: all 0.18s; border: 1.5px solid var(--border-subtle); background: var(--card); border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 16px; font-size: 14px; font-weight: 600; font-family: 'DM Sans', sans-serif; width: 100%; }
+        .oauth-btn:hover:not(:disabled) { border-color: var(--accent-primary); background: #f8f6ff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(200,169,81,0.10); }
         .oauth-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .form-fade { animation: fadeUp 0.3s ease both; }
@@ -171,14 +169,14 @@ export default function LoginPage() {
           {/* Pattern */}
           <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.06) 1.5px, transparent 1.5px)', backgroundSize: '22px 22px' }} />
           {/* Purple glow */}
-          <div style={{ position: 'absolute', top: '30%', left: '50%', transform: 'translate(-50%,-50%)', width: 320, height: 320, borderRadius: '50%', background: 'radial-gradient(circle, rgba(91,82,232,0.25) 0%, transparent 70%)', pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', top: '30%', left: '50%', transform: 'translate(-50%,-50%)', width: 320, height: 320, borderRadius: '50%', background: 'radial-gradient(circle, rgba(200,169,81,0.25) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
           {/* Logo */}
           <Link href="/" style={{ position: 'relative', zIndex: 2, display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-            <div style={{ width: 42, height: 42, borderRadius: 12, background: 'rgba(91,82,232,0.3)', border: '1px solid rgba(91,82,232,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Zap size={18} fill="white" stroke="none" />
+            <div style={{ width: 42, height: 42, borderRadius: 12, background: 'rgba(200,169,81,0.3)', border: '1px solid rgba(200,169,81,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Zap size={18} fill="var(--text-primary)" stroke="none" />
             </div>
-            <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 20, fontWeight: 700, color: 'white' }}>ReshireAI</span>
+            <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 20, fontWeight: 700, color: 'var(--text-primary)' }}>ReshireAI</span>
           </Link>
 
           {/* Testimonial */}
@@ -194,9 +192,9 @@ export default function LoginPage() {
               "ReshireAI helped me get 5 interview calls in a week after months of silence."
             </blockquote>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(135deg,#5b52e8,#a78bfa)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Syne, sans-serif', fontSize: 14, fontWeight: 700, color: 'white', flexShrink: 0 }}>PM</div>
+              <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(135deg,var(--accent-primary),var(--accent-muted))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Syne, sans-serif', fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', flexShrink: 0 }}>PM</div>
               <div>
-                <p style={{ fontSize: 14, fontWeight: 600, color: 'white', margin: '0 0 2px' }}>Priya Menon</p>
+                <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)', margin: '0 0 2px' }}>Priya Menon</p>
                 <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.55)', margin: 0 }}>Software Engineer @ Google</p>
               </div>
             </div>
@@ -206,7 +204,7 @@ export default function LoginPage() {
           <div style={{ position: 'relative', zIndex: 2, display: 'flex', gap: 36, paddingTop: 28, borderTop: '1px solid rgba(255,255,255,0.12)' }}>
             {[['50k+','Resumes Created'],['94%','ATS Pass Rate'],['3x','More Interviews']].map(([n,l]) => (
               <div key={l}>
-                <p style={{ fontFamily: 'Syne, sans-serif', fontSize: 26, fontWeight: 700, color: 'white', margin: '0 0 3px' }}>{n}</p>
+                <p style={{ fontFamily: 'Syne, sans-serif', fontSize: 26, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 3px' }}>{n}</p>
                 <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.50)', fontWeight: 500, margin: 0 }}>{l}</p>
               </div>
             ))}
@@ -219,16 +217,16 @@ export default function LoginPage() {
 
             {/* Logo (mobile) */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 36 }}>
-              <div style={{ width: 36, height: 36, borderRadius: 10, background: 'linear-gradient(135deg,#5b52e8,#a78bfa)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Zap size={15} fill="white" stroke="none" />
+              <div style={{ width: 36, height: 36, borderRadius: 10, background: 'linear-gradient(135deg,var(--accent-primary),var(--accent-muted))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Zap size={15} fill="var(--text-primary)" stroke="none" />
               </div>
-              <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 18, fontWeight: 700, color: '#1c1917' }}>
-                Resume<span style={{ color: '#5b52e8' }}>AI</span>
+              <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 18, fontWeight: 700, color: 'var(--text-primary)' }}>
+                Resume<span style={{ color: 'var(--accent-primary)' }}>AI</span>
               </span>
             </div>
 
-            <h1 style={{ fontFamily: 'Syne, sans-serif', fontSize: 30, fontWeight: 800, color: '#1c1917', margin: '0 0 6px', letterSpacing: '-0.02em' }}>Welcome back</h1>
-            <p style={{ fontSize: 14, color: '#78716c', margin: '0 0 28px' }}>Sign in to continue building your career</p>
+            <h1 style={{ fontFamily: 'Syne, sans-serif', fontSize: 30, fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 6px', letterSpacing: '-0.02em' }}>Welcome back</h1>
+            <p style={{ fontSize: 14, color: 'var(--text-secondary)', margin: '0 0 28px' }}>Sign in to continue building your career</p>
 
             {/* Error */}
             {error && (
@@ -240,64 +238,64 @@ export default function LoginPage() {
             {/* ── Social buttons ── */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 20 }}>
               {/* Google */}
-              <button className="oauth-btn" onClick={handleGoogle} disabled={anyLoading} style={{ color: '#374151' }}>
+              <button className="oauth-btn" onClick={handleGoogle} disabled={anyLoading} style={{ color: 'var(--text-primary)' }}>
                 {gLoading
-                  ? <div style={{ width: 16, height: 16, border: '2px solid #e5e7eb', borderTopColor: '#4285F4', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+                  ? <div style={{ width: 16, height: 16, border: '2px solid var(--border-subtle)', borderTopColor: '#4285F4', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                   : <GoogleIcon />}
                 Google
               </button>
               {/* GitHub */}
-              <button className="oauth-btn" onClick={handleGitHub} disabled={anyLoading} style={{ color: '#1c1917' }}>
+              <button className="oauth-btn" onClick={handleGitHub} disabled={anyLoading} style={{ color: 'var(--text-primary)' }}>
                 {ghLoading
-                  ? <div style={{ width: 16, height: 16, border: '2px solid #e5e7eb', borderTopColor: '#1c1917', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+                  ? <div style={{ width: 16, height: 16, border: '2px solid var(--border-subtle)', borderTopColor: 'var(--text-primary)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                   : <GitHubIcon />}
                 GitHub
               </button>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20 }}>
-              <div style={{ flex: 1, height: 1, background: '#e0dbd3' }} />
-              <span style={{ fontSize: 12, color: '#a8a29e', whiteSpace: 'nowrap' }}>or continue with email</span>
-              <div style={{ flex: 1, height: 1, background: '#e0dbd3' }} />
+              <div style={{ flex: 1, height: 1, background: 'var(--border-subtle)' }} />
+              <span style={{ fontSize: 12, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>or continue with email</span>
+              <div style={{ flex: 1, height: 1, background: 'var(--border-subtle)' }} />
             </div>
 
             {/* ── Email form ── */}
             <form onSubmit={handle}>
               <div style={{ marginBottom: 16 }}>
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: '#57534e', marginBottom: 7, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Email</label>
+                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 7, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Email</label>
                 <div style={{ position: 'relative' }}>
-                  <Mail size={14} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: '#a8a29e', pointerEvents: 'none' }} />
+                  <Mail size={14} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
                   <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required className="login-input"
-                    style={{ width: '100%', paddingLeft: 42, paddingRight: 16, paddingTop: 13, paddingBottom: 13, borderRadius: 12, border: '1.5px solid #cdc8c0', background: '#faf7f4', color: '#1c1917', fontSize: 14, fontFamily: 'DM Sans, sans-serif' }} />
+                    style={{ width: '100%', paddingLeft: 42, paddingRight: 16, paddingTop: 13, paddingBottom: 13, borderRadius: 12, border: '1.5px solid var(--border)', background: 'var(--card)', color: 'var(--text-primary)', fontSize: 14, fontFamily: 'DM Sans, sans-serif' }} />
                 </div>
               </div>
 
               <div style={{ marginBottom: 10 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 7 }}>
-                  <label style={{ fontSize: 12, fontWeight: 700, color: '#57534e', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Password</label>
-                  <Link href="/auth/forgot-password" style={{ fontSize: 12, fontWeight: 600, color: '#5b52e8', textDecoration: 'none' }}>Forgot?</Link>
+                  <label style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Password</label>
+                  <Link href="/auth/forgot-password" style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent-primary)', textDecoration: 'none' }}>Forgot?</Link>
                 </div>
                 <div style={{ position: 'relative' }}>
-                  <Lock size={14} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: '#a8a29e', pointerEvents: 'none' }} />
+                  <Lock size={14} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
                   <input type={showPw ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" required className="login-input"
-                    style={{ width: '100%', paddingLeft: 42, paddingRight: 46, paddingTop: 13, paddingBottom: 13, borderRadius: 12, border: '1.5px solid #cdc8c0', background: '#faf7f4', color: '#1c1917', fontSize: 14, fontFamily: 'DM Sans, sans-serif' }} />
-                  <button type="button" onClick={() => setShowPw(!showPw)} style={{ position: 'absolute', right: 13, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#a8a29e', display: 'flex', padding: 0 }}>
+                    style={{ width: '100%', paddingLeft: 42, paddingRight: 46, paddingTop: 13, paddingBottom: 13, borderRadius: 12, border: '1.5px solid var(--border)', background: 'var(--card)', color: 'var(--text-primary)', fontSize: 14, fontFamily: 'DM Sans, sans-serif' }} />
+                  <button type="button" onClick={() => setShowPw(!showPw)} style={{ position: 'absolute', right: 13, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex', padding: 0 }}>
                     {showPw ? <EyeOff size={14} /> : <Eye size={14} />}
                   </button>
                 </div>
               </div>
 
               <button type="submit" disabled={anyLoading} className="login-btn"
-                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '14px', borderRadius: 12, background: 'linear-gradient(135deg,#5b52e8,#4338ca)', color: 'white', fontSize: 14, fontWeight: 700, border: 'none', cursor: anyLoading ? 'not-allowed' : 'pointer', boxShadow: '0 4px 16px rgba(91,82,232,0.30)', fontFamily: 'DM Sans, sans-serif', opacity: anyLoading ? 0.7 : 1, marginTop: 18 }}>
+                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '14px', borderRadius: 12, background: 'linear-gradient(135deg,var(--accent-primary),var(--accent-primary))', color: 'var(--text-primary)', fontSize: 14, fontWeight: 700, border: 'none', cursor: anyLoading ? 'not-allowed' : 'pointer', boxShadow: '0 4px 16px rgba(200,169,81,0.30)', fontFamily: 'DM Sans, sans-serif', opacity: anyLoading ? 0.7 : 1, marginTop: 18 }}>
                 {loading
-                  ? <div style={{ width: 18, height: 18, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+                  ? <div style={{ width: 18, height: 18, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'var(--text-primary)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                   : <>Sign in <ArrowRight size={15} /></>}
               </button>
             </form>
 
-            <p style={{ textAlign: 'center', fontSize: 13, color: '#78716c', marginTop: 20 }}>
+            <p style={{ textAlign: 'center', fontSize: 13, color: 'var(--text-secondary)', marginTop: 20 }}>
               Don&apos;t have an account?{' '}
-              <Link href="/auth/signup" style={{ color: '#5b52e8', fontWeight: 700, textDecoration: 'none' }}>Sign up free →</Link>
+              <Link href="/auth/signup" style={{ color: 'var(--accent-primary)', fontWeight: 700, textDecoration: 'none' }}>Sign up free →</Link>
             </p>
 
           </div>
@@ -306,3 +304,4 @@ export default function LoginPage() {
     </>
   );
 }
+

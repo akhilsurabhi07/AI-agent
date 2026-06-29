@@ -7,11 +7,13 @@ import { supabase } from "@/lib/supabase";
 import { getScoreColor } from "@/lib/data";
 import OnboardingTour from "@/components/dashboard/OnboardingTour";
 
+import { FilePlus, BarChart, Bot, MessageSquare, FileText, Sparkles, Microscope, Puzzle, Crown, Zap, Globe } from "lucide-react";
+
 const quickActions = [
-  { icon: "✚", label: "New Resume",  desc: "Start from scratch with AI",   href: "/dashboard/resume-builder", bg: "#ede9fe", color: "#5b52e8" },
-  { icon: "📊", label: "ATS Score",  desc: "Check compatibility score",     href: "/dashboard/ats-score",      bg: "#dcfce7", color: "#16a34a" },
-  { icon: "🤖", label: "Job Agent",  desc: "AI finds your best-fit jobs",   href: "/dashboard/agent",          bg: "#fef3c7", color: "#d97706" },
-  { icon: "💬", label: "AI Coach",   desc: "Chat with AI career coach",     href: "/dashboard/ai-assistant",   bg: "#ede9fe", color: "#5b52e8" },
+  { icon: <FilePlus size={20} />, label: "New Resume",  desc: "Start from scratch with AI",   href: "/dashboard/resume-builder", bg: "rgba(200,169,81,0.1)", color: "var(--accent-primary)" },
+  { icon: <BarChart size={20} />, label: "ATS Score",  desc: "Check compatibility score",     href: "/dashboard/ats-score",      bg: "rgba(22,163,74,0.1)", color: "#16a34a" },
+  { icon: <Bot size={20} />, label: "Job Agent",  desc: "AI finds your best-fit jobs",   href: "/dashboard/agent",          bg: "rgba(217,119,6,0.1)", color: "#d97706" },
+  { icon: <MessageSquare size={20} />, label: "AI Coach",   desc: "Chat with AI career coach",     href: "/dashboard/ai-assistant",   bg: "rgba(200,169,81,0.1)", color: "var(--accent-primary)" },
 ];
 
 export default function DashboardPage() {
@@ -69,11 +71,11 @@ export default function DashboardPage() {
 
   const isPremium   = plan === "premium";
   const isPro       = plan === "pro" || isPremium;
-  const planColor   = isPremium ? "#d97706" : isPro ? "#5b52e8" : "#57534e";
-  const planBg      = isPremium ? "rgba(217,119,6,0.08)"  : isPro ? "rgba(91,82,232,0.08)"  : "transparent";
-  const planBorder  = isPremium ? "rgba(217,119,6,0.25)"  : isPro ? "rgba(91,82,232,0.22)"  : "transparent";
+  const planColor   = isPremium ? "#d97706" : isPro ? "var(--accent-primary)" : "var(--text-secondary)";
+  const planBg      = isPremium ? "rgba(217,119,6,0.08)"  : isPro ? "rgba(200,169,81,0.08)"  : "transparent";
+  const planBorder  = isPremium ? "rgba(217,119,6,0.25)"  : isPro ? "rgba(200,169,81,0.22)"  : "transparent";
   const planGrad    = isPremium ? "linear-gradient(135deg,#d97706,#fbbf24)"
-                    : isPro     ? "linear-gradient(135deg,#5b52e8,#a78bfa)"
+                    : isPro     ? "linear-gradient(135deg,var(--accent-primary),var(--accent-muted))"
                     : "";
 
   const avg = resumes.length
@@ -90,19 +92,19 @@ export default function DashboardPage() {
         @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
         @keyframes shimmer { from { background-position:-200% 0; } to { background-position:200% 0; } }
         .fade-up  { animation: fadeUp 0.45s ease forwards; opacity:0; }
-        .shimmer  { background: linear-gradient(90deg,#f0ede8 25%,#e8e4de 50%,#f0ede8 75%); background-size:200% 100%; animation:shimmer 1.4s infinite; border-radius:8px; }
+        .shimmer  { background: linear-gradient(90deg,var(--bg) 25%,var(--card-hover) 50%,var(--bg) 75%); background-size:200% 100%; animation:shimmer 1.4s infinite; border-radius:8px; }
 
-        .stat-card { background:#fff; border:1px solid #e5e1da; border-radius:14px; padding:18px 20px; transition:transform 0.2s,box-shadow 0.2s; min-width: 0; }
-        .stat-card:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.07); }
+        .stat-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; transition:transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1); min-width: 0; }
+        .stat-card:hover { transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.6), 0 0 0 1px var(--accent-dim), 0 4px 20px var(--accent-glow); }
 
-        .qa-card { display:flex; align-items:center; gap:14px; padding:16px 18px; background:#fff; border:1px solid #e5e1da; border-radius:14px; text-decoration:none; transition:border-color 0.18s,transform 0.18s,box-shadow 0.18s; min-width: 0; }
-        .qa-card:hover { border-color:#a5a0f5; transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.07); }
+        .qa-card { display:flex; align-items:center; gap:14px; padding:16px 18px; background:var(--card); border:1px solid var(--border); border-radius:14px; text-decoration:none; transition:transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease; min-width: 0; }
+        .qa-card:hover { border-color:var(--accent-primary); transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.6), 0 4px 20px var(--accent-glow); }
 
-        .res-card { background:#fff; border:1px solid #e5e1da; border-radius:14px; padding:20px; transition:transform 0.2s,box-shadow 0.2s; min-width: 0; }
-        .res-card:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.07); }
+        .res-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; transition:transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1); min-width: 0; }
+        .res-card:hover { transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.6), 0 4px 20px var(--accent-glow); }
 
-        .fix-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 20px; border-radius:10px; background:#5b52e8; color:#fff; font-size:13px; font-weight:600; text-decoration:none; font-family:'DM Sans',sans-serif; white-space:nowrap; flex-shrink:0; transition:background 0.2s,transform 0.2s; }
-        .fix-btn:hover { background:#4f47d0; transform:translateY(-1px); }
+        .fix-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 20px; border-radius:10px; background:var(--accent-primary); color: "var(--text-primary)"; font-size:13px; font-weight:600; text-decoration:none; font-family:'DM Sans',sans-serif; var(--text-primary)-space:nowrap; flex-shrink:0; transition:background 0.2s,transform 0.2s; }
+        .fix-btn:hover { background:var(--accent-secondary); transform:translateY(-1px); }
 
         /* ── Responsive grids ── */
         .stats-grid {
@@ -143,7 +145,7 @@ export default function DashboardPage() {
         }
       `}</style>
 
-      <div style={{ background: "#f0ede8", minHeight: "100vh", fontFamily: "'DM Sans', sans-serif" }}>
+      <div style={{ background: "var(--bg)", minHeight: "100vh", fontFamily: "'DM Sans', sans-serif" }}>
         <DashboardHeader
           title="Dashboard"
           subtitle={`Good ${greeting}, ${userName} 👋`}
@@ -151,7 +153,7 @@ export default function DashboardPage() {
           plan={plan}
         />
 
-        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 20px 32px", display: "flex", flexDirection: "column", gap: 28 }}>
+        <div className="fade-in-up stagger-1" style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 20px 32px", display: "flex", flexDirection: "column", gap: 28 }}>
 
           {/* Plan banner — only shown for Pro / Premium */}
           {isPro && !loading && (
@@ -168,11 +170,11 @@ export default function DashboardPage() {
               animation: "fadeUp 0.4s ease",
             }}>
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(255,255,255,0.20)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>
-                  {isPremium ? "👑" : "⚡"}
+                <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(255,255,255,0.20)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0, color: "var(--text-primary)" }}>
+                  {isPremium ? <Crown size={24} /> : <Zap size={24} />}
                 </div>
                 <div>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: "#fff", margin: "0 0 3px", fontFamily: "Syne, sans-serif" }}>
+                  <p style={{ fontSize: 15, fontWeight: 700, color: "var(--text-primary)", margin: "0 0 3px", fontFamily: "Syne, sans-serif" }}>
                     {isPremium ? "Premium Plan Active" : "Pro Plan Active"}
                   </p>
                   <p style={{ fontSize: 13, color: "rgba(255,255,255,0.80)", margin: 0 }}>
@@ -184,10 +186,10 @@ export default function DashboardPage() {
                 <div style={{ textAlign: "right" }}>
                   <p style={{ fontSize: 11, color: "rgba(255,255,255,0.65)", margin: "0 0 4px" }}>Monthly credits</p>
                   <div style={{ width: 120, height: 6, background: "rgba(255,255,255,0.25)", borderRadius: 99, overflow: "hidden" }}>
-                    <div style={{ height: "100%", borderRadius: 99, background: "#fff", width: `${Math.min(100, (credits.used / (credits.limit || 1)) * 100)}%` }} />
+                    <div style={{ height: "100%", borderRadius: 99, background: "var(--card)", width: `${Math.min(100, (credits.used / (credits.limit || 1)) * 100)}%` }} />
                   </div>
                 </div>
-                <Link href="/dashboard/settings" style={{ padding: "8px 16px", borderRadius: 9, background: "rgba(255,255,255,0.20)", color: "#fff", fontSize: 12, fontWeight: 600, textDecoration: "none", border: "1px solid rgba(255,255,255,0.30)", flexShrink: 0 }}>
+                <Link href="/dashboard/settings" style={{ padding: "8px 16px", borderRadius: 9, background: "rgba(255,255,255,0.20)", color: "var(--text-primary)", fontSize: 12, fontWeight: 600, textDecoration: "none", border: "1px solid rgba(255,255,255,0.30)", flexShrink: 0 }}>
                   Manage Plan
                 </Link>
               </div>
@@ -196,24 +198,24 @@ export default function DashboardPage() {
 
           {/* Highlighted Portfolio Generator Banner */}
           <div style={{
-            background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+            background: 'linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%)',
             borderRadius: 16,
             padding: '24px 28px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 20,
-            color: 'white',
+            color: 'var(--text-primary)',
             boxShadow: '0 10px 25px -5px rgba(79, 70, 229, 0.4)',
             position: 'relative',
             overflow: 'hidden',
             flexWrap: 'wrap',
           }}>
-            <div style={{ position: 'absolute', right: -15, top: -15, fontSize: 100, opacity: 0.12, pointerEvents: 'none' }}>🌐</div>
+            <div style={{ position: 'absolute', right: -15, top: -15, opacity: 0.12, pointerEvents: 'none' }}><Globe size={100} /></div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, zIndex: 1, minWidth: 0, flex: 1 }}>
-              <div style={{ fontSize: 32 }}>✨</div>
+              <div style={{ color: 'var(--text-primary)' }}><Sparkles size={32} /></div>
               <div style={{ minWidth: 0 }}>
-                <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: 18, fontWeight: 800, margin: '0 0 4px', color: 'white' }}>
+                <h3 className="text-shimmer" style={{ fontFamily: 'Syne, sans-serif', fontSize: 18, fontWeight: 800, margin: '0 0 4px' }}>
                   Resume → Web Portfolio Generator
                 </h3>
                 <p style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.85)', margin: 0 }}>
@@ -227,8 +229,8 @@ export default function DashboardPage() {
               style={{
                 padding: '12px 24px',
                 borderRadius: 12,
-                background: 'white',
-                color: '#4f46e5',
+                background: "var(--card)",
+                color: 'var(--accent-primary)',
                 fontSize: 13,
                 fontWeight: 700,
                 border: 'none',
@@ -239,7 +241,7 @@ export default function DashboardPage() {
                 zIndex: 1
               }}
             >
-              Convert Now ⚡
+              <span style={{ display: "flex", alignItems: "center", gap: 6 }}>Convert Now <Zap size={16} /></span>
             </button>
           </div>
 
@@ -248,19 +250,19 @@ export default function DashboardPage() {
             <p style={sectionLabel}>Overview</p>
             <div className="stats-grid">
               {[
-                { label: "Resumes Created", value: loading ? "—" : resumes.length,                             suffix: "total",  color: isPro ? planColor : "#5b52e8", icon: "📄", delay: "0.05s" },
-                { label: "Avg ATS Score",   value: loading ? "—" : (avg || "—"),                              suffix: "/100",   color: getScoreColor(avg), icon: "📊", delay: "0.10s" },
-                { label: "AI Credits Used",  value: loading ? "—" : `${credits.used.toLocaleString()}/${credits.limit.toLocaleString()}`,        suffix: "credits", color: "#d97706", icon: "✨", delay: "0.15s" },
-                { label: "AI Credits Spent", value: loading ? "—" : credits.used.toLocaleString(),                              suffix: "credits", color: "#16a34a", icon: "🔬", delay: "0.20s" },
+                { label: "Resumes Created", value: loading ? "—" : resumes.length,                             suffix: "total",  color: isPro ? planColor : "var(--accent-primary)", icon: <FileText size={20} />, delay: "0.05s" },
+                { label: "Avg ATS Score",   value: loading ? "—" : (avg || "—"),                              suffix: "/100",   color: getScoreColor(avg), icon: <BarChart size={20} />, delay: "0.10s" },
+                { label: "AI Credits Used",  value: loading ? "—" : `${credits.used.toLocaleString()}/${credits.limit.toLocaleString()}`,        suffix: "credits", color: "#d97706", icon: <Sparkles size={20} />, delay: "0.15s" },
+                { label: "AI Credits Spent", value: loading ? "—" : credits.used.toLocaleString(),                              suffix: "credits", color: "#16a34a", icon: <Microscope size={20} />, delay: "0.20s" },
               ].map((s, i) => (
                 <div key={i} className="stat-card fade-up" style={{ animationDelay: s.delay }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: "#a8a29e", textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</span>
-                    <span style={{ fontSize: 20 }}>{s.icon}</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</span>
+                    <span style={{ display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-primary)" }}>{s.icon}</span>
                   </div>
                   <p style={{ fontFamily: "Syne, sans-serif", fontSize: 28, fontWeight: 800, color: s.color, margin: 0, lineHeight: 1 }}>
                     {s.value}
-                    <span style={{ fontSize: 12, fontWeight: 400, color: "#a8a29e", marginLeft: 5, fontFamily: "DM Sans, sans-serif" }}>{s.suffix}</span>
+                    <span style={{ fontSize: 12, fontWeight: 400, color: "var(--text-muted)", marginLeft: 5, fontFamily: "DM Sans, sans-serif" }}>{s.suffix}</span>
                   </p>
                 </div>
               ))}
@@ -278,12 +280,12 @@ export default function DashboardPage() {
                              : undefined;
                 return (
                   <Link key={i} href={a.href} id={tourId} className="qa-card">
-                    <div style={{ width: 42, height: 42, borderRadius: 12, background: a.bg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
+                    <div style={{ width: 42, height: 42, borderRadius: 12, background: a.bg, color: a.color, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                       {a.icon}
                     </div>
                     <div style={{ minWidth: 0 }}>
-                      <p style={{ fontSize: 13, fontWeight: 600, color: "#1c1917", margin: "0 0 2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.label}</p>
-                      <p style={{ fontSize: 11, color: "#a8a29e", margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.desc}</p>
+                      <p style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)", margin: "0 0 2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.label}</p>
+                      <p style={{ fontSize: 11, color: "var(--text-muted)", margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.desc}</p>
                     </div>
                   </Link>
                 );
@@ -295,7 +297,7 @@ export default function DashboardPage() {
           <section>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
               <p style={{ ...sectionLabel, marginBottom: 0 }}>My Resumes</p>
-              <Link href="/dashboard/resumes" style={{ fontSize: 12, fontWeight: 600, color: "#5b52e8", textDecoration: "none", display: "flex", alignItems: "center", gap: 4 }}>
+              <Link href="/dashboard/resumes" style={{ fontSize: 12, fontWeight: 600, color: "var(--accent-primary)", textDecoration: "none", display: "flex", alignItems: "center", gap: 4 }}>
                 View all <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
               </Link>
             </div>
@@ -305,12 +307,12 @@ export default function DashboardPage() {
                 {[0,1,2].map(i => <div key={i} className="shimmer" style={{ height: 120 }} />)}
               </div>
             ) : resumes.length === 0 ? (
-              <div style={{ background: "#fff", border: "2px dashed #cdc8c0", borderRadius: 14, padding: "40px 24px", textAlign: "center" }}>
-                <p style={{ fontSize: 32, margin: "0 0 12px" }}>📄</p>
-                <p style={{ fontSize: 15, fontWeight: 600, color: "#1c1917", margin: "0 0 6px", fontFamily: "Syne, sans-serif" }}>No resumes yet</p>
-                <p style={{ fontSize: 13, color: "#a8a29e", margin: "0 0 20px" }}>Create your first resume to get started</p>
-                <Link href="/dashboard/resume-builder" style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 20px", borderRadius: 10, background: "#5b52e8", color: "white", fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
-                  ✚ Create Resume
+              <div style={{ background: "var(--card)", border: "2px dashed var(--border)", borderRadius: 14, padding: "40px 24px", textAlign: "center" }}>
+                <p style={{ margin: "0 0 12px", display: "flex", justifyContent: "center", color: "var(--text-muted)" }}><FileText size={32} /></p>
+                <p style={{ fontSize: 15, fontWeight: 600, color: "var(--text-primary)", margin: "0 0 6px", fontFamily: "Syne, sans-serif" }}>No resumes yet</p>
+                <p style={{ fontSize: 13, color: "var(--text-muted)", margin: "0 0 20px" }}>Create your first resume to get started</p>
+                <Link href="/dashboard/resume-builder" style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 20px", borderRadius: 10, background: "var(--accent-primary)", color: "var(--text-primary)", fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: 6 }}><FilePlus size={16} /> Create Resume</span>
                 </Link>
               </div>
             ) : (
@@ -322,8 +324,8 @@ export default function DashboardPage() {
                     <div key={r.id} className="res-card">
                       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 14 }}>
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <p style={{ fontSize: 14, fontWeight: 700, color: "#1c1917", fontFamily: "Syne, sans-serif", margin: "0 0 4px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.title}</p>
-                          <p style={{ fontSize: 11, color: "#a8a29e", margin: 0 }}>
+                          <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)", fontFamily: "Syne, sans-serif", margin: "0 0 4px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.title}</p>
+                          <p style={{ fontSize: 11, color: "var(--text-muted)", margin: 0 }}>
                             {new Date(r.updated_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                           </p>
                         </div>
@@ -334,8 +336,8 @@ export default function DashboardPage() {
                         )}
                       </div>
                       <div style={{ display: "flex", gap: 8 }}>
-                        <Link href={`/dashboard/resume-builder?id=${r.id}`} style={{ flex: 1, textAlign: "center", padding: "8px", borderRadius: 9, background: "#5b52e8", color: "white", fontSize: 12, fontWeight: 600, textDecoration: "none" }}>Edit</Link>
-                        <Link href="/dashboard/ats-score" style={{ flex: 1, textAlign: "center", padding: "8px", borderRadius: 9, background: "#efece7", color: "#57534e", fontSize: 12, fontWeight: 600, textDecoration: "none", border: "1px solid #e0dbd3" }}>Check ATS</Link>
+                        <Link href={`/dashboard/resume-builder?id=${r.id}`} style={{ flex: 1, textAlign: "center", padding: "8px", borderRadius: 9, background: "var(--accent-primary)", color: "var(--text-primary)", fontSize: 12, fontWeight: 600, textDecoration: "none" }}>Edit</Link>
+                        <Link href="/dashboard/ats-score" style={{ flex: 1, textAlign: "center", padding: "8px", borderRadius: 9, background: "var(--bg)", color: "var(--text-secondary)", fontSize: 12, fontWeight: 600, textDecoration: "none", border: "1px solid var(--border-subtle)" }}>Check ATS</Link>
                       </div>
                     </div>
                   );
@@ -345,15 +347,15 @@ export default function DashboardPage() {
           </section>
 
           {/* Tip */}
-          <div style={{ padding: "20px 24px", background: "#fff", border: "1px solid #e5e1da", borderRadius: 14 }}>
+          <div style={{ padding: "20px 24px", background: "var(--card)", border: "1px solid var(--border)", borderRadius: 14 }}>
             <div className="tip-row">
               <div style={{ display: "flex", alignItems: "center", gap: 16, minWidth: 0, flex: 1 }}>
-                <div style={{ width: 44, height: 44, borderRadius: 13, background: "#ede9fe", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>🧩</div>
+                <div style={{ width: 44, height: 44, borderRadius: 13, background: "rgba(200,169,81,0.1)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: "var(--accent-primary)" }}><Puzzle size={22} /></div>
                 <div style={{ minWidth: 0 }}>
-                  <p style={{ fontSize: 14, fontWeight: 700, color: "#1c1917", margin: "0 0 4px" }}>
-                    💡 Pro Tip: Import your LinkedIn or Naukri profile in one click
+                  <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)", margin: "0 0 4px", display: "flex", alignItems: "center", gap: 6 }}>
+                    <Sparkles size={14} color="#d97706" /> Pro Tip: Import your LinkedIn or Naukri profile in one click
                   </p>
-                  <p style={{ fontSize: 13, color: "#78716c", margin: 0 }}>
+                  <p style={{ fontSize: 13, color: "var(--text-secondary)", margin: 0 }}>
                     Install the Chrome Extension and scan any job platform instantly.
                   </p>
                 </div>
@@ -402,14 +404,14 @@ export default function DashboardPage() {
               transition={{ type: 'spring', duration: 0.45 }}
               style={{
                 position: 'relative',
-                background: 'white',
+                background: "var(--card)",
                 borderRadius: 24,
                 padding: '36px',
                 maxWidth: '480px',
                 width: '100%',
                 boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
                 zIndex: 1010,
-                border: '1px solid #e2e8f0',
+                border: '1px solid var(--border-subtle)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '24px',
@@ -426,22 +428,22 @@ export default function DashboardPage() {
                   justifyContent: 'center',
                   fontSize: 28,
                   marginBottom: 16,
-                  color: '#4f46e5',
+                  color: 'var(--accent-primary)',
                 }}>
-                  ✨
+                  <Sparkles size={28} />
                 </div>
                 <h3 style={{
                   fontFamily: 'Syne, sans-serif',
                   fontSize: 22,
                   fontWeight: 800,
-                  color: '#0f172a',
+                  color: 'var(--text-primary)',
                   margin: '0 0 8px',
                 }}>
                   1-Click Portfolio Generator
                 </h3>
                 <p style={{
                   fontSize: 14,
-                  color: '#64748b',
+                  color: 'var(--text-muted)',
                   lineHeight: 1.6,
                   margin: 0,
                 }}>
@@ -451,7 +453,7 @@ export default function DashboardPage() {
 
               {resumes.length > 0 ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <label style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <label style={{ fontSize: 12, fontWeight: 700, color: 'var(--border)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Select Resume to Convert
                   </label>
                   <select
@@ -460,11 +462,11 @@ export default function DashboardPage() {
                     style={{
                       width: '100%',
                       padding: '12px 14px',
-                      border: '1px solid #e2e8f0',
+                      border: '1px solid var(--border-subtle)',
                       borderRadius: 10,
-                      background: '#f8fafc',
+                      background: 'var(--card)',
                       fontSize: 14,
-                      color: '#1e293b',
+                      color: 'var(--text-primary)',
                       outline: 'none',
                       fontWeight: 600,
                       cursor: 'pointer',
@@ -479,13 +481,13 @@ export default function DashboardPage() {
                 </div>
               ) : (
                 <div style={{
-                  background: '#f8fafc',
-                  border: '2px dashed #e2e8f0',
+                  background: 'var(--card)',
+                  border: '2px dashed var(--border-subtle)',
                   borderRadius: 12,
                   padding: '20px',
                   textAlign: 'center',
                   fontSize: 13,
-                  color: '#64748b',
+                  color: 'var(--text-muted)',
                 }}>
                   You don't have any resumes saved yet. Click below to upload a resume file and generate your portfolio!
                 </div>
@@ -503,8 +505,8 @@ export default function DashboardPage() {
                       width: '100%',
                       padding: '14px',
                       borderRadius: 12,
-                      background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
-                      color: 'white',
+                      background: 'linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%)',
+                      color: 'var(--text-primary)',
                       fontWeight: 700,
                       fontSize: 14,
                       textAlign: 'center',
@@ -512,7 +514,7 @@ export default function DashboardPage() {
                       boxShadow: '0 4px 14px rgba(79, 70, 229, 0.3)',
                     }}
                   >
-                    Generate Portfolio Now ⚡
+                    <span style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>Generate Portfolio Now <Zap size={16} /></span>
                   </Link>
                 ) : (
                   <Link
@@ -525,15 +527,15 @@ export default function DashboardPage() {
                       width: '100%',
                       padding: '14px',
                       borderRadius: 12,
-                      background: '#4f46e5',
-                      color: 'white',
+                      background: 'var(--accent-primary)',
+                      color: 'var(--text-primary)',
                       fontWeight: 700,
                       fontSize: 14,
                       textAlign: 'center',
                       textDecoration: 'none',
                     }}
                   >
-                    Upload Resume & Generate 🚀
+                    <span style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>Upload Resume & Generate <Sparkles size={16} /></span>
                   </Link>
                 )}
                 
@@ -546,11 +548,11 @@ export default function DashboardPage() {
                     width: '100%',
                     padding: '12px',
                     borderRadius: 12,
-                    background: 'white',
-                    color: '#64748b',
+                    background: "var(--card)",
+                    color: 'var(--text-muted)',
                     fontWeight: 600,
                     fontSize: 13,
-                    border: '1px solid #e2e8f0',
+                    border: '1px solid var(--border-subtle)',
                     cursor: 'pointer',
                   }}
                 >
@@ -567,7 +569,8 @@ export default function DashboardPage() {
 }
 
 const sectionLabel: React.CSSProperties = {
-  fontSize: 12, fontWeight: 700, color: "#a8a29e",
+  fontSize: 12, fontWeight: 700, color: "var(--text-muted)",
   textTransform: "uppercase", letterSpacing: "0.10em",
   fontFamily: "'DM Sans', sans-serif", margin: "0 0 16px",
 };
+

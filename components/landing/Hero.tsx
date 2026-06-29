@@ -1,451 +1,316 @@
 'use client';
 import Link from 'next/link';
+import { useRef, useEffect, useState, MouseEvent } from 'react';
+import { motion, useScroll, useTransform, useSpring, useMotionValue, useAnimationFrame } from 'framer-motion';
+
+/* ── 3D tilt hook ────────────────────────────────────────────────── */
+function use3DTilt(strength = 15) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [strength, -strength]), { stiffness: 200, damping: 30 });
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-strength, strength]), { stiffness: 200, damping: 30 });
+
+  const onMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+  const onMouseLeave = () => { x.set(0); y.set(0); };
+  return { rotateX, rotateY, onMouseMove, onMouseLeave };
+}
+
+/* ── Floating particle ───────────────────────────────────────────── */
+function FloatingOrb({ size, x, y, color, delay }: { size: number; x: string; y: string; color: string; delay: number }) {
+  return (
+    <motion.div
+      style={{ position: 'absolute', left: x, top: y, width: size, height: size, borderRadius: '50%', background: color, filter: `blur(${size * 0.6}px)`, pointerEvents: 'none' }}
+      animate={{ y: [0, -30, 0], scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }}
+      transition={{ duration: 6 + delay, repeat: Infinity, ease: 'easeInOut', delay }}
+    />
+  );
+}
+
+/* ── Scroll-reveal wrapper ───────────────────────────────────────── */
+export function ScrollReveal3D({ children, delay = 0, fromY = 60, fromZ = -60 }: { children: React.ReactNode; delay?: number; fromY?: number; fromZ?: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: fromY, rotateX: 12, z: fromZ, filter: 'blur(8px)' }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, z: 0, filter: 'blur(0px)' }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
+      style={{ transformStyle: 'preserve-3d' }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const tilt = use3DTilt(10);
+
+  /* Parallax layers */
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, -180]);
+  const badgeY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const subY = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  const previewY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const bgGridY = useTransform(scrollYProgress, [0, 1], [0, 200]);
+  const orbY = useTransform(scrollYProgress, [0, 1], [0, -300]);
+
+  /* Smooth spring for preview parallax */
+  const springPreviewY = useSpring(previewY, { stiffness: 60, damping: 20 });
+
   return (
     <>
       <style>{`
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(30px); }
-          to { opacity: 1; transform: translateY(0); }
+        @keyframes gradientShift {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
         }
-        @keyframes floatCard {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-8px); }
+        @keyframes spin3d {
+          from { transform: rotateY(0deg) rotateX(5deg); }
+          to   { transform: rotateY(360deg) rotateX(5deg); }
         }
         @keyframes barPulse {
-          0%, 100% { opacity: 0.6; }
+          0%, 100% { opacity: 0.5; }
           50% { opacity: 1; }
         }
-        .anim-1 { animation: fadeUp 0.35s ease forwards; opacity: 0; }
-        .anim-2 { animation: fadeUp 0.35s ease forwards; animation-delay: 0.07s; opacity: 0; }
-        .anim-3 { animation: fadeUp 0.35s ease forwards; animation-delay: 0.13s; opacity: 0; }
-        .anim-4 { animation: fadeUp 0.35s ease forwards; animation-delay: 0.18s; opacity: 0; }
-        .anim-5 { animation: fadeUp 0.35s ease forwards; animation-delay: 0.22s; opacity: 0; }
-        .anim-6 { animation: fadeUp 0.35s ease forwards; animation-delay: 0.26s; opacity: 0; }
 
         .hero-btn-primary {
-          display: inline-flex;
-          align-items: center;
-          gap: 9px;
-          padding: 16px 34px;
-          border-radius: 14px;
-          background: #5b52e8;
-          color: white;
-          font-size: 16px;
-          font-weight: 600;
-          text-decoration: none;
-          font-family: 'DM Sans', sans-serif;
-          box-shadow: 0 4px 20px rgba(91,82,232,0.38);
-          transition: all 0.25s ease;
-          border: 2px solid #5b52e8;
+          display: inline-flex; align-items: center; gap: 10px;
+          padding: 18px 44px; border-radius: 100px;
+          background: linear-gradient(135deg, #c8a951 0%, #f0dc9a 50%, #c8a951 100%);
+          background-size: 200% 200%;
+          color: #08090a; font-size: 16px; font-weight: 700;
+          text-decoration: none; font-family: 'DM Sans', sans-serif;
+          letter-spacing: 0.01em;
+          box-shadow: 0 0 50px rgba(200,169,81,0.45), 0 4px 24px rgba(0,0,0,0.5);
+          transition: all 0.3s ease;
+          animation: gradientShift 3s ease infinite;
         }
         .hero-btn-primary:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 10px 32px rgba(91,82,232,0.48);
-          background: #4f47d0;
-          border-color: #4f47d0;
+          transform: translateY(-4px) scale(1.03);
+          box-shadow: 0 0 80px rgba(200,169,81,0.65), 0 8px 40px rgba(0,0,0,0.6);
+          filter: brightness(1.1);
         }
-
         .hero-btn-secondary {
-          display: inline-flex;
-          align-items: center;
-          gap: 9px;
-          padding: 16px 34px;
-          border-radius: 14px;
-          background: #faf7f4;
-          color: #1c1917;
-          font-size: 16px;
-          font-weight: 600;
-          text-decoration: none;
+          display: inline-flex; align-items: center; gap: 10px;
+          padding: 18px 44px; border-radius: 100px;
+          background: rgba(255,255,255,0.04); color: #f5f5f5;
+          font-size: 16px; font-weight: 600; text-decoration: none;
           font-family: 'DM Sans', sans-serif;
-          border: 2px solid #cdc8c0;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-          transition: all 0.25s ease;
+          border: 1px solid rgba(255,255,255,0.12);
+          backdrop-filter: blur(10px); transition: all 0.3s ease;
         }
         .hero-btn-secondary:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-          border-color: #a8a29e;
-          background: #f5f1ec;
+          transform: translateY(-4px);
+          border-color: rgba(255,255,255,0.25);
+          background: rgba(255,255,255,0.08);
         }
-
         .proof-pill {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          padding: 9px 20px;
-          border-radius: 99px;
-          background: #faf7f4;
-          border: 1px solid #cdc8c0;
-          color: #57534e;
-          font-size: 14px;
-          font-weight: 500;
-          font-family: 'DM Sans', sans-serif;
-          box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-          transition: all 0.2s;
+          display: inline-flex; align-items: center; gap: 8px;
+          padding: 9px 18px; border-radius: 99px;
+          background: rgba(255,255,255,0.03);
+          border: 1px solid rgba(255,255,255,0.08);
+          color: #666; font-size: 13px; font-weight: 500;
+          font-family: 'DM Sans', sans-serif; transition: all 0.2s;
         }
-        .proof-pill:hover {
-          border-color: #a8a29e;
-          box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-        }
-
-        .preview-float {
-          animation: floatCard 3s ease-in-out infinite;
-        }
-
+        .proof-pill:hover { border-color: rgba(200,169,81,0.25); color: #aaa; }
         .bar-anim-1 { animation: barPulse 1.5s ease-in-out infinite; }
         .bar-anim-2 { animation: barPulse 1.7s ease-in-out infinite; }
         .bar-anim-3 { animation: barPulse 1.3s ease-in-out infinite; }
         .bar-anim-4 { animation: barPulse 1.9s ease-in-out infinite; }
         .bar-anim-5 { animation: barPulse 1.6s ease-in-out infinite; }
 
-        /* ── Responsive Hero ── */
-        .hero-cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 40px; }
-        .hero-proof-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 68px; }
-        .hero-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
-        .hero-preview { max-width: 820px; margin: 0 auto; }
-
+        .hero-cta-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 48px; }
+        .hero-proof-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 80px; }
+        .hero-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
         @media (max-width: 768px) {
-          .hero-btn-primary, .hero-btn-secondary {
-            width: 100%; justify-content: center; padding: 15px 24px; font-size: 15px;
-          }
+          .hero-btn-primary, .hero-btn-secondary { width: 100%; justify-content: center; padding: 16px 24px; font-size: 15px; }
           .hero-cta-row { flex-direction: column; align-items: stretch; gap: 10px; }
-          .hero-proof-row { gap: 8px; }
-          .proof-pill { font-size: 12px !important; padding: 7px 12px !important; }
-          .hero-stats-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
-          .preview-float { animation: none; } /* save battery on mobile */
+          .hero-stats-grid { grid-template-columns: 1fr !important; }
         }
-        @media (max-width: 480px) {
-          .hero-preview { display: none; } /* hide complex preview on tiny screens */
-        }
+        @media (max-width: 480px) { .hero-preview-wrap { display: none; } }
       `}</style>
 
       <section
-        style={{
-          minHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: '#efece7',
-          paddingTop: 108,
-          paddingBottom: 80,
-          paddingLeft: 24,
-          paddingRight: 24,
-          position: 'relative',
-          overflow: 'hidden',
-        }}
+        ref={sectionRef}
+        style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#08090a', paddingTop: 120, paddingBottom: 80, paddingLeft: 24, paddingRight: 24, position: 'relative', overflow: 'hidden', perspective: '1200px' }}
       >
-        {/* Dot grid */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage: 'radial-gradient(circle, #cdc8c0 1.1px, transparent 1.1px)',
-            backgroundSize: '28px 28px',
-            opacity: 0.55,
-            pointerEvents: 'none',
-          }}
-        />
-        {/* Top glow */}
-        <div
-          style={{
-            position: 'absolute',
-            top: -120,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: 900,
-            height: 600,
-            borderRadius: '50%',
-            background: 'radial-gradient(ellipse, rgba(91,82,232,0.11) 0%, transparent 65%)',
-            pointerEvents: 'none',
-          }}
-        />
-        {/* Bottom right glow */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: -100,
-            right: -80,
-            width: 500,
-            height: 500,
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(22,163,74,0.07) 0%, transparent 65%)',
-            pointerEvents: 'none',
-          }}
-        />
+        {/* 3D Perspective grid floor */}
+        <motion.div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', y: bgGridY }}>
+          <div style={{
+            position: 'absolute', bottom: -200, left: '50%', transform: 'translateX(-50%) rotateX(75deg)',
+            width: 1400, height: 1400,
+            backgroundImage: 'linear-gradient(rgba(200,169,81,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(200,169,81,0.07) 1px, transparent 1px)',
+            backgroundSize: '60px 60px',
+            maskImage: 'radial-gradient(ellipse 70% 60% at 50% 80%, black 0%, transparent 100%)',
+          }} />
+        </motion.div>
 
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 1,
-            maxWidth: 880,
-            width: '100%',
-            margin: '0 auto',
-            textAlign: 'center',
-          }}
-        >
-          {/* No badge — removed tagline */}
+        {/* Floating ambient orbs */}
+        <motion.div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', y: orbY }}>
+          <FloatingOrb size={300} x="10%" y="20%" color="rgba(200,169,81,0.12)" delay={0} />
+          <FloatingOrb size={200} x="75%" y="15%" color="rgba(167,139,250,0.08)" delay={2} />
+          <FloatingOrb size={150} x="60%" y="65%" color="rgba(200,169,81,0.07)" delay={1} />
+          <FloatingOrb size={100} x="20%" y="70%" color="rgba(56,189,248,0.06)" delay={3} />
+        </motion.div>
+
+        {/* Top vignette radial */}
+        <div style={{ position: 'absolute', top: -300, left: '50%', transform: 'translateX(-50%)', width: 1200, height: 800, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(200,169,81,0.14) 0%, transparent 65%)', pointerEvents: 'none' }} />
+
+        <div style={{ position: 'relative', zIndex: 1, maxWidth: 960, width: '100%', margin: '0 auto', textAlign: 'center' }}>
+
+          {/* Badge */}
+          <motion.div style={{ y: badgeY }}>
+            <motion.div
+              initial={{ opacity: 0, y: 30, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 20px', borderRadius: 99, background: 'rgba(200,169,81,0.08)', border: '1px solid rgba(200,169,81,0.25)', marginBottom: 44 }}
+            >
+              <motion.span animate={{ rotate: [0, 20, -10, 20, 0] }} transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#c8a951"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z" /></svg>
+              </motion.span>
+              <span style={{ fontSize: 12, fontWeight: 600, color: '#c8a951', fontFamily: 'DM Sans, sans-serif', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                Powered by Groq AI — llama-3.3-70b
+              </span>
+            </motion.div>
+          </motion.div>
 
           {/* Headline */}
-          <div className="anim-1">
-            <h1
-              style={{
-                fontFamily: 'Syne, sans-serif',
-                fontSize: 'clamp(38px, 6.5vw, 68px)',
-                fontWeight: 800,
-                lineHeight: 1.06,
-                color: '#1c1917',
-                marginBottom: 24,
-                letterSpacing: '-0.03em',
-              }}
+          <motion.div style={{ y: headlineY }}>
+            <motion.h1
+              initial={{ opacity: 0, x: -60 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+              style={{ fontFamily: 'Syne, sans-serif', fontSize: 'clamp(36px, 8.5vw, 96px)', fontWeight: 800, lineHeight: 1.0, color: '#f5f5f5', marginBottom: 28, letterSpacing: '-0.04em' }}
             >
-              India's Next-Gen{' '}
-              <span
-                style={{
-                  background: 'linear-gradient(135deg, #5b52e8 0%, #7b74f0 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                AI Career Hub
+              Build
+              <br />
+              <span style={{ background: 'linear-gradient(135deg, #c8a951 0%, #f0dc9a 50%, #c8a951 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+                ATS-Optimized
               </span>
               <br />
-              & ATS Resume Builder
-            </h1>
-          </div>
+              Resumes in Seconds
+            </motion.h1>
+          </motion.div>
 
           {/* Sub */}
-          <div className="anim-2">
-            <p
-              style={{
-                fontSize: 18,
-                color: '#57534e',
-                lineHeight: 1.7,
-                maxWidth: 720,
-                margin: '0 auto 28px',
-                fontFamily: 'DM Sans, sans-serif',
-              }}
+          <motion.div style={{ y: subY }}>
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              style={{ fontSize: 'clamp(15px, 4vw, 19px)', color: '#555', lineHeight: 1.7, maxWidth: 520, margin: '0 auto 52px', fontFamily: 'DM Sans, sans-serif' }}
             >
-              Bypass long queues, check your <strong>ATS ranking score</strong>, and get verified recruiter contacts in one place. Discover <strong>unlimited job opportunities daily</strong> at a fraction of the cost. India's top professionals choose ReshireAI over traditional portals.
-            </p>
-            {/* Feature pills */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginBottom: 44 }}>
-              {[
-                { icon: '🚀', label: 'ATS Resume Builder' },
-                { icon: '📊', label: 'ATS Ranking Checker' },
-                { icon: '🧩', label: 'Chrome Agent Job Finder' },
-                { icon: '👥', label: 'Recruiter Career Hub' },
-                { icon: '💼', label: 'Unlimited Daily Jobs' },
-              ].map((f, i) => (
-                <span key={i} style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 6,
-                  padding: '7px 16px', borderRadius: 99,
-                  background: '#faf7f4', border: '1px solid #cdc8c0',
-                  fontSize: 13, fontWeight: 600, color: '#1c1917',
-                  fontFamily: 'DM Sans, sans-serif',
-                  boxShadow: '0 1px 4px rgba(0,0,0,0.05)',
-                }}>
-                  {f.icon} {f.label}
-                </span>
-              ))}
-            </div>
-          </div>
+              Your AI career assistant that crafts resumes tailored to every job description — getting you past the bots and into interviews.
+            </motion.p>
+          </motion.div>
 
           {/* CTAs */}
-          <div className="anim-3">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          >
             <div className="hero-cta-row">
               <Link href="/auth/signup" className="hero-btn-primary">
-                Get Started Free ⚡
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
+                Start Free — No credit card
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#08090a" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
               </Link>
-              <Link href="#features" className="hero-btn-secondary">
-                See all features
-              </Link>
+              <Link href="#features" className="hero-btn-secondary">See how it works</Link>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Social proof */}
-          <div className="anim-4">
+          {/* Proof pills */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
             <div className="hero-proof-row">
               {[
-                { icon: '👑', text: "India's #1 Next-Gen Career Builder", color: '#d4a017' },
-                { icon: '⚡', text: 'Better than LinkedIn Premium for job seekers', color: '#5b52e8' },
-                { icon: '✓', text: 'Get Unlimited Opportunities at Small Cost', color: '#16a34a' },
+                { icon: '✓', text: 'Free to start — no card needed', color: '#22c55e' },
+                { icon: '⚡', text: 'Powered by Groq AI (llama-3.3-70b)', color: '#c8a951' },
+                { icon: '✓', text: 'ATS-optimized in minutes', color: '#22c55e' },
               ].map((p, i) => (
                 <div key={i} className="proof-pill">
-                  <span style={{ color: p.color, fontWeight: 700, fontSize: 14 }}>{p.icon}</span>
+                  <span style={{ color: p.color, fontWeight: 700 }}>{p.icon}</span>
                   {p.text}
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          {/* Dashboard preview */}
-          <div className="anim-6">
-            <div className="preview-float hero-preview"
+          {/* 3D Dashboard preview */}
+          <motion.div
+            className="hero-preview-wrap"
+            initial={{ opacity: 0, y: 80, rotateX: 25, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, rotateX: 8, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            style={{ y: springPreviewY, transformStyle: 'preserve-3d', perspective: 1000 }}
+          >
+            <motion.div
+              {...tilt}
               style={{
-                background: '#faf7f4', border: '1px solid #cdc8c0', borderRadius: 22,
-                overflow: 'hidden', boxShadow: '0 24px 70px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.07)',
+                rotateX: tilt.rotateX,
+                rotateY: tilt.rotateY,
+                transformStyle: 'preserve-3d',
+                cursor: 'default',
               }}
             >
-              {/* Browser chrome */}
-              <div
-                style={{
-                  background: '#e8e4de',
-                  borderBottom: '1px solid #cdc8c0',
-                  padding: '12px 18px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 12,
-                }}
-              >
-                <div style={{ display: 'flex', gap: 6 }}>
-                  {['#ff5f57', '#febc2e', '#28c840'].map(c => (
-                    <div key={c} style={{ width: 12, height: 12, borderRadius: '50%', background: c }} />
-                  ))}
-                </div>
-                <div
-                  style={{
-                    flex: 1,
-                    background: '#faf7f4',
-                    border: '1px solid #cdc8c0',
-                    borderRadius: 8,
-                    padding: '7px 14px',
-                    textAlign: 'center',
-                    fontSize: 12,
-                    color: '#a8a29e',
-                    fontFamily: 'DM Sans, sans-serif',
-                    fontWeight: 500,
-                  }}
-                >
-                  reshire.in/dashboard
-                </div>
-              </div>
+              {/* Glow behind the card */}
+              <div style={{ position: 'absolute', inset: -40, borderRadius: 40, background: 'radial-gradient(ellipse, rgba(200,169,81,0.12) 0%, transparent 65%)', pointerEvents: 'none', filter: 'blur(30px)' }} />
 
-              {/* Preview body */}
-              <div style={{ padding: 24 }}>
-                {/* Stats */}
-                <div className="hero-stats-grid">
-                  {[
-                    { label: 'ATS Score', value: '87', unit: '/100', color: '#16a34a' },
-                    { label: 'Resumes', value: '3', unit: 'created', color: '#5b52e8' },
-                    { label: 'Match Rate', value: '94', unit: '%', color: '#b45309' },
-                  ].map((s, i) => (
-                    <div
-                      key={i}
-                      style={{
-                        background: '#efece7',
-                        border: '1px solid #cdc8c0',
-                        borderRadius: 14,
-                        padding: '16px 18px',
-                      }}
-                    >
-                      <p
-                        style={{
-                          fontSize: 11,
-                          fontWeight: 600,
-                          color: '#a8a29e',
-                          marginBottom: 8,
-                          fontFamily: 'DM Sans, sans-serif',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.07em',
-                        }}
-                      >
-                        {s.label}
-                      </p>
-                      <p
-                        style={{
-                          fontSize: 28,
-                          fontWeight: 700,
-                          color: s.color,
-                          fontFamily: 'Syne, sans-serif',
-                          lineHeight: 1,
-                        }}
-                      >
-                        {s.value}
-                        <span
-                          style={{
-                            fontSize: 13,
-                            color: '#a8a29e',
-                            fontWeight: 400,
-                            marginLeft: 4,
-                          }}
-                        >
-                          {s.unit}
-                        </span>
-                      </p>
-                    </div>
-                  ))}
+              <div style={{ background: '#0f1011', border: '1px solid #222426', borderRadius: 24, overflow: 'hidden', boxShadow: '0 0 0 1px #1a1b1d, 0 60px 120px rgba(0,0,0,0.9), 0 0 80px rgba(200,169,81,0.08)', position: 'relative' }}>
+                {/* Thin gold top bar */}
+                <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, #c8a951, transparent)', opacity: 0.5 }} />
+
+                {/* Browser chrome */}
+                <div style={{ background: '#0a0b0c', borderBottom: '1px solid #1a1b1d', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <div style={{ display: 'flex', gap: 7 }}>
+                    {['#ff5f57','#febc2e','#28c840'].map(c => <div key={c} style={{ width: 12, height: 12, borderRadius: '50%', background: c }} />)}
+                  </div>
+                  <div style={{ flex: 1, background: '#111', border: '1px solid #222', borderRadius: 8, padding: '7px 14px', textAlign: 'center', fontSize: 12, color: '#444', fontFamily: 'DM Sans, sans-serif' }}>
+                    app.resumeai.in/dashboard
+                  </div>
                 </div>
 
-                {/* Chart */}
-                <div
-                  style={{
-                    background: '#efece7',
-                    border: '1px solid #cdc8c0',
-                    borderRadius: 16,
-                    padding: '22px 28px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: 14,
-                  }}
-                >
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-end',
-                      gap: 10,
-                      width: '100%',
-                      justifyContent: 'center',
-                      height: 70,
-                    }}
-                  >
+                <div style={{ padding: 28 }}>
+                  <div className="hero-stats-grid">
                     {[
-                      { h: 48, active: false, cls: 'bar-anim-1' },
-                      { h: 36, active: false, cls: 'bar-anim-2' },
-                      { h: 62, active: true, cls: 'bar-anim-3' },
-                      { h: 44, active: false, cls: 'bar-anim-4' },
-                      { h: 52, active: false, cls: 'bar-anim-5' },
-                    ].map((b, i) => (
-                      <div
+                      { label: 'ATS Score', value: '87', unit: '/100', color: '#22c55e' },
+                      { label: 'Resumes', value: '3', unit: 'created', color: '#c8a951' },
+                      { label: 'Match Rate', value: '94', unit: '%', color: '#e8c96e' },
+                    ].map((s, i) => (
+                      <motion.div
                         key={i}
-                        className={b.cls}
-                        style={{
-                          flex: 1,
-                          maxWidth: 52,
-                          height: b.h,
-                          borderRadius: '6px 6px 0 0',
-                          background: b.active
-                            ? 'linear-gradient(180deg, #7b74f0, #5b52e8)'
-                            : '#dedad3',
-                          border: `1px solid ${b.active ? '#c4c0f8' : '#cdc8c0'}`,
-                          boxShadow: b.active
-                            ? '0 4px 16px rgba(91,82,232,0.28)'
-                            : 'none',
-                          transition: 'all 0.3s',
-                        }}
-                      />
+                        style={{ background: '#0a0b0c', border: '1px solid #1a1b1d', borderRadius: 16, padding: '18px 20px', translateZ: 20 }}
+                        whileHover={{ scale: 1.04 }}
+                      >
+                        <p style={{ fontSize: 10, fontWeight: 700, color: '#444', marginBottom: 10, fontFamily: 'DM Sans, sans-serif', textTransform: 'uppercase', letterSpacing: '0.10em' }}>{s.label}</p>
+                        <p style={{ fontSize: 30, fontWeight: 800, color: s.color, fontFamily: 'Syne, sans-serif', lineHeight: 1, textShadow: `0 0 24px ${s.color}55` }}>
+                          {s.value}<span style={{ fontSize: 13, color: '#444', fontWeight: 400, marginLeft: 4 }}>{s.unit}</span>
+                        </p>
+                      </motion.div>
                     ))}
                   </div>
-                  <p
-                    style={{
-                      fontSize: 12,
-                      color: '#a8a29e',
-                      fontFamily: 'DM Sans, sans-serif',
-                      fontWeight: 500,
-                    }}
-                  >
-                    ATS Score History
-                  </p>
+
+                  <div style={{ background: '#0a0b0c', border: '1px solid #1a1b1d', borderRadius: 18, padding: '24px 28px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+                    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, width: '100%', justifyContent: 'center', height: 70 }}>
+                      {[{ h: 48, active: false, cls: 'bar-anim-1' },{ h: 36, active: false, cls: 'bar-anim-2' },{ h: 62, active: true, cls: 'bar-anim-3' },{ h: 44, active: false, cls: 'bar-anim-4' },{ h: 52, active: false, cls: 'bar-anim-5' }].map((b, i) => (
+                        <div key={i} className={b.cls} style={{ flex: 1, maxWidth: 52, height: b.h, borderRadius: '6px 6px 0 0', background: b.active ? 'linear-gradient(180deg, #f0dc9a, #c8a951)' : '#1a1b1d', border: `1px solid ${b.active ? 'rgba(200,169,81,0.4)' : '#222'}`, boxShadow: b.active ? '0 0 16px rgba(200,169,81,0.3)' : 'none', transition: 'all 0.3s' }} />
+                      ))}
+                    </div>
+                    <p style={{ fontSize: 12, color: '#444', fontFamily: 'DM Sans, sans-serif' }}>ATS Score History</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
     </>

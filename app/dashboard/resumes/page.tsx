@@ -74,18 +74,18 @@ export default function ResumesPage() {
       <style>{`
         .search-input {
           width: 100%; padding: 11px 16px 11px 42px; border-radius: 12px;
-          border: 1px solid #cdc8c0; background: #faf7f4; color: #1c1917;
+          border: 1px solid var(--border); background: var(--card); color: var(--text-primary);
           font-size: 14px; outline: none; font-family: 'DM Sans', sans-serif;
           transition: all 0.2s; box-sizing: border-box;
         }
-        .search-input:focus { border-color: #5b52e8; box-shadow: 0 0 0 3px rgba(91,82,232,0.10); }
-        .search-input::placeholder { color: #a8a29e; }
+        .search-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(200,169,81,0.10); }
+        .search-input::placeholder { color: var(--text-muted); }
         .new-card {
           display: flex; flex-direction: column; align-items: center; justify-content: center;
-          gap: 12px; padding: 32px; background: #faf7f4; border: 2px dashed #cdc8c0;
+          gap: 12px; padding: 32px; background: var(--card); border: 2px dashed var(--border);
           border-radius: 18px; text-decoration: none; transition: all 0.22s ease; min-height: 240px;
         }
-        .new-card:hover { border-color: #5b52e8; background: #f0eeff; transform: translateY(-3px); }
+        .new-card:hover { border-color: var(--accent-primary); background: rgba(200,169,81,0.05); transform: translateY(-3px); }
 
         .resumes-layout-container {
           padding: 28px 28px 48px;
@@ -100,8 +100,8 @@ export default function ResumesPage() {
         }
         @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
         .shimmer-card {
-          height: 240px; border-radius: 18px; border: 1px solid #e5e1da;
-          background: linear-gradient(90deg, #faf7f4 25%, #f0ede8 50%, #faf7f4 75%);
+          height: 240px; border-radius: 18px; border: 1px solid var(--border);
+          background: linear-gradient(90deg, var(--card) 25%, var(--bg) 50%, var(--card) 75%);
           background-size: 200% 100%; animation: shimmer 1.4s infinite;
         }
       `}</style>
@@ -116,7 +116,7 @@ export default function ResumesPage() {
           {/* Toolbar */}
           <div style={{ display: 'flex', gap: 12, marginBottom: 24 }}>
             <div style={{ flex: 1, position: 'relative' }}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a8a29e" strokeWidth="2"
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" strokeWidth="2"
                 style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
                 <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
               </svg>
@@ -130,7 +130,7 @@ export default function ResumesPage() {
           </div>
 
           {/* Grid */}
-          <div className="grid-3">
+          <div className="grid-3 fade-in-up stagger-1">
             {loading ? (
               <>
                 <div className="shimmer-card" />
@@ -141,14 +141,14 @@ export default function ResumesPage() {
               <>
                 {filteredResumes.map(r => <ResumeCard key={r.id} resume={r} />)}
                 <Link href="/dashboard/resume-builder" className="new-card">
-                  <div style={{ width: 48, height: 48, borderRadius: 14, background: 'rgba(91,82,232,0.08)', border: '1px solid rgba(91,82,232,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b52e8" strokeWidth="2.5">
+                  <div style={{ width: 48, height: 48, borderRadius: 14, background: 'rgba(200,169,81,0.08)', border: '1px solid rgba(200,169,81,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" strokeWidth="2.5">
                       <path d="M12 5v14M5 12h14" />
                     </svg>
                   </div>
                   <div style={{ textAlign: 'center' }}>
-                    <p style={{ fontSize: 14, fontWeight: 600, color: '#1c1917', fontFamily: 'DM Sans, sans-serif', margin: '0 0 4px' }}>Create New Resume</p>
-                    <p style={{ fontSize: 13, color: '#a8a29e', fontFamily: 'DM Sans, sans-serif', margin: 0 }}>AI-powered builder</p>
+                    <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'DM Sans, sans-serif', margin: '0 0 4px' }}>Create New Resume</p>
+                    <p style={{ fontSize: 13, color: 'var(--text-muted)', fontFamily: 'DM Sans, sans-serif', margin: 0 }}>AI-powered builder</p>
                   </div>
                 </Link>
               </>

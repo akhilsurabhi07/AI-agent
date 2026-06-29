@@ -14,12 +14,12 @@ export default function ChromeExtension() {
           gap: 10px;
           padding: 14px 28px;
           border-radius: 14px;
-          background: #faf7f4;
-          color: #1c1917;
+          background: var(--card);
+          color: var(--text);
           font-size: 15px;
           font-weight: 600;
           text-decoration: none;
-          border: 1px solid #cdc8c0;
+          border: 1px solid var(--border);
           box-shadow: 0 2px 8px rgba(0,0,0,0.07);
           transition: all 0.25s ease;
           font-family: 'DM Sans', sans-serif;
@@ -27,14 +27,14 @@ export default function ChromeExtension() {
         .ext-cta-btn:hover {
           transform: translateY(-2px);
           box-shadow: 0 8px 22px rgba(0,0,0,0.11);
-          border-color: #a8a29e;
+          border-color: var(--text-subtle);
         }
         .ext-popup-btn-primary {
           display: block;
           width: 100%;
           padding: 11px;
           border-radius: 10px;
-          background: #5b52e8;
+          background: var(--accent);
           color: white;
           font-size: 13px;
           font-weight: 600;
@@ -45,24 +45,24 @@ export default function ChromeExtension() {
           transition: all 0.2s;
           box-sizing: border-box;
         }
-        .ext-popup-btn-primary:hover { background: #4f47d0; }
+        .ext-popup-btn-primary:hover { background: var(--text-muted); }
         .ext-popup-btn-secondary {
           display: block;
           width: 100%;
           padding: 11px;
           border-radius: 10px;
-          background: #efece7;
-          color: #57534e;
+          background: var(--bg);
+          color: var(--text-muted);
           font-size: 13px;
           font-weight: 600;
           text-align: center;
-          border: 1px solid #cdc8c0;
+          border: 1px solid var(--border);
           cursor: pointer;
           font-family: 'DM Sans', sans-serif;
           transition: all 0.2s;
           box-sizing: border-box;
         }
-        .ext-popup-btn-secondary:hover { border-color: #a8a29e; background: #e8e4de; }
+        .ext-popup-btn-secondary:hover { border-color: var(--text-subtle); background: var(--bg-subtle); }
 
         @media (max-width: 900px) {
           .ext-layout { flex-direction: column !important; }
@@ -73,9 +73,9 @@ export default function ChromeExtension() {
       <section
         id="extension"
         style={{
-          background: '#e8e4de',
-          borderTop: '1px solid #cdc8c0',
-          borderBottom: '1px solid #cdc8c0',
+          background: 'var(--bg-subtle)',
+          borderTop: '1px solid var(--border)',
+          borderBottom: '1px solid var(--border)',
           padding: '100px 24px',
         }}
       >
@@ -92,8 +92,8 @@ export default function ChromeExtension() {
                   alignItems: 'center',
                   padding: '5px 18px',
                   borderRadius: 99,
-                  background: 'rgba(91,82,232,0.08)',
-                  border: '1px solid #c4c0f8',
+                  background: 'rgba(119,136,115,0.08)',
+                  border: '1px solid var(--accent-dim)',
                   marginBottom: 22,
                 }}
               >
@@ -101,7 +101,7 @@ export default function ChromeExtension() {
                   style={{
                     fontSize: 11,
                     fontWeight: 700,
-                    color: '#5b52e8',
+                    color: 'var(--accent)',
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
                     fontFamily: 'DM Sans, sans-serif',
@@ -116,7 +116,7 @@ export default function ChromeExtension() {
                   fontFamily: 'Syne, sans-serif',
                   fontSize: 'clamp(28px, 4vw, 46px)',
                   fontWeight: 700,
-                  color: '#1c1917',
+                  color: 'var(--text)',
                   marginBottom: 18,
                   letterSpacing: '-0.02em',
                   lineHeight: 1.1,
@@ -125,7 +125,7 @@ export default function ChromeExtension() {
                 Customize while{' '}
                 <span
                   style={{
-                    background: 'linear-gradient(135deg, #5b52e8 0%, #7b74f0 100%)',
+                    background: 'linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
@@ -138,7 +138,7 @@ export default function ChromeExtension() {
               <p
                 style={{
                   fontSize: 17,
-                  color: '#57534e',
+                  color: 'var(--text-muted)',
                   lineHeight: 1.65,
                   marginBottom: 32,
                   fontFamily: 'DM Sans, sans-serif',
@@ -163,7 +163,7 @@ export default function ChromeExtension() {
                       alignItems: 'center',
                       gap: 12,
                       fontSize: 15,
-                      color: '#57534e',
+                      color: 'var(--text-muted)',
                       fontFamily: 'DM Sans, sans-serif',
                       fontWeight: 500,
                     }}
@@ -174,14 +174,14 @@ export default function ChromeExtension() {
                         height: 24,
                         borderRadius: '50%',
                         background: '#dcfce7',
-                        border: '1px solid rgba(22,163,74,0.25)',
+                        border: '1px solid rgba(119,136,115,0.25)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         flexShrink: 0,
                       }}
                     >
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--green)" strokeWidth="2.5">
                         <path d="M20 6L9 17l-5-5" />
                       </svg>
                     </div>
@@ -190,30 +190,27 @@ export default function ChromeExtension() {
                 ))}
               </ul>
 
-              <a
-                href="/dashboard/chrome-agent"
-                className="ext-cta-btn"
+              <div
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 10,
                   padding: '14px 28px',
                   borderRadius: 14,
-                  background: 'linear-gradient(135deg, #5b52e8 0%, #7c3aed 100%)',
-                  color: 'white',
+                  background: 'rgba(119,136,115,0.06)',
+                  color: 'var(--accent)',
                   fontSize: 15,
-                  fontWeight: 700,
-                  border: 'none',
-                  boxShadow: '0 6px 22px rgba(91,82,232,0.32)',
-                  textDecoration: 'none',
+                  fontWeight: 600,
+                  border: '1px solid var(--accent-dim)',
                   fontFamily: "'DM Sans', sans-serif",
                 }}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20" />
                 </svg>
-                Try Chrome Agent — Free
-              </a>
+                Chrome Extension — Coming Soon
+              </div>
             </div>
 
             {/* RIGHT: mock UI */}
@@ -224,8 +221,8 @@ export default function ChromeExtension() {
               {/* Browser window */}
               <div
                 style={{
-                  background: '#faf7f4',
-                  border: '1px solid #cdc8c0',
+                  background: 'var(--card)',
+                  border: '1px solid var(--border)',
                   borderRadius: 20,
                   overflow: 'hidden',
                   boxShadow: '0 14px 44px rgba(0,0,0,0.11)',
@@ -234,8 +231,8 @@ export default function ChromeExtension() {
                 {/* Browser bar */}
                 <div
                   style={{
-                    background: '#e8e4de',
-                    borderBottom: '1px solid #cdc8c0',
+                    background: 'var(--bg-subtle)',
+                    borderBottom: '1px solid var(--border)',
                     padding: '11px 14px',
                     display: 'flex',
                     alignItems: 'center',
@@ -250,12 +247,12 @@ export default function ChromeExtension() {
                   <div
                     style={{
                       flex: 1,
-                      background: '#faf7f4',
-                      border: '1px solid #cdc8c0',
+                      background: 'var(--card)',
+                      border: '1px solid var(--border)',
                       borderRadius: 6,
                       padding: '5px 10px',
                       fontSize: 11,
-                      color: '#a8a29e',
+                      color: 'var(--text-subtle)',
                       fontFamily: 'DM Sans, sans-serif',
                     }}
                   >
@@ -266,21 +263,21 @@ export default function ChromeExtension() {
                 <div style={{ padding: 16 }}>
                   <div
                     style={{
-                      background: '#efece7',
-                      border: '1px solid #cdc8c0',
+                      background: 'var(--bg)',
+                      border: '1px solid var(--border)',
                       borderRadius: 12,
                       padding: 14,
                     }}
                   >
                     <div style={{ display: 'flex', gap: 10, marginBottom: 12 }}>
-                      <div style={{ width: 38, height: 38, background: '#dedad3', borderRadius: 8, flexShrink: 0 }} />
+                      <div style={{ width: 38, height: 38, background: 'var(--bg-muted)', borderRadius: 8, flexShrink: 0 }} />
                       <div style={{ flex: 1 }}>
-                        <div style={{ height: 10, background: '#dedad3', borderRadius: 4, marginBottom: 7, width: '70%' }} />
-                        <div style={{ height: 8, background: '#e8e4de', borderRadius: 4, width: '50%' }} />
+                        <div style={{ height: 10, background: 'var(--bg-muted)', borderRadius: 4, marginBottom: 7, width: '70%' }} />
+                        <div style={{ height: 8, background: 'var(--bg-subtle)', borderRadius: 4, width: '50%' }} />
                       </div>
                     </div>
                     {[100, 100, 60].map((w, j) => (
-                      <div key={j} style={{ height: 7, background: '#e0dbd3', borderRadius: 4, marginBottom: 6, width: `${w}%` }} />
+                      <div key={j} style={{ height: 7, background: 'var(--bg-muted)', borderRadius: 4, marginBottom: 6, width: `${w}%` }} />
                     ))}
                   </div>
                 </div>
@@ -293,8 +290,8 @@ export default function ChromeExtension() {
                   right: -24,
                   top: 52,
                   width: 234,
-                  background: '#faf7f4',
-                  border: '1px solid #cdc8c0',
+                  background: 'var(--card)',
+                  border: '1px solid var(--border)',
                   borderRadius: 20,
                   overflow: 'hidden',
                   boxShadow: '0 20px 56px rgba(0,0,0,0.14), 0 4px 16px rgba(0,0,0,0.07)',
@@ -303,8 +300,8 @@ export default function ChromeExtension() {
                 {/* Header */}
                 <div
                   style={{
-                    background: '#efece7',
-                    borderBottom: '1px solid #cdc8c0',
+                    background: 'var(--bg)',
+                    borderBottom: '1px solid var(--border)',
                     padding: '12px 16px',
                     display: 'flex',
                     alignItems: 'center',
@@ -317,7 +314,7 @@ export default function ChromeExtension() {
                         width: 26,
                         height: 26,
                         borderRadius: 8,
-                        background: 'linear-gradient(135deg, #5b52e8, #a78bfa)',
+                        background: 'linear-gradient(135deg, var(--accent), #a78bfa)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -327,8 +324,8 @@ export default function ChromeExtension() {
                         <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                       </svg>
                     </div>
-                    <span style={{ fontSize: 13, fontWeight: 700, color: '#1c1917', fontFamily: 'Syne, sans-serif' }}>
-                      ReshireAI
+                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', fontFamily: 'Syne, sans-serif' }}>
+                      ResumeAI
                     </span>
                   </div>
                   <div
@@ -336,8 +333,8 @@ export default function ChromeExtension() {
                       width: 9,
                       height: 9,
                       borderRadius: '50%',
-                      background: '#16a34a',
-                      boxShadow: '0 0 0 3px rgba(22,163,74,0.22)',
+                      background: 'var(--green)',
+                      boxShadow: '0 0 0 3px rgba(119,136,115,0.22)',
                       animation: 'pulseDot 2s ease-in-out infinite',
                     }}
                   />
@@ -346,21 +343,21 @@ export default function ChromeExtension() {
                 {/* Body */}
                 <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
                   <div>
-                    <p style={{ fontSize: 11, fontWeight: 600, color: '#a8a29e', marginBottom: 4, fontFamily: 'DM Sans, sans-serif' }}>
+                    <p style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-subtle)', marginBottom: 4, fontFamily: 'DM Sans, sans-serif' }}>
                       Job Detected
                     </p>
-                    <p style={{ fontSize: 14, fontWeight: 700, color: '#1c1917', marginBottom: 2, fontFamily: 'Syne, sans-serif' }}>
+                    <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 2, fontFamily: 'Syne, sans-serif' }}>
                       Senior Software Engineer
                     </p>
-                    <p style={{ fontSize: 12, fontWeight: 600, color: '#5b52e8', fontFamily: 'DM Sans, sans-serif' }}>
+                    <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent)', fontFamily: 'DM Sans, sans-serif' }}>
                       Stripe · San Francisco
                     </p>
                   </div>
 
                   <div
                     style={{
-                      background: 'rgba(22,163,74,0.08)',
-                      border: '1px solid rgba(22,163,74,0.22)',
+                      background: 'rgba(119,136,115,0.08)',
+                      border: '1px solid rgba(119,136,115,0.22)',
                       borderRadius: 10,
                       padding: '10px 12px',
                       display: 'flex',
@@ -368,13 +365,13 @@ export default function ChromeExtension() {
                       gap: 10,
                     }}
                   >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--green)" strokeWidth="2">
                       <circle cx="12" cy="12" r="3" />
                       <path d="M22 12l-2-2M2 12l2-2M12 2l2 2M12 22l-2-2" />
                     </svg>
                     <div>
-                      <p style={{ fontSize: 13, fontWeight: 700, color: '#16a34a', fontFamily: 'DM Sans, sans-serif' }}>74% Match</p>
-                      <p style={{ fontSize: 11, color: '#57534e', fontFamily: 'DM Sans, sans-serif' }}>5 skills missing</p>
+                      <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--green)', fontFamily: 'DM Sans, sans-serif' }}>74% Match</p>
+                      <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'DM Sans, sans-serif' }}>5 skills missing</p>
                     </div>
                   </div>
 

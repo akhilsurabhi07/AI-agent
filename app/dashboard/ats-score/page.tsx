@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import { BarChart, Zap, Key, MessageSquare, Target, Paperclip, Clipboard, CheckCircle, FileText, AlertTriangle, Lightbulb, Pencil, Sparkles, Search, TrendingUp, Building2, Check, AlertCircle } from 'lucide-react';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import { useAuthHeader } from '@/lib/auth-context';
 import { supabase } from '@/lib/supabase';
@@ -39,11 +40,11 @@ function hiringTip(role: string): string {
 }
 
 const RESULT_TABS = [
-  { id: 'overview', label: '📊 Overview' },
-  { id: 'fixes', label: '⚡ Quick Fixes' },
-  { id: 'keywords', label: '🔑 Keywords' },
-  { id: 'bullets', label: '💬 Bullets' },
-  { id: 'insights', label: '🎯 Insights' },
+  { id: 'overview', label: <><BarChart size={14} style={{ display: 'inline', marginRight: 4, verticalAlign: 'text-bottom' }} /> Overview</> },
+  { id: 'fixes', label: <><Zap size={14} style={{ display: 'inline', marginRight: 4, verticalAlign: 'text-bottom' }} /> Quick Fixes</> },
+  { id: 'keywords', label: <><Key size={14} style={{ display: 'inline', marginRight: 4, verticalAlign: 'text-bottom' }} /> Keywords</> },
+  { id: 'bullets', label: <><MessageSquare size={14} style={{ display: 'inline', marginRight: 4, verticalAlign: 'text-bottom' }} /> Bullets</> },
+  { id: 'insights', label: <><Target size={14} style={{ display: 'inline', marginRight: 4, verticalAlign: 'text-bottom' }} /> Insights</> },
 ] as const;
 
 export default function ATSScorePage() {
@@ -135,7 +136,7 @@ export default function ATSScorePage() {
     }
   };
 
-  const sc = result ? scoreColor(result.score) : '#a8a29e';
+  const sc = result ? scoreColor(result.score) : 'var(--text-muted)';
   const circ = 2 * Math.PI * 58;
   const off = result ? circ - (result.score / 100) * circ : circ;
 
@@ -146,38 +147,38 @@ export default function ATSScorePage() {
         @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
 
         .uzone {
-          border: 2px dashed #cdc8c0; border-radius: 16px; background: white;
+          border: 2px dashed var(--border); border-radius: 16px; background: "var(--card)";
           cursor: pointer; transition: all 0.2s;
         }
-        .uzone:hover, .uzone.drag { border-color: #5b52e8; background: rgba(91,82,232,0.03); }
+        .uzone:hover, .uzone.drag { border-color: var(--accent-primary); background: rgba(200,169,81,0.03); }
         .uzone.ok { border-color: #16a34a; background: rgba(22,163,74,0.03); border-style: solid; }
 
         .abtn {
           display:flex; align-items:center; justify-content:center; gap:9px;
           width:100%; padding:15px; border-radius:14px;
-          background:linear-gradient(135deg,#5b52e8,#7c3aed);
-          color:white; font-size:15px; font-weight:700; border:none; cursor:pointer;
-          font-family:'DM Sans',sans-serif; box-shadow:0 6px 20px rgba(91,82,232,0.32);
+          background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));
+          color:var(--text-primary); font-size:15px; font-weight:700; border:none; cursor:pointer;
+          font-family:'DM Sans',sans-serif; box-shadow:0 6px 20px rgba(200,169,81,0.32);
           transition:all 0.22s;
         }
-        .abtn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 10px 30px rgba(91,82,232,0.42); }
+        .abtn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 10px 30px rgba(200,169,81,0.42); }
         .abtn:disabled { opacity:0.65; cursor:not-allowed; transform:none; }
 
         .mbtn {
-          flex:1; padding:11px; border-radius:10px; border:1.5px solid #e0dbd3;
-          background:white; color:#57534e; font-size:13px; font-weight:600;
+          flex:1; padding:11px; border-radius:10px; border:1.5px solid var(--border-subtle);
+          background: "var(--card)"; color:var(--text-secondary); font-size:13px; font-weight:600;
           cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.18s;
         }
-        .mbtn.on { border-color:#5b52e8; background:rgba(91,82,232,0.06); color:#5b52e8; }
-        .mbtn:hover { border-color:#a8a29e; }
+        .mbtn.on { border-color:var(--accent-primary); background:rgba(200,169,81,0.06); color:var(--accent-primary); }
+        .mbtn:hover { border-color:var(--text-muted); }
 
         .rtab {
           padding:9px 16px; border-radius:10px; border:1px solid transparent;
           background:transparent; color:rgba(255,255,255,0.4); font-size:13px; font-weight:600;
-          cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.18s; white-space:nowrap;
+          cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.18s; var(--text-primary)-space:nowrap;
         }
         .rtab:hover { background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.75); }
-        .rtab.on { background:rgba(91,82,232,0.2); border-color:rgba(91,82,232,0.4); color:#c4b5fd; }
+        .rtab.on { background:rgba(200,169,81,0.2); border-color:rgba(200,169,81,0.4); color:var(--accent-dim); }
 
         .chip {
           display:inline-flex; padding:6px 14px; border-radius:99px;
@@ -233,8 +234,8 @@ export default function ATSScorePage() {
         }
 
         .ats-hero-card {
-          background: white;
-          border: 1px solid #e0dbd3;
+          background: "var(--card)";
+          border: 1px solid var(--border-subtle);
           border-radius: 20px;
           padding: 24px;
           box-shadow: 0 2px 10px rgba(0,0,0,0.05);
@@ -303,7 +304,7 @@ export default function ATSScorePage() {
         }
       `}</style>
 
-      <div style={{ background: '#efece7', minHeight: '100vh' }}>
+      <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
         <DashboardHeader
           title="ATS Score Checker"
           subtitle="Upload your resume — AI detects your role and gives personalised insights"
@@ -316,13 +317,13 @@ export default function ATSScorePage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
 
               {/* Upload / Paste toggle */}
-              <div style={{ background: 'white', border: '1px solid #e0dbd3', borderRadius: 16, padding: 20, boxShadow: '0 1px 4px rgba(0,0,0,0.04)' }}>
+              <div style={{ background: "var(--card)", border: '1px solid var(--border-subtle)', borderRadius: 16, padding: 20, boxShadow: '0 1px 4px rgba(0,0,0,0.04)' }}>
                 <div style={{ display: 'flex', gap: 8, marginBottom: 18 }}>
-                  <button className={`mbtn ${inputMode === 'upload' ? 'on' : ''}`} onClick={() => { setInputMode('upload'); setError(''); }}>
-                    📎 Upload File
+                  <button className={`mbtn ${inputMode === 'upload' ? 'on' : ''}`} onClick={() => { setInputMode('upload'); setError(''); }} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                    <Paperclip size={14} /> Upload File
                   </button>
-                  <button className={`mbtn ${inputMode === 'paste' ? 'on' : ''}`} onClick={() => { setInputMode('paste'); setError(''); }}>
-                    📋 Paste Text
+                  <button className={`mbtn ${inputMode === 'paste' ? 'on' : ''}`} onClick={() => { setInputMode('paste'); setError(''); }} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                    <Clipboard size={14} /> Paste Text
                   </button>
                 </div>
 
@@ -346,11 +347,11 @@ export default function ATSScorePage() {
                     />
                     {file ? (
                       <>
-                        <div style={{ fontSize: 40, marginBottom: 10 }}>✅</div>
+                        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 10, color: '#16a34a' }}><CheckCircle size={40} /></div>
                         <p style={{ fontSize: 14, fontWeight: 700, color: '#16a34a', fontFamily: 'DM Sans,sans-serif', marginBottom: 4 }}>
                           {file.name}
                         </p>
-                        <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', marginBottom: 14 }}>
+                        <p style={{ fontSize: 12, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif', marginBottom: 14 }}>
                           {(file.size / 1024).toFixed(1)} KB
                         </p>
                         <button
@@ -362,14 +363,14 @@ export default function ATSScorePage() {
                       </>
                     ) : (
                       <>
-                        <div style={{ fontSize: 44, marginBottom: 12 }}>📄</div>
-                        <p style={{ fontSize: 14, fontWeight: 700, color: '#1c1917', fontFamily: 'DM Sans,sans-serif', marginBottom: 6 }}>
+                        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12, color: 'var(--text-primary)' }}><FileText size={44} /></div>
+                        <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'DM Sans,sans-serif', marginBottom: 6 }}>
                           Drop your resume here
                         </p>
-                        <p style={{ fontSize: 13, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', marginBottom: 14 }}>
+                        <p style={{ fontSize: 13, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif', marginBottom: 14 }}>
                           or click to browse
                         </p>
-                        <span style={{ display: 'inline-block', padding: '6px 16px', background: '#efece7', border: '1px solid #cdc8c0', borderRadius: 8, fontSize: 12, color: '#57534e', fontFamily: 'DM Sans,sans-serif', fontWeight: 600 }}>
+                        <span style={{ display: 'inline-block', padding: '6px 16px', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12, color: 'var(--text-secondary)', fontFamily: 'DM Sans,sans-serif', fontWeight: 600 }}>
                           PDF · DOCX · TXT · Max 5 MB
                         </span>
                       </>
@@ -380,7 +381,7 @@ export default function ATSScorePage() {
                 {/* ── Paste zone ── */}
                 {inputMode === 'paste' && (
                   <>
-                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#57534e', fontFamily: 'DM Sans,sans-serif', marginBottom: 8 }}>
+                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', fontFamily: 'DM Sans,sans-serif', marginBottom: 8 }}>
                       Paste your full resume text
                     </label>
                     <textarea
@@ -392,9 +393,9 @@ export default function ATSScorePage() {
                         'Tip: Open your PDF, press Ctrl+A to select all, then Ctrl+C to copy.'
                       }
                       rows={12}
-                      style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid #e0dbd3', background: '#faf7f4', color: '#1c1917', fontSize: 13, outline: 'none', resize: 'vertical', fontFamily: 'DM Sans,sans-serif', boxSizing: 'border-box', lineHeight: 1.65 }}
+                      style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid var(--border-subtle)', background: 'var(--card)', color: 'var(--text-primary)', fontSize: 13, outline: 'none', resize: 'vertical', fontFamily: 'DM Sans,sans-serif', boxSizing: 'border-box', lineHeight: 1.65 }}
                     />
-                    <p style={{ fontSize: 11, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', marginTop: 6 }}>
+                    <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif', marginTop: 6 }}>
                       {rawText.trim().split(/\s+/).filter(Boolean).length} words · {rawText.length} characters
                     </p>
                   </>
@@ -402,16 +403,16 @@ export default function ATSScorePage() {
               </div>
 
               {/* Job description */}
-              <div style={{ background: 'white', border: '1px solid #e0dbd3', borderRadius: 16, padding: 20, boxShadow: '0 1px 4px rgba(0,0,0,0.04)' }}>
+              <div style={{ background: "var(--card)", border: '1px solid var(--border-subtle)', borderRadius: 16, padding: 20, boxShadow: '0 1px 4px rgba(0,0,0,0.04)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                  <p style={{ fontSize: 13, fontWeight: 700, color: '#1c1917', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>
+                  <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>
                     Job Description
                   </p>
                   <span style={{ fontSize: 11, color: '#16a34a', fontWeight: 600, fontFamily: 'DM Sans,sans-serif', background: 'rgba(22,163,74,0.08)', border: '1px solid rgba(22,163,74,0.2)', borderRadius: 6, padding: '2px 9px' }}>
                     Boosts accuracy
                   </span>
                 </div>
-                <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', marginBottom: 10 }}>
+                <p style={{ fontSize: 12, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif', marginBottom: 10 }}>
                   Optional — paste the JD to get role-specific keyword matching
                 </p>
                 <textarea
@@ -419,22 +420,22 @@ export default function ATSScorePage() {
                   onChange={e => setJobDesc(e.target.value)}
                   placeholder="Paste the job description here for targeted keyword analysis..."
                   rows={5}
-                  style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid #e0dbd3', background: '#faf7f4', color: '#1c1917', fontSize: 13, outline: 'none', resize: 'vertical', fontFamily: 'DM Sans,sans-serif', boxSizing: 'border-box', lineHeight: 1.6 }}
+                  style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid var(--border-subtle)', background: 'var(--card)', color: 'var(--text-primary)', fontSize: 13, outline: 'none', resize: 'vertical', fontFamily: 'DM Sans,sans-serif', boxSizing: 'border-box', lineHeight: 1.6 }}
                 />
               </div>
 
               {/* Error — with smart "Switch to Paste Text" CTA */}
               {error && (
                 <div style={{ padding: '16px 18px', borderRadius: 14, background: 'rgba(220,38,38,0.07)', border: '1px solid rgba(220,38,38,0.22)', lineHeight: 1.6 }}>
-                  <p style={{ color: '#dc2626', fontSize: 13, fontFamily: 'DM Sans,sans-serif', fontWeight: 600, margin: '0 0 4px' }}>
-                    ⚠️ {error}
+                  <p style={{ color: '#dc2626', fontSize: 13, fontFamily: 'DM Sans,sans-serif', fontWeight: 600, margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <AlertTriangle size={14} /> {error}
                   </p>
                   {isPDFError(error) && inputMode === 'upload' && (
                     <button
                       onClick={() => { setInputMode('paste'); setError(''); setFile(null); }}
                       style={{ marginTop: 10, padding: '9px 18px', borderRadius: 10, border: '1px solid rgba(220,38,38,0.3)', background: 'rgba(220,38,38,0.10)', color: '#dc2626', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'DM Sans,sans-serif', display: 'inline-flex', alignItems: 'center', gap: 7 }}
                     >
-                      📋 Switch to Paste Text instead →
+                      <Clipboard size={14} /> Switch to Paste Text instead →
                     </button>
                   )}
                 </div>
@@ -442,8 +443,8 @@ export default function ATSScorePage() {
 
               {/* Tokens */}
               {credits !== '' && (
-                <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', textAlign: 'center' }}>
-                  Credits remaining: <strong style={{ color: '#1c1917' }}>{typeof credits === 'number' ? credits.toLocaleString() : Number(credits).toLocaleString()}</strong>
+                <p style={{ fontSize: 12, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif', textAlign: 'center' }}>
+                  Credits remaining: <strong style={{ color: 'var(--text-primary)' }}>{typeof credits === 'number' ? credits.toLocaleString() : Number(credits).toLocaleString()}</strong>
                 </p>
               )}
 
@@ -451,18 +452,18 @@ export default function ATSScorePage() {
               <button onClick={analyze} disabled={analyzing} className="abtn">
                 {analyzing ? (
                   <>
-                    <div style={{ width: 18, height: 18, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+                    <div style={{ width: 18, height: 18, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'var(--text-primary)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                     Analyzing...
                   </>
-                ) : '✨ Analyze My Resume'}
+                ) : <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Sparkles size={18} /> Analyze My Resume</span>}
               </button>
 
               {analyzing && (
                 <div style={{ textAlign: 'center', animation: 'fadeIn 0.3s ease' }}>
-                  <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans,sans-serif', marginBottom: 4 }}>
-                    🔍 Reading resume · Detecting your role · Scoring...
+                  <p style={{ fontSize: 13, color: 'var(--text-secondary)', fontFamily: 'DM Sans,sans-serif', marginBottom: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                    <Search size={14} /> Reading resume · Detecting your role · Scoring...
                   </p>
-                  <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif' }}>
+                  <p style={{ fontSize: 12, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif' }}>
                     AI analysis — takes 5-15 seconds
                   </p>
                 </div>
@@ -471,9 +472,9 @@ export default function ATSScorePage() {
               {result && (
                 <button
                   onClick={() => router.push('/dashboard/resume-builder')}
-                  style={{ width: '100%', padding: '12px', borderRadius: 12, border: '1px solid rgba(91,82,232,0.3)', background: 'rgba(91,82,232,0.06)', color: '#5b52e8', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'DM Sans,sans-serif', transition: 'all 0.2s' }}
+                  style={{ width: '100%', padding: '12px', borderRadius: 12, border: '1px solid rgba(200,169,81,0.3)', background: 'rgba(200,169,81,0.06)', color: 'var(--accent-primary)', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'DM Sans,sans-serif', transition: 'all 0.2s' }}
                 >
-                  ✏️ Fix Resume in Builder →
+                  <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}><Pencil size={14} /> Fix Resume in Builder →</span>
                 </button>
               )}
             </div>
@@ -488,13 +489,13 @@ export default function ATSScorePage() {
                   {/* Score donut */}
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                     <svg width="170" height="170" style={{ animation: 'fadeIn 0.6s ease' }}>
-                      <circle cx="85" cy="85" r="58" fill="none" stroke="#efece7" strokeWidth="13" />
+                      <circle cx="85" cy="85" r="58" fill="none" stroke="var(--bg)" strokeWidth="13" />
                       <circle cx="85" cy="85" r="58" fill="none" stroke={sc} strokeWidth="13"
                         strokeDasharray={circ} strokeDashoffset={off}
                         strokeLinecap="round" transform="rotate(-90 85 85)"
                         style={{ transition: 'stroke-dashoffset 1.4s ease' }} />
                       <text x="85" y="79" textAnchor="middle" style={{ fill: sc, fontSize: 36, fontFamily: 'Syne', fontWeight: 800 }}>{result.score}</text>
-                      <text x="85" y="100" textAnchor="middle" style={{ fill: '#a8a29e', fontSize: 13, fontFamily: 'DM Sans' }}>/100</text>
+                      <text x="85" y="100" textAnchor="middle" style={{ fill: 'var(--text-muted)', fontSize: 13, fontFamily: 'DM Sans' }}>/100</text>
                     </svg>
                     <span style={{ padding: '6px 18px', borderRadius: 99, fontSize: 13, fontWeight: 700, fontFamily: 'DM Sans,sans-serif', background: `${sc}12`, color: sc, border: `1px solid ${sc}28`, marginTop: 2 }}>
                       {scoreLabel(result.score)}
@@ -503,31 +504,31 @@ export default function ATSScorePage() {
 
                   {/* Role info */}
                   <div>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '7px 16px', background: 'linear-gradient(135deg,rgba(91,82,232,0.10),rgba(124,58,237,0.08))', border: '1px solid rgba(91,82,232,0.22)', borderRadius: 99, marginBottom: 14 }}>
-                      <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#5b52e8', boxShadow: '0 0 0 3px rgba(91,82,232,0.18)' }} />
-                      <span style={{ fontSize: 13, fontWeight: 700, color: '#5b52e8', fontFamily: 'DM Sans,sans-serif' }}>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '7px 16px', background: 'linear-gradient(135deg,rgba(200,169,81,0.10),rgba(124,58,237,0.08))', border: '1px solid rgba(200,169,81,0.22)', borderRadius: 99, marginBottom: 14 }}>
+                      <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent-primary)', boxShadow: '0 0 0 3px rgba(200,169,81,0.18)' }} />
+                      <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-primary)', fontFamily: 'DM Sans,sans-serif' }}>
                         AI Detected: {result.detectedRole}
                       </span>
-                      <span style={{ fontSize: 11, color: 'rgba(91,82,232,0.65)', fontFamily: 'DM Sans,sans-serif' }}>
+                      <span style={{ fontSize: 11, color: 'rgba(200,169,81,0.65)', fontFamily: 'DM Sans,sans-serif' }}>
                         {result.roleConfidence}% confident
                       </span>
                     </div>
 
                     <div className="ats-info-subgrid">
                       {[
-                        { label: 'Career Level', value: result.careerLevel, icon: '📈' },
-                        { label: 'Industry', value: result.industryMatch, icon: '🏢' },
+                        { label: 'Career Level', value: result.careerLevel, icon: <TrendingUp size={12} style={{ display: 'inline' }} /> },
+                        { label: 'Industry', value: result.industryMatch, icon: <Building2 size={12} style={{ display: 'inline' }} /> },
                       ].map(f => (
-                        <div key={f.label} style={{ padding: '10px 14px', background: '#faf7f4', border: '1px solid #e0dbd3', borderRadius: 12 }}>
-                          <p style={{ fontSize: 10, fontWeight: 700, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', textTransform: 'uppercase', letterSpacing: '0.07em', margin: '0 0 3px' }}>{f.icon} {f.label}</p>
-                          <p style={{ fontSize: 13, fontWeight: 700, color: '#1c1917', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>{f.value}</p>
+                        <div key={f.label} style={{ padding: '10px 14px', background: 'var(--card)', border: '1px solid var(--border-subtle)', borderRadius: 12 }}>
+                          <p style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif', textTransform: 'uppercase', letterSpacing: '0.07em', margin: '0 0 3px' }}>{f.icon} {f.label}</p>
+                          <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>{f.value}</p>
                         </div>
                       ))}
                     </div>
 
                     {result.topSkillsFound?.length > 0 && (
                       <>
-                        <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 7 }}>Top Skills Found</p>
+                        <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 7 }}>Top Skills Found</p>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                            {result.topSkillsFound.slice(0, 8).map(s => (
                             <span key={s} style={{ padding: '4px 12px', background: 'rgba(22,163,74,0.08)', border: '1px solid rgba(22,163,74,0.22)', borderRadius: 99, fontSize: 12, color: '#16a34a', fontFamily: 'DM Sans,sans-serif', fontWeight: 600 }}>{s}</span>
@@ -539,18 +540,18 @@ export default function ATSScorePage() {
                 </div>
 
                 {/* Breakdown bars */}
-                <div style={{ background: 'white', border: '1px solid #e0dbd3', borderRadius: 16, padding: '20px 24px', boxShadow: '0 1px 4px rgba(0,0,0,0.04)', marginBottom: 16 }}>
-                  <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.09em', fontFamily: 'DM Sans,sans-serif', marginBottom: 16 }}>
+                <div style={{ background: "var(--card)", border: '1px solid var(--border-subtle)', borderRadius: 16, padding: '20px 24px', boxShadow: '0 1px 4px rgba(0,0,0,0.04)', marginBottom: 16 }}>
+                  <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.09em', fontFamily: 'DM Sans,sans-serif', marginBottom: 16 }}>
                     Score Breakdown
                   </p>
                   <div className="ats-breakdown-grid">
                     {Object.entries(result.breakdown).map(([k, v]) => (
                       <div key={k}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
-                          <span style={{ fontSize: 13, fontWeight: 500, color: '#57534e', fontFamily: 'DM Sans,sans-serif', textTransform: 'capitalize' }}>{k}</span>
+                          <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-secondary)', fontFamily: 'DM Sans,sans-serif', textTransform: 'capitalize' }}>{k}</span>
                           <span style={{ fontSize: 13, fontWeight: 700, color: scoreColor(v), fontFamily: 'Syne,sans-serif' }}>{v}%</span>
                         </div>
-                        <div style={{ height: 7, background: '#efece7', borderRadius: 99, overflow: 'hidden' }}>
+                        <div style={{ height: 7, background: 'var(--bg)', borderRadius: 99, overflow: 'hidden' }}>
                           <div className="bfill" style={{ width: `${v}%`, background: `linear-gradient(90deg,${scoreColor(v)}99,${scoreColor(v)})` }} />
                         </div>
                       </div>
@@ -579,7 +580,7 @@ export default function ATSScorePage() {
 
                           {/* Strengths */}
                           <div style={{ background: 'rgba(22,163,74,0.07)', border: '1px solid rgba(22,163,74,0.18)', borderRadius: 14, padding: 16 }}>
-                            <p style={{ fontSize: 13, fontWeight: 700, color: '#34d399', fontFamily: 'DM Sans,sans-serif', marginBottom: 12 }}>✅ What's Working</p>
+                            <p style={{ fontSize: 13, fontWeight: 700, color: '#34d399', fontFamily: 'DM Sans,sans-serif', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}><CheckCircle size={14} /> What's Working</p>
                             {result.strengths.map((s, i) => (
                               <div key={i} style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
                                 <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#34d399', marginTop: 7, flexShrink: 0 }} />
@@ -591,7 +592,7 @@ export default function ATSScorePage() {
                           {/* Role gaps */}
                           <div style={{ background: 'rgba(220,38,38,0.07)', border: '1px solid rgba(220,38,38,0.18)', borderRadius: 14, padding: 16 }}>
                             <p style={{ fontSize: 13, fontWeight: 700, color: '#f87171', fontFamily: 'DM Sans,sans-serif', marginBottom: 12 }}>
-                              ⚠️ Gaps for {result.detectedRole}
+                              <AlertTriangle size={14} style={{ display: 'inline' }} /> Gaps for {result.detectedRole}
                             </p>
                             {(result.roleSpecificGaps || []).map((g, i) => (
                               <div key={i} style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
@@ -603,11 +604,11 @@ export default function ATSScorePage() {
                         </div>
 
                         <p style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.38)', textTransform: 'uppercase', letterSpacing: '0.09em', fontFamily: 'DM Sans,sans-serif', marginBottom: 12 }}>
-                          🚀 AI Suggestions
+                          <Sparkles size={12} style={{ display: 'inline', marginRight: 4 }} /> AI Suggestions
                         </p>
                         {result.suggestions.map((s, i) => (
-                          <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 10, padding: '13px 16px', background: 'rgba(91,82,232,0.08)', border: '1px solid rgba(91,82,232,0.18)', borderRadius: 12 }}>
-                            <div style={{ width: 24, height: 24, borderRadius: '50%', background: 'rgba(91,82,232,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 800, color: '#c4b5fd', fontFamily: 'DM Sans,sans-serif', flexShrink: 0 }}>
+                          <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 10, padding: '13px 16px', background: 'rgba(200,169,81,0.08)', border: '1px solid rgba(200,169,81,0.18)', borderRadius: 12 }}>
+                            <div style={{ width: 24, height: 24, borderRadius: '50%', background: 'rgba(200,169,81,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 800, color: 'var(--accent-dim)', fontFamily: 'DM Sans,sans-serif', flexShrink: 0 }}>
                               {i + 1}
                             </div>
                             <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.85)', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.6, margin: 0 }}>{s}</p>
@@ -619,8 +620,8 @@ export default function ATSScorePage() {
                     {/* ── QUICK FIXES ── */}
                     {activeTab === 'fixes' && (
                       <div style={{ animation: 'fadeIn 0.2s ease' }}>
-                        <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', fontFamily: 'DM Sans,sans-serif', marginBottom: 18, lineHeight: 1.6 }}>
-                          Highest-impact changes for <strong style={{ color: 'white' }}>{result.detectedRole}</strong> roles — apply these first.
+                        <p style={{ fontSize: 13, color: 'rgba(34,36,38,0.5)', fontFamily: 'DM Sans,sans-serif', marginBottom: 18, lineHeight: 1.6 }}>
+                          Highest-impact changes for <strong style={{ color: 'var(--text-primary)' }}>{result.detectedRole}</strong> roles — apply these first.
                         </p>
                         {(result.quickFixes || []).map((fix, i) => {
                           const ic = impactStyle(fix.impact);
@@ -650,7 +651,7 @@ export default function ATSScorePage() {
                             </p>
                             {result.formattingIssues.map((fi, i) => (
                               <div key={i} style={{ display: 'flex', gap: 10, padding: '12px 16px', background: 'rgba(180,83,9,0.08)', border: '1px solid rgba(180,83,9,0.2)', borderRadius: 12, marginBottom: 8 }}>
-                                <span>⚠️</span>
+                                <span><AlertCircle size={16} /></span>
                                 <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.80)', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.5, margin: 0 }}>{fi}</p>
                               </div>
                             ))}
@@ -665,7 +666,7 @@ export default function ATSScorePage() {
                         <div className="ats-chips-grid">
                           <div>
                             <p style={{ fontSize: 12, fontWeight: 700, color: '#34d399', fontFamily: 'DM Sans,sans-serif', textTransform: 'uppercase', letterSpacing: '0.09em', marginBottom: 12 }}>
-                              ✅ Present ({(result.keywordsByCategory?.present || result.topSkillsFound || []).length})
+                              <CheckCircle size={12} style={{ display: 'inline', marginRight: 4 }} /> Present ({(result.keywordsByCategory?.present || result.topSkillsFound || []).length})
                             </p>
                             <div style={{ display: 'flex', flexWrap: 'wrap' }}>
                               {(result.keywordsByCategory?.present || result.topSkillsFound || []).map(k => (
@@ -675,7 +676,7 @@ export default function ATSScorePage() {
                           </div>
                           <div>
                             <p style={{ fontSize: 12, fontWeight: 700, color: '#f87171', fontFamily: 'DM Sans,sans-serif', textTransform: 'uppercase', letterSpacing: '0.09em', marginBottom: 12 }}>
-                              ❌ Missing ({(result.keywordsByCategory?.missing || result.missingKeywords || []).length})
+                              <AlertTriangle size={12} style={{ display: 'inline', marginRight: 4 }} /> Missing ({(result.keywordsByCategory?.missing || result.missingKeywords || []).length})
                             </p>
                             <div style={{ display: 'flex', flexWrap: 'wrap' }}>
                               {(result.keywordsByCategory?.missing || result.missingKeywords || []).map(k => (
@@ -685,9 +686,9 @@ export default function ATSScorePage() {
                           </div>
                         </div>
 
-                        <div style={{ padding: 16, background: 'rgba(91,82,232,0.08)', border: '1px solid rgba(91,82,232,0.2)', borderRadius: 14 }}>
-                          <p style={{ fontSize: 13, fontWeight: 700, color: '#c4b5fd', fontFamily: 'DM Sans,sans-serif', marginBottom: 8 }}>
-                            💡 Keyword Strategy for {result.detectedRole}
+                        <div style={{ padding: 16, background: 'rgba(200,169,81,0.08)', border: '1px solid rgba(200,169,81,0.2)', borderRadius: 14 }}>
+                          <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-dim)', fontFamily: 'DM Sans,sans-serif', marginBottom: 8 }}>
+                            <Lightbulb size={14} style={{ display: 'inline', marginRight: 4 }} /> Keyword Strategy for {result.detectedRole}
                           </p>
                           <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.65, margin: 0 }}>
                             Add missing keywords naturally into your experience bullets and skills section. ATS systems look for context, not just presence — show how you've actually used each technology in practice.
@@ -699,15 +700,15 @@ export default function ATSScorePage() {
                     {/* ── BULLETS ── */}
                     {activeTab === 'bullets' && (
                       <div style={{ animation: 'fadeIn 0.2s ease' }}>
-                        <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', fontFamily: 'DM Sans,sans-serif', marginBottom: 16, lineHeight: 1.6 }}>
+                        <p style={{ fontSize: 13, color: 'rgba(34,36,38,0.5)', fontFamily: 'DM Sans,sans-serif', marginBottom: 16, lineHeight: 1.6 }}>
                           These bullet points are weak and lowering your score. Fix them using AI rewrite in the Resume Builder.
                         </p>
                         {result.weakBullets.length === 0 ? (
                           <div style={{ textAlign: 'center', padding: '28px', background: 'rgba(22,163,74,0.07)', border: '1px solid rgba(22,163,74,0.2)', borderRadius: 14 }}>
                             <p style={{ fontSize: 14, fontWeight: 700, color: '#34d399', fontFamily: 'DM Sans,sans-serif', marginBottom: 6 }}>
-                              🎉 No weak bullets found!
+                              <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Sparkles size={16} /> No weak bullets found!</span>
                             </p>
-                            <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>
+                            <p style={{ fontSize: 13, color: 'rgba(34,36,38,0.5)', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>
                               Your bullet points are strong.
                             </p>
                           </div>
@@ -715,7 +716,7 @@ export default function ATSScorePage() {
                           result.weakBullets.map((b, i) => (
                             <div key={i} style={{ padding: '14px 18px', background: 'rgba(220,38,38,0.06)', border: '1px solid rgba(220,38,38,0.18)', borderRadius: 12, marginBottom: 10 }}>
                               <div style={{ display: 'flex', gap: 8 }}>
-                                <span style={{ fontSize: 14, flexShrink: 0, marginTop: 1 }}>⚠️</span>
+                                <span style={{ fontSize: 14, flexShrink: 0, marginTop: 1, color: '#f87171' }}><AlertCircle size={14} /></span>
                                 <div>
                                   <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.80)', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.55, margin: '0 0 8px' }}>{b}</p>
                                   <p style={{ fontSize: 12, color: 'rgba(248,113,113,0.8)', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>
@@ -728,9 +729,9 @@ export default function ATSScorePage() {
                         )}
                         <button
                           onClick={() => router.push('/dashboard/resume-builder')}
-                          style={{ width: '100%', marginTop: 12, padding: '13px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg,#5b52e8,#7c3aed)', color: 'white', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'DM Sans,sans-serif', boxShadow: '0 4px 14px rgba(91,82,232,0.28)', transition: 'all 0.2s' }}
+                          style={{ width: '100%', marginTop: 12, padding: '13px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg,var(--accent-primary),var(--accent-secondary))', color: 'var(--text-primary)', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'DM Sans,sans-serif', boxShadow: '0 4px 14px rgba(200,169,81,0.28)', transition: 'all 0.2s' }}
                         >
-                          ✨ Rewrite Bullets with AI in Resume Builder →
+                          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}><Sparkles size={16} /> Rewrite Bullets with AI in Resume Builder →</span>
                         </button>
                       </div>
                     )}
@@ -739,7 +740,7 @@ export default function ATSScorePage() {
                     {activeTab === 'insights' && (
                       <div style={{ animation: 'fadeIn 0.2s ease' }}>
                         <p style={{ fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,0.70)', fontFamily: 'DM Sans,sans-serif', marginBottom: 16 }}>
-                          Role-specific insights for <span style={{ color: '#c4b5fd' }}>{result.detectedRole}</span> · {result.careerLevel}
+                          Role-specific insights for <span style={{ color: 'var(--accent-dim)' }}>{result.detectedRole}</span> · {result.careerLevel}
                         </p>
 
                         {/* Score context */}
@@ -748,7 +749,7 @@ export default function ATSScorePage() {
                             {result.score}
                           </div>
                           <div>
-                            <p style={{ fontSize: 14, fontWeight: 700, color: 'white', fontFamily: 'DM Sans,sans-serif', margin: '0 0 3px' }}>
+                            <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'DM Sans,sans-serif', margin: '0 0 3px' }}>
                               {scoreLabel(result.score)} — {result.score}/100
                             </p>
                             <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>
@@ -762,9 +763,9 @@ export default function ATSScorePage() {
                         </div>
 
                         {/* Hiring manager tip */}
-                        <div style={{ padding: '16px', background: 'rgba(91,82,232,0.08)', border: '1px solid rgba(91,82,232,0.2)', borderRadius: 14, marginBottom: 14 }}>
-                          <p style={{ fontSize: 13, fontWeight: 700, color: '#c4b5fd', fontFamily: 'DM Sans,sans-serif', marginBottom: 8 }}>
-                            🎯 What a {result.detectedRole} Hiring Manager Looks For
+                        <div style={{ padding: '16px', background: 'rgba(200,169,81,0.08)', border: '1px solid rgba(200,169,81,0.2)', borderRadius: 14, marginBottom: 14 }}>
+                          <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-dim)', fontFamily: 'DM Sans,sans-serif', marginBottom: 8 }}>
+                            <Target size={14} style={{ display: 'inline', marginRight: 4 }} /> What a {result.detectedRole} Hiring Manager Looks For
                           </p>
                           <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.65, margin: 0 }}>
                             {hiringTip(result.detectedRole)}

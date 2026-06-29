@@ -8,8 +8,8 @@ import type { ResumeData } from "@/lib/types";
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-const VIOLET = "#7C5CFF";
-const AQUA = "#36E0C8";
+const VIOLET = "var(--accent-primary)";
+const AQUA = "var(--green)";
 
 // ---------------------------------------------------------------------------
 // Film Grain Overlay
@@ -103,7 +103,7 @@ function Navigation({ name, onReset, onPublish, isPublic }: { name: string; onRe
             fontSize: 13,
             fontWeight: 700,
             letterSpacing: "0.15em",
-            color: "white",
+            color: "var(--text-primary)",
           }}
         >
           {initial}
@@ -228,7 +228,7 @@ function HeroSection({ data }: { data: ResumeData }) {
               }}
               style={{
                 display: "inline-block",
-                color: "white",
+                color: "var(--text-primary)",
                 whiteSpace: char === " " ? "pre" : "normal",
               }}
             >
@@ -259,7 +259,7 @@ function HeroSection({ data }: { data: ResumeData }) {
             fontFamily: "var(--font-display), system-ui, sans-serif",
             fontSize: "clamp(20px, 2.5vw, 36px)",
             fontWeight: 300,
-            background: "linear-gradient(90deg, #7C5CFF, #36E0C8)",
+            background: "linear-gradient(90deg, var(--accent-primary), var(--green))",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             backgroundClip: "text",
@@ -305,11 +305,11 @@ function HeroSection({ data }: { data: ResumeData }) {
               width: "fit-content",
             }}
           >
-            <MapPin size={11} color="rgba(255,255,255,0.5)" />
+            <MapPin size={11} color="rgba(34,36,38,0.5)" />
             <span
               style={{
                 fontSize: 11,
-                color: "rgba(255,255,255,0.5)",
+                color: "rgba(34,36,38,0.5)",
                 letterSpacing: "0.05em",
               }}
             >
@@ -405,7 +405,7 @@ function SectionWrapper({ sceneLabel, title, children, id }: SectionWrapperProps
               fontFamily: "var(--font-mono), monospace",
               fontSize: 10,
               letterSpacing: "0.4em",
-              color: "#36E0C8",
+              color: "var(--green)",
               marginBottom: 6,
               textTransform: "uppercase",
               fontWeight: 600,
@@ -430,7 +430,7 @@ function SectionWrapper({ sceneLabel, title, children, id }: SectionWrapperProps
                 fontFamily: "var(--font-display), system-ui, sans-serif",
                 fontSize: "clamp(28px, 4vw, 52px)",
                 fontWeight: 700,
-                color: "white",
+                color: "var(--text-primary)",
                 letterSpacing: "-0.02em",
                 lineHeight: 1.1,
               }}
@@ -509,13 +509,13 @@ function AboutSection({ data }: { data: ResumeData }) {
                     style={{
                       fontSize: 15,
                       fontWeight: 600,
-                      color: "white",
+                      color: "var(--text-primary)",
                       marginBottom: 4,
                     }}
                   >
                     {edu.degree}
                   </p>
-                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)" }}>
+                  <p style={{ fontSize: 13, color: "rgba(34,36,38,0.5)" }}>
                     {edu.institution}
                     {edu.year ? ` · ${edu.year}` : ""}
                   </p>
@@ -640,7 +640,7 @@ function ExperienceItem({
               fontFamily: "var(--font-display), system-ui, sans-serif",
               fontSize: "clamp(17px, 1.6vw, 21px)",
               fontWeight: 700,
-              color: "white",
+              color: "var(--text-primary)",
               letterSpacing: "-0.01em",
             }}
           >
@@ -661,7 +661,7 @@ function ExperienceItem({
           style={{
             fontFamily: "var(--font-mono), monospace",
             fontSize: 12,
-            color: "rgba(255,255,255,0.5)",
+            color: "rgba(34,36,38,0.5)",
             marginTop: 4,
             marginBottom: 16,
             letterSpacing: "0.03em",
@@ -776,7 +776,7 @@ function SkillTag({ item }: { item: string }) {
           : "1px solid rgba(255,255,255,0.15)",
         borderRadius: 6,
         padding: "5px 10px",
-        color: hovered ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.6)",
+        color: hovered ? "rgba(34,36,38,0.9)" : "rgba(255,255,255,0.6)",
         transition: "border-color 0.2s, color 0.2s",
         cursor: "default",
         userSelect: "none",
@@ -848,7 +848,7 @@ function ProjectCard({
           style={{
             fontSize: "clamp(18px, 1.5vw, 22px)",
             fontWeight: 700,
-            color: "white",
+            color: "var(--text-primary)",
             letterSpacing: "-0.02em",
             lineHeight: 1.2,
             flex: 1,
@@ -885,7 +885,7 @@ function ProjectCard({
         <p
           style={{
             fontSize: 13,
-            color: "rgba(255,255,255,0.5)",
+            color: "rgba(34,36,38,0.5)",
             marginBottom: 12,
             fontStyle: "italic",
           }}
@@ -1014,7 +1014,7 @@ function AchievementCard({
         style={{
           fontSize: 15,
           fontWeight: 700,
-          color: "white",
+          color: "var(--text-primary)",
           marginBottom: ach.detail ? 8 : 0,
           lineHeight: 1.3,
         }}
@@ -1090,7 +1090,7 @@ function ContactSection({ data, onReset }: { data: ResumeData; onReset: () => vo
             fontFamily: "var(--font-mono), monospace",
             fontSize: 10,
             letterSpacing: "0.4em",
-            color: "#36E0C8",
+            color: "var(--green)",
             marginBottom: 20,
             textTransform: "uppercase",
             fontWeight: 600,
@@ -1104,7 +1104,7 @@ function ContactSection({ data, onReset }: { data: ResumeData; onReset: () => vo
             fontFamily: "var(--font-display), system-ui, sans-serif",
             fontSize: "clamp(40px, 8vw, 90px)",
             fontWeight: 900,
-            background: "linear-gradient(135deg, #fff 40%, #7C5CFF)",
+            background: "linear-gradient(135deg, var(--card) 40%, var(--accent-primary))",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             backgroundClip: "text",
@@ -1134,7 +1134,7 @@ function ContactSection({ data, onReset }: { data: ResumeData; onReset: () => vo
               display: "block",
               fontSize: "clamp(20px, 3.5vw, 40px)",
               fontWeight: 300,
-              color: "rgba(255,255,255,0.8)",
+              color: "rgba(34,36,38,0.8)",
               textDecoration: "none",
               marginBottom: 40,
               transition: "color 0.25s",
@@ -1142,7 +1142,7 @@ function ContactSection({ data, onReset }: { data: ResumeData; onReset: () => vo
             }}
             onMouseEnter={(e) => ((e.target as HTMLElement).style.color = VIOLET)}
             onMouseLeave={(e) =>
-              ((e.target as HTMLElement).style.color = "rgba(255,255,255,0.8)")
+              ((e.target as HTMLElement).style.color = "rgba(34,36,38,0.8)")
             }
           >
             {data.email}
@@ -1219,7 +1219,7 @@ export default function CinematicTemplate({
     <div
       style={{
         backgroundColor: "#000",
-        color: "white",
+        color: "var(--text-primary)",
         minHeight: "100vh",
         fontFamily: 'var(--font-body), system-ui, sans-serif',
         overflowX: "hidden",

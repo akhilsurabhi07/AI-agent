@@ -1,9 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+};
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { Toaster } from "sonner";
 import { AuthProvider } from "@/lib/auth-context";
 import PageTracker from "@/components/PageTracker";
+import { CursorGlow, ScrollProgressBar } from "@/components/landing/FloatingElements";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -159,6 +167,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <CursorGlow />
+        <ScrollProgressBar />
         <AuthProvider>
           <PageTracker />
           {children}
@@ -169,6 +179,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           strategy="afterInteractive"
           crossOrigin="anonymous"
         />
+        <Toaster theme="dark" position="bottom-right" richColors />
       </body>
     </html>
   );

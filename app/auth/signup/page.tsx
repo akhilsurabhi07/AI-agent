@@ -102,20 +102,20 @@ export default function SignupPage() {
     return (
       <>
         <style>{`body{margin:0}*,*::before,*::after{box-sizing:border-box}@keyframes popIn{0%{transform:scale(0)}60%{transform:scale(1.1)}100%{transform:scale(1)}}`}</style>
-        <div style={{ minHeight: '100vh', background: '#efece7', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-          <div style={{ textAlign: 'center', maxWidth: 380, width: '100%', background: '#faf7f4', border: '1px solid #e0dbd3', borderRadius: 24, padding: '48px 36px', boxShadow: '0 8px 40px rgba(0,0,0,0.08)' }}>
-            <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg,#dcfce7,#f0fdf4)', border: '2px solid #86efac', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', animation: 'popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both' }}>
+        <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+          <div style={{ textAlign: 'center', maxWidth: 380, width: '100%', background: 'var(--card)', border: '1px solid var(--border-subtle)', borderRadius: 24, padding: '48px 36px', boxShadow: '0 8px 40px rgba(0,0,0,0.08)' }}>
+            <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg,rgba(22,163,74,0.1),#f0fdf4)', border: '2px solid #86efac', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', animation: 'popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both' }}>
               <CheckCircle size={32} style={{ color: '#16a34a' }} />
             </div>
-            <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: 24, fontWeight: 800, color: '#1c1917', margin: '0 0 12px' }}>Check your inbox!</h2>
-            <p style={{ fontSize: 14, color: '#57534e', lineHeight: 1.7, margin: '0 0 8px' }}>
+            <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 12px' }}>Check your inbox!</h2>
+            <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7, margin: '0 0 8px' }}>
               We sent a confirmation link to
             </p>
-            <p style={{ fontSize: 15, fontWeight: 700, color: '#1c1917', margin: '0 0 28px' }}>{email}</p>
-            <p style={{ fontSize: 13, color: '#a8a29e', margin: '0 0 28px', lineHeight: 1.6 }}>
+            <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 28px' }}>{email}</p>
+            <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: '0 0 28px', lineHeight: 1.6 }}>
               Click the link in the email to activate your account. Check spam if you don&apos;t see it.
             </p>
-            <Link href="/auth/login" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700, color: '#5b52e8', textDecoration: 'none', padding: '10px 20px', border: '1.5px solid rgba(91,82,232,0.3)', borderRadius: 10 }}>
+            <Link href="/auth/login" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700, color: 'var(--accent-primary)', textDecoration: 'none', padding: '10px 20px', border: '1.5px solid rgba(200,169,81,0.3)', borderRadius: 10 }}>
               ← Back to sign in
             </Link>
           </div>
@@ -133,26 +133,26 @@ export default function SignupPage() {
         @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
 
         .su-input { transition: border-color 0.2s, box-shadow 0.2s; width: 100%; }
-        .su-input:focus { border-color: #5b52e8 !important; box-shadow: 0 0 0 3px rgba(91,82,232,0.12) !important; outline: none; }
+        .su-input:focus { border-color: var(--accent-primary) !important; box-shadow: 0 0 0 3px rgba(200,169,81,0.12) !important; outline: none; }
         .su-btn { transition: all 0.2s; }
-        .su-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(91,82,232,0.38) !important; }
+        .su-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(200,169,81,0.38) !important; }
         .oauth-btn {
-          transition: all 0.18s; border: 1.5px solid #e0dbd3; background: #fff;
+          transition: all 0.18s; border: 1.5px solid var(--border-subtle); background: var(--card);
           border-radius: 12px; cursor: pointer; display: flex; align-items: center;
           justify-content: center; gap: 9px; padding: 13px 16px; font-size: 14px;
           font-weight: 600; font-family: 'DM Sans', sans-serif; width: 100%;
         }
-        .oauth-btn:hover:not(:disabled) { border-color: #5b52e8; background: #f8f6ff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(91,82,232,0.10); }
+        .oauth-btn:hover:not(:disabled) { border-color: var(--accent-primary); background: #f8f6ff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(200,169,81,0.10); }
         .oauth-btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .form-fade { animation: fadeUp 0.3s ease both; }
 
         .signup-outer {
-          min-height: 100vh; background: #efece7;
+          min-height: 100vh; background: var(--bg);
           display: flex; align-items: center; justify-content: center;
           padding: 48px 20px; position: relative;
         }
         .signup-card {
-          background: #faf7f4; border: 1px solid #dedad3;
+          background: var(--card); border: 1px solid var(--border);
           border-radius: 22px; padding: 36px 36px 28px;
           box-shadow: 0 8px 40px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
         }
@@ -164,21 +164,21 @@ export default function SignupPage() {
 
       <div className="signup-outer">
         {/* Background pattern */}
-        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: 'radial-gradient(circle, #cdc8c0 1px, transparent 1px)', backgroundSize: '28px 28px', opacity: 0.45 }} />
-        <div style={{ position: 'absolute', top: -80, left: '50%', transform: 'translateX(-50%)', width: 700, height: 360, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(91,82,232,0.07) 0%, transparent 70%)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: 'radial-gradient(circle, var(--border) 1px, transparent 1px)', backgroundSize: '28px 28px', opacity: 0.45 }} />
+        <div style={{ position: 'absolute', top: -80, left: '50%', transform: 'translateX(-50%)', width: 700, height: 360, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(200,169,81,0.07) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
         <div style={{ position: 'relative', width: '100%', maxWidth: 460 }} className="form-fade">
 
           {/* Logo */}
           <div style={{ textAlign: 'center', marginBottom: 24 }}>
             <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none', marginBottom: 20 }}>
-              <div style={{ width: 44, height: 44, borderRadius: 13, background: 'linear-gradient(135deg, #5b52e8, #a78bfa)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px rgba(91,82,232,0.30)' }}>
-                <Zap size={20} fill="white" stroke="none" />
+              <div style={{ width: 44, height: 44, borderRadius: 13, background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-muted))', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px rgba(200,169,81,0.30)' }}>
+                <Zap size={20} fill="var(--text-primary)" stroke="none" />
               </div>
-              <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 22, fontWeight: 700, color: '#1c1917' }}>Resume<span style={{ color: '#5b52e8' }}>AI</span></span>
+              <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 22, fontWeight: 700, color: 'var(--text-primary)' }}>Resume<span style={{ color: 'var(--accent-primary)' }}>AI</span></span>
             </Link>
-            <h1 style={{ fontFamily: 'Syne, sans-serif', fontSize: 26, fontWeight: 800, color: '#1c1917', margin: '0 0 6px', letterSpacing: '-0.02em' }}>Create your account</h1>
-            <p style={{ fontSize: 13, color: '#78716c', margin: 0 }}>Free forever · No credit card needed</p>
+            <h1 style={{ fontFamily: 'Syne, sans-serif', fontSize: 26, fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 6px', letterSpacing: '-0.02em' }}>Create your account</h1>
+            <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: 0 }}>Free forever · No credit card needed</p>
           </div>
 
           <div className="signup-card">
@@ -190,59 +190,59 @@ export default function SignupPage() {
 
             {/* ── Social buttons ── */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 20 }}>
-              <button className="oauth-btn" onClick={handleGoogle} disabled={anyLoading} style={{ color: '#374151' }}>
+              <button className="oauth-btn" onClick={handleGoogle} disabled={anyLoading} style={{ color: 'var(--text-primary)' }}>
                 {gLoading
-                  ? <div style={{ width: 16, height: 16, border: '2px solid #e5e7eb', borderTopColor: '#4285F4', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+                  ? <div style={{ width: 16, height: 16, border: '2px solid var(--border-subtle)', borderTopColor: '#4285F4', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                   : <GoogleIcon />}
                 Google
               </button>
-              <button className="oauth-btn" onClick={handleGitHub} disabled={anyLoading} style={{ color: '#1c1917' }}>
+              <button className="oauth-btn" onClick={handleGitHub} disabled={anyLoading} style={{ color: 'var(--text-primary)' }}>
                 {ghLoading
-                  ? <div style={{ width: 16, height: 16, border: '2px solid #e5e7eb', borderTopColor: '#1c1917', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+                  ? <div style={{ width: 16, height: 16, border: '2px solid var(--border-subtle)', borderTopColor: 'var(--text-primary)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                   : <GitHubIcon />}
                 GitHub
               </button>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20 }}>
-              <div style={{ flex: 1, height: 1, background: '#e0dbd3' }} />
-              <span style={{ fontSize: 12, color: '#a8a29e', whiteSpace: 'nowrap' }}>or sign up with email</span>
-              <div style={{ flex: 1, height: 1, background: '#e0dbd3' }} />
+              <div style={{ flex: 1, height: 1, background: 'var(--border-subtle)' }} />
+              <span style={{ fontSize: 12, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>or sign up with email</span>
+              <div style={{ flex: 1, height: 1, background: 'var(--border-subtle)' }} />
             </div>
 
             <form onSubmit={handle}>
               <div style={{ marginBottom: 14 }}>
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: '#57534e', marginBottom: 7, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Full name</label>
+                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 7, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Full name</label>
                 <div style={{ position: 'relative' }}>
-                  <User size={14} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: '#a8a29e', pointerEvents: 'none' }} />
+                  <User size={14} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
                   <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Arjun Sharma" required className="su-input"
-                    style={{ paddingLeft: 42, paddingRight: 16, paddingTop: 13, paddingBottom: 13, borderRadius: 12, border: '1.5px solid #cdc8c0', background: '#efece7', color: '#1c1917', fontSize: 14, fontFamily: 'DM Sans, sans-serif' }} />
+                    style={{ paddingLeft: 42, paddingRight: 16, paddingTop: 13, paddingBottom: 13, borderRadius: 12, border: '1.5px solid var(--border)', background: 'var(--bg)', color: 'var(--text-primary)', fontSize: 14, fontFamily: 'DM Sans, sans-serif' }} />
                 </div>
               </div>
 
               <div style={{ marginBottom: 14 }}>
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: '#57534e', marginBottom: 7, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Email address</label>
+                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 7, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Email address</label>
                 <div style={{ position: 'relative' }}>
-                  <Mail size={14} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: '#a8a29e', pointerEvents: 'none' }} />
+                  <Mail size={14} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
                   <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required className="su-input"
-                    style={{ paddingLeft: 42, paddingRight: 16, paddingTop: 13, paddingBottom: 13, borderRadius: 12, border: '1.5px solid #cdc8c0', background: '#efece7', color: '#1c1917', fontSize: 14, fontFamily: 'DM Sans, sans-serif' }} />
+                    style={{ paddingLeft: 42, paddingRight: 16, paddingTop: 13, paddingBottom: 13, borderRadius: 12, border: '1.5px solid var(--border)', background: 'var(--bg)', color: 'var(--text-primary)', fontSize: 14, fontFamily: 'DM Sans, sans-serif' }} />
                 </div>
               </div>
 
               <div style={{ marginBottom: 22 }}>
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: '#57534e', marginBottom: 7, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Password</label>
+                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 7, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Password</label>
                 <div style={{ position: 'relative' }}>
-                  <Lock size={14} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: '#a8a29e', pointerEvents: 'none' }} />
+                  <Lock size={14} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
                   <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Min. 8 characters" required className="su-input"
-                    style={{ paddingLeft: 42, paddingRight: 16, paddingTop: 13, paddingBottom: 13, borderRadius: 12, border: '1.5px solid #cdc8c0', background: '#efece7', color: '#1c1917', fontSize: 14, fontFamily: 'DM Sans, sans-serif' }} />
+                    style={{ paddingLeft: 42, paddingRight: 16, paddingTop: 13, paddingBottom: 13, borderRadius: 12, border: '1.5px solid var(--border)', background: 'var(--bg)', color: 'var(--text-primary)', fontSize: 14, fontFamily: 'DM Sans, sans-serif' }} />
                 </div>
                 {/* Password strength bar */}
                 {password.length > 0 && (
                   <div style={{ marginTop: 8 }}>
-                    <div style={{ height: 3, borderRadius: 99, background: '#e0dbd3', overflow: 'hidden' }}>
+                    <div style={{ height: 3, borderRadius: 99, background: 'var(--border-subtle)', overflow: 'hidden' }}>
                       <div style={{ height: '100%', borderRadius: 99, transition: 'width 0.3s, background 0.3s', width: password.length >= 8 ? (password.length >= 12 ? '100%' : '66%') : '33%', background: password.length >= 8 ? (password.length >= 12 ? '#16a34a' : '#d97706') : '#ef4444' }} />
                     </div>
-                    <p style={{ fontSize: 11, color: password.length >= 8 ? '#57534e' : '#ef4444', margin: '4px 0 0' }}>
+                    <p style={{ fontSize: 11, color: password.length >= 8 ? 'var(--text-secondary)' : '#ef4444', margin: '4px 0 0' }}>
                       {password.length >= 12 ? '✓ Strong password' : password.length >= 8 ? '⚠ Good — try adding numbers or symbols' : `${8 - password.length} more characters needed`}
                     </p>
                   </div>
@@ -250,26 +250,27 @@ export default function SignupPage() {
               </div>
 
               <button type="submit" disabled={anyLoading} className="su-btn"
-                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '15px', borderRadius: 12, background: 'linear-gradient(135deg,#5b52e8,#4338ca)', color: 'white', fontSize: 14, fontWeight: 700, border: 'none', cursor: anyLoading ? 'not-allowed' : 'pointer', boxShadow: '0 4px 16px rgba(91,82,232,0.30)', fontFamily: 'DM Sans, sans-serif', opacity: anyLoading ? 0.7 : 1 }}>
+                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '15px', borderRadius: 12, background: 'linear-gradient(135deg,var(--accent-primary),var(--accent-primary))', color: 'var(--text-primary)', fontSize: 14, fontWeight: 700, border: 'none', cursor: anyLoading ? 'not-allowed' : 'pointer', boxShadow: '0 4px 16px rgba(200,169,81,0.30)', fontFamily: 'DM Sans, sans-serif', opacity: anyLoading ? 0.7 : 1 }}>
                 {loading
-                  ? <div style={{ width: 18, height: 18, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+                  ? <div style={{ width: 18, height: 18, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'var(--text-primary)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                   : <>Create free account <ArrowRight size={15} /></>}
               </button>
             </form>
 
-            <p style={{ textAlign: 'center', fontSize: 11, color: '#a8a29e', marginTop: 16, lineHeight: 1.7 }}>
+            <p style={{ textAlign: 'center', fontSize: 11, color: 'var(--text-muted)', marginTop: 16, lineHeight: 1.7 }}>
               By signing up you agree to our{' '}
-              <Link href="/terms" style={{ color: '#5b52e8', fontWeight: 600, textDecoration: 'none' }}>Terms</Link> and{' '}
-              <Link href="/privacy" style={{ color: '#5b52e8', fontWeight: 600, textDecoration: 'none' }}>Privacy Policy</Link>
+              <Link href="/terms" style={{ color: 'var(--accent-primary)', fontWeight: 600, textDecoration: 'none' }}>Terms</Link> and{' '}
+              <Link href="/privacy" style={{ color: 'var(--accent-primary)', fontWeight: 600, textDecoration: 'none' }}>Privacy Policy</Link>
             </p>
           </div>
 
-          <p style={{ textAlign: 'center', fontSize: 13, color: '#57534e', marginTop: 20 }}>
+          <p style={{ textAlign: 'center', fontSize: 13, color: 'var(--text-secondary)', marginTop: 20 }}>
             Already have an account?{' '}
-            <Link href="/auth/login" style={{ color: '#5b52e8', fontWeight: 700, textDecoration: 'none' }}>Sign in →</Link>
+            <Link href="/auth/login" style={{ color: 'var(--accent-primary)', fontWeight: 700, textDecoration: 'none' }}>Sign in →</Link>
           </p>
         </div>
       </div>
     </>
   );
 }
+

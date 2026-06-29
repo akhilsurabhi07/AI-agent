@@ -87,10 +87,10 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
   // Premium = Gold UI, Pro = Blue UI
   const isPremium = plan === 'premium';
   const isPro     = plan === 'pro';
-  const planColor  = isPremium ? '#d4a017' : isPro ? '#3b82f6' : '#5b52e8';
-  const planColor2 = isPremium ? '#f59e0b' : isPro ? '#6366f1' : '#a78bfa';
-  const planBg     = isPremium ? 'rgba(212,160,23,0.09)'  : isPro ? 'rgba(59,130,246,0.08)'  : 'rgba(91,82,232,0.08)';
-  const planBorder = isPremium ? 'rgba(212,160,23,0.28)'  : isPro ? 'rgba(59,130,246,0.25)'  : 'rgba(91,82,232,0.22)';
+  const planColor  = isPremium ? '#d4a017' : isPro ? 'var(--accent-primary)' : 'var(--accent-primary)';
+  const planColor2 = isPremium ? '#f59e0b' : isPro ? '#6366f1' : 'var(--accent-muted)';
+  const planBg     = isPremium ? 'rgba(212,160,23,0.09)'  : isPro ? 'rgba(59,130,246,0.08)'  : 'rgba(200,169,81,0.08)';
+  const planBorder = isPremium ? 'rgba(212,160,23,0.28)'  : isPro ? 'rgba(59,130,246,0.25)'  : 'rgba(200,169,81,0.22)';
   const planIcon   = isPremium ? '👑' : plan === 'topup' ? '✨' : '⚡';
   const planCredits = isPremium ? 500 : isPro ? 100 : credits ?? 0;
 
@@ -332,7 +332,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
         .pm-pay-btn:hover:not(:disabled) { transform:translateY(-2px); filter:brightness(1.06); }
         .pm-pay-btn:disabled { opacity:0.65; cursor:not-allowed; }
         .pm-method { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
-          padding:10px 4px; border-radius:12px; background:#faf7f4; border:1px solid #e0dbd3; height:62px; min-width:0; }
+          padding:10px 4px; border-radius:12px; background:var(--card); border:1px solid var(--border-subtle); height:62px; min-width:0; }
         .pm-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 22px; }
         @media (max-width: 480px) {
           .pm-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -343,7 +343,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
       <div
         onClick={e => e.stopPropagation()}
         style={{
-          background: 'white', borderRadius: 24, width: '100%', maxWidth: 480,
+          background: "var(--card)", borderRadius: 24, width: '100%', maxWidth: 480,
           boxShadow: '0 32px 80px rgba(0,0,0,0.26)', overflow: 'hidden',
         }}
       >
@@ -356,16 +356,16 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                 {planIcon} {planName}{plan !== 'topup' ? ' Plan' : ''}
               </span>
             </div>
-            <h2 style={{ fontFamily: 'Syne,sans-serif', fontSize: 22, fontWeight: 800, color: '#1c1917', margin: 0, letterSpacing: '-0.02em' }}>
+            <h2 style={{ fontFamily: 'Syne,sans-serif', fontSize: 22, fontWeight: 800, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.02em' }}>
               Complete Payment
             </h2>
-            <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans,sans-serif', marginTop: 5, marginBottom: 0 }}>
+            <p style={{ fontSize: 13, color: 'var(--text-secondary)', fontFamily: 'DM Sans,sans-serif', marginTop: 5, marginBottom: 0 }}>
               Secured by Razorpay{isSubscription ? ' · Auto-renews monthly' : ' · One-time payment'}
             </p>
           </div>
           <button
             onClick={onClose}
-            style={{ width: 34, height: 34, borderRadius: 10, background: '#efece7', border: 'none', cursor: 'pointer', fontSize: 16, color: '#57534e', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+            style={{ width: 34, height: 34, borderRadius: 10, background: 'var(--bg)', border: 'none', cursor: 'pointer', fontSize: 16, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
           >✕</button>
         </div>
 
@@ -373,16 +373,16 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
         <div style={{ margin: '18px 28px 0', padding: '16px 20px', background: planBg, border: `1px solid ${planBorder}`, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
             <p style={{ fontSize: 11, fontWeight: 700, color: planColor, fontFamily: 'DM Sans,sans-serif', textTransform: 'uppercase', letterSpacing: '0.08em', margin: '0 0 3px' }}>Amount</p>
-            <p style={{ fontSize: 30, fontWeight: 800, color: '#1c1917', fontFamily: 'Syne,sans-serif', margin: 0, lineHeight: 1 }}>
+            <p style={{ fontSize: 30, fontWeight: 800, color: 'var(--text-primary)', fontFamily: 'Syne,sans-serif', margin: 0, lineHeight: 1 }}>
               ₹{price}
               {isSubscription && (
-                <span style={{ fontSize: 13, fontWeight: 400, color: '#a8a29e', marginLeft: 5, fontFamily: 'DM Sans,sans-serif' }}>/month</span>
+                <span style={{ fontSize: 13, fontWeight: 400, color: 'var(--text-muted)', marginLeft: 5, fontFamily: 'DM Sans,sans-serif' }}>/month</span>
               )}
             </p>
           </div>
           <div style={{ textAlign: 'right' }}>
-            <p style={{ fontSize: 11, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', margin: '0 0 3px' }}>Includes</p>
-            <p style={{ fontSize: 12, fontWeight: 600, color: '#374151', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>{includesText}</p>
+            <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif', margin: '0 0 3px' }}>Includes</p>
+            <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'DM Sans,sans-serif', margin: 0 }}>{includesText}</p>
           </div>
         </div>
 
@@ -400,7 +400,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                 </div>
               )}
 
-              <p style={{ fontSize: 11, fontWeight: 700, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'DM Sans,sans-serif', margin: '0 0 12px' }}>
+              <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'DM Sans,sans-serif', margin: '0 0 12px' }}>
                 Pay with
               </p>
               <div className="pm-grid">
@@ -413,8 +413,8 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                       onClick={() => { setSelectedMethod(m.label); if (m.label === 'Cards' || m.label === 'Netbank') setVpa(''); }}
                       style={{
                         cursor: 'pointer',
-                        border: isSelected ? `2px solid ${planColor}` : '1px solid #e0dbd3',
-                        background: isSelected ? 'rgba(91,82,232,0.04)' : '#faf7f4',
+                        border: isSelected ? `2px solid ${planColor}` : '1px solid var(--border-subtle)',
+                        background: isSelected ? 'rgba(200,169,81,0.04)' : 'var(--card)',
                         transform: isSelected ? 'scale(1.02)' : 'none',
                         transition: 'all 0.15s ease',
                       }}
@@ -425,7 +425,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                           <img src={m.image} alt={m.label} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: m.label === 'GPay' ? '50%' : '4px' }} />
                         </div>
                       )}
-                      <span style={{ fontSize: 9, fontWeight: 600, color: '#57534e', fontFamily: 'DM Sans,sans-serif', whiteSpace: 'nowrap' }}>{m.label}</span>
+                      <span style={{ fontSize: 9, fontWeight: 600, color: 'var(--text-secondary)', fontFamily: 'DM Sans,sans-serif', whiteSpace: 'nowrap' }}>{m.label}</span>
                     </div>
                   );
                 })}
@@ -433,7 +433,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
 
               {['GPay', 'PhonePe', 'Paytm', 'UPI'].includes(selectedMethod) && (
                 <div style={{ marginTop: 12, marginBottom: 16 }}>
-                  <label style={{ fontSize: 10, fontWeight: 700, color: '#78716c', display: 'block', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.05em', fontFamily: 'DM Sans, sans-serif' }}>
+                  <label style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-secondary)', display: 'block', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.05em', fontFamily: 'DM Sans, sans-serif' }}>
                     {selectedMethod === 'UPI' ? 'Enter UPI ID (Required)' : `Enter ${selectedMethod} UPI ID (Optional)`}
                   </label>
                   <input
@@ -449,9 +449,9 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                       width: '100%',
                       padding: '12px 14px',
                       borderRadius: 10,
-                      border: '1px solid #e0dbd3',
-                      background: '#faf7f4',
-                      color: '#1c1917',
+                      border: '1px solid var(--border-subtle)',
+                      background: 'var(--card)',
+                      color: 'var(--text-primary)',
                       fontSize: 13,
                       outline: 'none',
                       fontFamily: 'DM Sans, sans-serif',
@@ -459,7 +459,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                     }}
                   />
                   {selectedMethod !== 'UPI' && (
-                    <p style={{ fontSize: 10, color: '#a8a29e', margin: '4px 0 0', fontFamily: 'DM Sans, sans-serif' }}>
+                    <p style={{ fontSize: 10, color: 'var(--text-muted)', margin: '4px 0 0', fontFamily: 'DM Sans, sans-serif' }}>
                       💡 Leave blank to launch the {selectedMethod} app directly.
                     </p>
                   )}
@@ -471,17 +471,17 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                 onClick={handlePay}
                 disabled={selectedMethod === 'UPI' && !vpa.trim()}
                 style={{
-                  background: (selectedMethod === 'UPI' && !vpa.trim()) ? '#d8d3cb' : planColor,
-                  color: (selectedMethod === 'UPI' && !vpa.trim()) ? '#a8a29e' : 'white',
+                  background: (selectedMethod === 'UPI' && !vpa.trim()) ? 'var(--border)' : planColor,
+                  color: (selectedMethod === 'UPI' && !vpa.trim()) ? 'var(--text-muted)' : 'var(--text-primary)',
                   boxShadow: (selectedMethod === 'UPI' && !vpa.trim()) ? 'none' : `0 6px 20px ${planColor}44`,
                   cursor: (selectedMethod === 'UPI' && !vpa.trim()) ? 'not-allowed' : 'pointer',
                 }}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" strokeWidth="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 Pay ₹{price}{isSubscription ? '/month' : ''} with Razorpay
               </button>
 
-              <p style={{ fontSize: 11, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', textAlign: 'center', marginTop: 14, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif', textAlign: 'center', marginTop: 14, lineHeight: 1.7 }}>
                 🔒 256-bit SSL · PCI DSS compliant · No card data stored on our servers
               </p>
             </>
@@ -490,9 +490,9 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
           {/* ── loading ── */}
           {step === 'loading' && (
             <div style={{ textAlign: 'center', padding: '28px 0' }}>
-              <div style={{ width: 52, height: 52, border: `3px solid rgba(91,82,232,0.18)`, borderTopColor: planColor, borderRadius: '50%', animation: 'spin 0.75s linear infinite', margin: '0 auto 18px' }} />
-              <p style={{ fontSize: 15, fontWeight: 700, color: '#1c1917', fontFamily: 'DM Sans,sans-serif', margin: '0 0 6px' }}>Opening Razorpay Checkout…</p>
-              <p style={{ fontSize: 12, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', margin: '0 0 12px' }}>A secure payment popup will appear shortly</p>
+              <div style={{ width: 52, height: 52, border: `3px solid rgba(200,169,81,0.18)`, borderTopColor: planColor, borderRadius: '50%', animation: 'spin 0.75s linear infinite', margin: '0 auto 18px' }} />
+              <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'DM Sans,sans-serif', margin: '0 0 6px' }}>Opening Razorpay Checkout…</p>
+              <p style={{ fontSize: 12, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif', margin: '0 0 12px' }}>A secure payment popup will appear shortly</p>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 14px', borderRadius: 99, background: '#f0fdf4', border: '1px solid #86efac' }}>
                 <span style={{ fontSize: 10 }}>🔒</span>
                 <span style={{ fontSize: 11, fontWeight: 600, color: '#166534', fontFamily: 'DM Sans,sans-serif' }}>256-bit SSL · Powered by Razorpay</span>
@@ -514,11 +514,11 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                 <div key={i} className="pm-particle" style={{ left: p.left, bottom: 20, width: p.size, height: p.size, background: p.color, animationDelay: p.delay }} />
               ))}
               {isPro && [
-                { left: '15%', delay: '0s', color: '#3b82f6', size: 8 },
+                { left: '15%', delay: '0s', color: 'var(--accent-primary)', size: 8 },
                 { left: '30%', delay: '0.25s', color: '#6366f1', size: 6 },
-                { left: '55%', delay: '0.1s', color: '#60a5fa', size: 10 },
-                { left: '75%', delay: '0.35s', color: '#3b82f6', size: 7 },
-                { left: '90%', delay: '0.2s', color: '#818cf8', size: 9 },
+                { left: '55%', delay: '0.1s', color: 'var(--accent-muted)', size: 10 },
+                { left: '75%', delay: '0.35s', color: 'var(--accent-primary)', size: 7 },
+                { left: '90%', delay: '0.2s', color: 'var(--accent-primary)', size: 9 },
               ].map((p, i) => (
                 <div key={i} className="pm-particle" style={{ left: p.left, bottom: 20, width: p.size, height: p.size, background: p.color, animationDelay: p.delay }} />
               ))}
@@ -531,7 +531,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                 background: isPremium
                   ? 'linear-gradient(135deg, #f59e0b, #d4a017, #fbbf24, #d97706)'
                   : isPro
-                  ? 'linear-gradient(135deg, #3b82f6, #6366f1, #60a5fa, #4f46e5)'
+                  ? 'linear-gradient(135deg, var(--accent-primary), #6366f1, var(--accent-muted), var(--accent-primary))'
                   : 'rgba(22,163,74,0.10)',
                 backgroundSize: isPremium || isPro ? '300% 300%' : undefined,
                 animationName: isPremium ? 'popIn, goldGlow, goldShimmer' : isPro ? 'popIn, blueGlow, goldShimmer' : 'popIn',
@@ -548,8 +548,8 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                 background: isPremium
                   ? 'linear-gradient(90deg, #d97706, #f59e0b, #d4a017)'
                   : isPro
-                  ? 'linear-gradient(90deg, #3b82f6, #6366f1)'
-                  : '#1c1917',
+                  ? 'linear-gradient(90deg, var(--accent-primary), #6366f1)'
+                  : 'var(--text-primary)',
                 WebkitBackgroundClip: isPremium || isPro ? 'text' : undefined,
                 WebkitTextFillColor: isPremium || isPro ? 'transparent' : undefined,
                 backgroundClip: isPremium || isPro ? 'text' : undefined,
@@ -561,16 +561,16 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
               <div style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6,
                 padding: '5px 16px', borderRadius: 99, margin: '0 0 12px',
-                background: isPremium ? 'linear-gradient(90deg,#fef3c7,#fde68a)' : isPro ? 'linear-gradient(90deg,#dbeafe,#e0e7ff)' : 'rgba(91,82,232,0.1)',
-                border: `1px solid ${isPremium ? '#f59e0b' : isPro ? '#6366f1' : '#5b52e8'}`,
+                background: isPremium ? 'linear-gradient(90deg,rgba(217,119,6,0.1),#fde68a)' : isPro ? 'linear-gradient(90deg,rgba(200,169,81,0.1),#e0e7ff)' : 'rgba(200,169,81,0.1)',
+                border: `1px solid ${isPremium ? '#f59e0b' : isPro ? '#6366f1' : 'var(--accent-primary)'}`,
                 animation: 'pulse 2s ease-in-out infinite',
               }}>
-                <span style={{ fontSize: 12, fontWeight: 800, color: isPremium ? '#92400e' : isPro ? '#3730a3' : '#4f46e5', fontFamily: 'DM Sans,sans-serif' }}>
+                <span style={{ fontSize: 12, fontWeight: 800, color: isPremium ? '#92400e' : isPro ? 'var(--accent-secondary)' : 'var(--accent-primary)', fontFamily: 'DM Sans,sans-serif' }}>
                   {isPremium ? '✦ 500 AI Credits / month' : isPro ? '✦ 100 AI Credits / month' : `✦ ${credits?.toLocaleString()} AI Credits`}
                 </span>
               </div>
 
-              <p style={{ fontSize: 13, color: '#57534e', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.7, margin: '0 0 20px', padding: '0 8px' }}>
+              <p style={{ fontSize: 13, color: 'var(--text-secondary)', fontFamily: 'DM Sans,sans-serif', lineHeight: 1.7, margin: '0 0 20px', padding: '0 8px' }}>
                 {successMsg}
               </p>
 
@@ -581,9 +581,9 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
                   background: isPremium
                     ? 'linear-gradient(90deg, #d97706, #f59e0b, #d4a017)'
                     : isPro
-                    ? 'linear-gradient(90deg, #3b82f6, #6366f1)'
+                    ? 'linear-gradient(90deg, var(--accent-primary), #6366f1)'
                     : '#16a34a',
-                  color: 'white', fontSize: 15, fontWeight: 700,
+                  color: 'var(--text-primary)', fontSize: 15, fontWeight: 700,
                   border: 'none', cursor: 'pointer',
                   fontFamily: 'DM Sans,sans-serif',
                   boxShadow: isPremium ? '0 6px 24px rgba(212,160,23,0.45)' : isPro ? '0 6px 24px rgba(59,130,246,0.40)' : '0 4px 16px rgba(22,163,74,0.30)',
@@ -601,7 +601,7 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
               <div style={{ width: 72, height: 72, borderRadius: 22, background: 'rgba(220,38,38,0.08)', border: '1px solid rgba(220,38,38,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34, margin: '0 auto 18px' }}>
                 ❌
               </div>
-              <h3 style={{ fontFamily: 'Syne,sans-serif', fontSize: 20, fontWeight: 800, color: '#1c1917', margin: '0 0 10px' }}>
+              <h3 style={{ fontFamily: 'Syne,sans-serif', fontSize: 20, fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 10px' }}>
                 Payment Failed
               </h3>
               {error && (
@@ -612,19 +612,19 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
               <div style={{ display: 'flex', gap: 10 }}>
                 <button
                   onClick={retry}
-                  style={{ flex: 1, padding: '13px', borderRadius: 12, background: planColor, color: 'white', fontSize: 14, fontWeight: 700, border: 'none', cursor: 'pointer', fontFamily: 'DM Sans,sans-serif', boxShadow: `0 4px 14px ${planColor}40`, transition: 'all 0.2s' }}
+                  style={{ flex: 1, padding: '13px', borderRadius: 12, background: planColor, color: 'var(--text-primary)', fontSize: 14, fontWeight: 700, border: 'none', cursor: 'pointer', fontFamily: 'DM Sans,sans-serif', boxShadow: `0 4px 14px ${planColor}40`, transition: 'all 0.2s' }}
                 >
                   Try Again
                 </button>
                 <button
                   onClick={onClose}
-                  style={{ flex: 1, padding: '13px', borderRadius: 12, background: '#efece7', color: '#57534e', fontSize: 14, fontWeight: 600, border: '1px solid #dedad3', cursor: 'pointer', fontFamily: 'DM Sans,sans-serif' }}
+                  style={{ flex: 1, padding: '13px', borderRadius: 12, background: 'var(--bg)', color: 'var(--text-secondary)', fontSize: 14, fontWeight: 600, border: '1px solid var(--border)', cursor: 'pointer', fontFamily: 'DM Sans,sans-serif' }}
                 >
                   Cancel
                 </button>
               </div>
-              <p style={{ fontSize: 11, color: '#a8a29e', fontFamily: 'DM Sans,sans-serif', marginTop: 14 }}>
-                Need help? Contact <a href="mailto:admin@reshire.in" style={{ color: '#5b52e8', textDecoration: 'none', fontWeight: 600 }}>admin@reshire.in</a>
+              <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'DM Sans,sans-serif', marginTop: 14 }}>
+                Need help? Contact <a href="mailto:admin@reshire.in" style={{ color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 600 }}>admin@reshire.in</a>
               </p>
             </div>
           )}
@@ -634,3 +634,4 @@ export default function PaymentModal({ plan, planName, price, credits, onClose, 
     </div>
   );
 }
+

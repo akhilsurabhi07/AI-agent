@@ -75,7 +75,7 @@ export default function MinimalTemplate({
             {!isPublic && onPublish && (
               <button
                 onClick={onPublish}
-                className="inline-flex items-center gap-1.5 bg-[#7C5CFF] text-white hover:bg-[#7C5CFF]/90 px-4 py-2 rounded-full text-xs font-medium transition-all"
+                className="inline-flex items-center gap-1.5 bg-[var(--accent-primary)] text-var(--text-primary) hover:bg-[var(--accent-primary)]/90 px-4 py-2 rounded-full text-xs font-medium transition-all"
               >
                 <Globe size={12} />
                 Publish
@@ -134,7 +134,7 @@ export default function MinimalTemplate({
           <div className="mt-10 flex gap-4 flex-wrap">
             <button
               onClick={() => scrollTo("contact")}
-              className="inline-flex items-center justify-center bg-[#111111] text-white hover:bg-black/90 px-6 py-3 rounded-full text-sm font-medium transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center bg-[#111111] text-var(--text-primary) hover:bg-black/90 px-6 py-3 rounded-full text-sm font-medium transition-all hover:-translate-y-0.5"
             >
               Get in touch
             </button>
@@ -153,7 +153,7 @@ export default function MinimalTemplate({
         <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
           <div className="flex flex-col items-center text-center">
             <Reveal>
-              <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
+              <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent-primary)] mb-8 font-mono">
                 About
               </p>
             </Reveal>
@@ -190,8 +190,8 @@ export default function MinimalTemplate({
             <Reveal delay={0.18}>
               <div className="mt-10 md:mt-0 space-y-4">
                 {data.education.length > 0 && (
-                  <div className="border border-black/10 rounded-xl p-6 bg-white/60">
-                    <p className="text-xs uppercase tracking-[0.3em] text-[#36E0C8] mb-4 font-mono">
+                  <div className="border border-black/10 rounded-xl p-6 bg-var(--text-primary)/60">
+                    <p className="text-xs uppercase tracking-[0.3em] text-[var(--green)] mb-4 font-mono">
                       Education
                     </p>
                     <div className="space-y-4">
@@ -213,15 +213,15 @@ export default function MinimalTemplate({
                 )}
 
                 {(data.email || data.phone || data.website) && (
-                  <div className="border border-black/10 rounded-xl p-6 bg-white/60">
-                    <p className="text-xs uppercase tracking-[0.3em] text-[#36E0C8] mb-4 font-mono">
+                  <div className="border border-black/10 rounded-xl p-6 bg-var(--text-primary)/60">
+                    <p className="text-xs uppercase tracking-[0.3em] text-[var(--green)] mb-4 font-mono">
                       Contact
                     </p>
                     <div className="space-y-2 text-sm">
                       {data.email && (
                         <a
                           href={`mailto:${data.email}`}
-                          className="block text-[#333] hover:text-[#7C5CFF] transition-colors truncate"
+                          className="block text-[#333] hover:text-[var(--accent-primary)] transition-colors truncate"
                         >
                           {data.email}
                         </a>
@@ -229,7 +229,7 @@ export default function MinimalTemplate({
                       {data.phone && (
                         <a
                           href={`tel:${data.phone}`}
-                          className="block text-[#333] hover:text-[#7C5CFF] transition-colors"
+                          className="block text-[#333] hover:text-[var(--accent-primary)] transition-colors"
                         >
                           {data.phone}
                         </a>
@@ -239,7 +239,7 @@ export default function MinimalTemplate({
                           href={data.website}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="block text-[#333] hover:text-[#7C5CFF] transition-colors truncate"
+                          className="block text-[#333] hover:text-[var(--accent-primary)] transition-colors truncate"
                         >
                           {data.website}
                         </a>
@@ -258,7 +258,7 @@ export default function MinimalTemplate({
         <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
           <div className="flex flex-col items-center text-center">
             <Reveal>
-              <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
+              <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent-primary)] mb-8 font-mono">
                 Experience
               </p>
             </Reveal>
@@ -297,7 +297,7 @@ export default function MinimalTemplate({
                       {exp.highlights.map((h, j) => (
                         <li
                           key={j}
-                          className="text-[#444] text-sm before:content-['→'] before:mr-2 before:text-[#7C5CFF] flex"
+                          className="text-[#444] text-sm before:content-['→'] before:mr-2 before:text-[var(--accent-primary)] flex"
                         >
                           <span>{h}</span>
                         </li>
@@ -316,7 +316,7 @@ export default function MinimalTemplate({
         <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
           <div className="flex flex-col items-center text-center">
             <Reveal>
-              <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
+              <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent-primary)] mb-8 font-mono">
                 Skills
               </p>
             </Reveal>
@@ -331,14 +331,14 @@ export default function MinimalTemplate({
             {data.skills.map((group, i) => (
               <Reveal key={i} delay={0.05 * i}>
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-[#36E0C8] mb-3 font-mono">
+                  <p className="text-xs uppercase tracking-widest text-[var(--green)] mb-3 font-mono">
                     {group.category}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {group.items.map((item) => (
                       <span
                         key={item}
-                        className="border border-black/15 rounded-full text-sm px-3 py-1 hover:border-[#7C5CFF] hover:text-[#7C5CFF] transition-colors cursor-default"
+                        className="border border-black/15 rounded-full text-sm px-3 py-1 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors cursor-default"
                       >
                         {item}
                       </span>
@@ -356,7 +356,7 @@ export default function MinimalTemplate({
         <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
           <div className="flex flex-col items-center text-center">
             <Reveal>
-              <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
+              <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent-primary)] mb-8 font-mono">
                 Projects
               </p>
             </Reveal>
@@ -370,10 +370,10 @@ export default function MinimalTemplate({
           <div className="md:grid md:grid-cols-2 gap-6 space-y-6 md:space-y-0">
             {data.projects.map((project, i) => (
               <Reveal key={i} delay={0.06 * i}>
-                <div className="bg-white border border-black/10 rounded-2xl p-8 hover:shadow-lg hover:border-[#7C5CFF]/30 transition-all group h-full flex flex-col">
+                <div className="bg-var(--text-primary) border border-black/10 rounded-2xl p-8 hover:shadow-lg hover:border-[var(--accent-primary)]/30 transition-all group h-full flex flex-col">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="font-display font-bold text-2xl group-hover:text-[#7C5CFF] transition-colors">
+                      <h3 className="font-display font-bold text-2xl group-hover:text-[var(--accent-primary)] transition-colors">
                         {project.name}
                       </h3>
                       {project.tagline && (
@@ -387,7 +387,7 @@ export default function MinimalTemplate({
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#999] hover:text-[#7C5CFF] transition-colors shrink-0 mt-1"
+                        className="text-[#999] hover:text-[var(--accent-primary)] transition-colors shrink-0 mt-1"
                       >
                         <ExternalLink size={16} />
                       </a>
@@ -423,7 +423,7 @@ export default function MinimalTemplate({
           <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
             <div className="flex flex-col items-center text-center">
               <Reveal>
-                <p className="text-xs uppercase tracking-[0.3em] text-[#7C5CFF] mb-8 font-mono">
+                <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent-primary)] mb-8 font-mono">
                   Achievements
                 </p>
               </Reveal>
@@ -437,14 +437,14 @@ export default function MinimalTemplate({
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {data.achievements.map((ach, i) => (
                 <Reveal key={i} delay={0.07 * i}>
-                  <div className="bg-white border border-black/10 rounded-xl p-6 text-center">
+                  <div className="bg-var(--text-primary) border border-black/10 rounded-xl p-6 text-center">
                     {ach.metric !== undefined ? (
-                      <p className="text-4xl font-display font-black text-[#7C5CFF]">
+                      <p className="text-4xl font-display font-black text-[var(--accent-primary)]">
                         {ach.metric}
                         {ach.metricSuffix ?? ""}
                       </p>
                     ) : (
-                      <p className="text-4xl font-display font-black text-[#7C5CFF]">
+                      <p className="text-4xl font-display font-black text-[var(--accent-primary)]">
                         ✦
                       </p>
                     )}
@@ -466,14 +466,14 @@ export default function MinimalTemplate({
       <section id="contact" className="border-t border-black/10">
         <div style={{ maxWidth: 1024, margin: "0 auto", padding: "80px 32px" }}>
           <Reveal>
-            <div className="bg-[#111111] text-white rounded-3xl p-16 mt-0 text-center">
-              <p className="text-xs uppercase tracking-[0.3em] text-white/40 mb-4 font-mono">
+            <div className="bg-[#111111] text-var(--text-primary) rounded-3xl p-16 mt-0 text-center">
+              <p className="text-xs uppercase tracking-[0.3em] text-var(--text-primary)/40 mb-4 font-mono">
                 Let's connect
               </p>
               <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
                 Got a project in mind?
               </h2>
-              <p className="text-white/60 mb-8 text-lg max-w-md mx-auto">
+              <p className="text-var(--text-primary)/60 mb-8 text-lg max-w-md mx-auto">
                 I&apos;m always open to interesting conversations and new
                 opportunities.
               </p>
@@ -481,7 +481,7 @@ export default function MinimalTemplate({
               {data.email && (
                 <a
                   href={`mailto:${data.email}`}
-                  className="text-2xl text-[#ccc] hover:text-white border-b border-white/20 hover:border-white transition-colors pb-0.5 inline-block"
+                  className="text-2xl text-[#ccc] hover:text-var(--text-primary) border-b border-var(--text-primary)/20 hover:border-var(--text-primary) transition-colors pb-0.5 inline-block"
                 >
                   {data.email}
                 </a>
@@ -503,11 +503,11 @@ export default function MinimalTemplate({
                 </div>
               )}
 
-              <div className="mt-12 pt-8 border-t border-white/10 flex justify-between items-center text-xs text-white/30 flex-wrap gap-3">
+              <div className="mt-12 pt-8 border-t border-var(--text-primary)/10 flex justify-between items-center text-xs text-var(--text-primary)/30 flex-wrap gap-3">
                 <span>{data.name}</span>
                 <button
                   onClick={onReset}
-                  className="hover:text-white/60 transition-colors cursor-pointer"
+                  className="hover:text-var(--text-primary)/60 transition-colors cursor-pointer"
                 >
                   ← Change template
                 </button>

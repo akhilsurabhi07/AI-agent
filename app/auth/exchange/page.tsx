@@ -69,7 +69,7 @@ function ExchangeHandler() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#efece7', gap: 0 }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)', gap: 0 }}>
       <style>{`
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
@@ -77,21 +77,21 @@ function ExchangeHandler() {
 
       {/* Logo */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32 }}>
-        <div style={{ width: 44, height: 44, borderRadius: 13, background: 'linear-gradient(135deg, #5b52e8, #a78bfa)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px rgba(91,82,232,0.30)' }}>
-          <Zap size={20} fill="white" stroke="none" />
+        <div style={{ width: 44, height: 44, borderRadius: 13, background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-muted))', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px rgba(200,169,81,0.30)' }}>
+          <Zap size={20} fill="var(--text-primary)" stroke="none" />
         </div>
-        <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 22, fontWeight: 700, color: '#1c1917' }}>
-          Resume<span style={{ color: '#5b52e8' }}>AI</span>
+        <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 22, fontWeight: 700, color: 'var(--text-primary)' }}>
+          Resume<span style={{ color: 'var(--accent-primary)' }}>AI</span>
         </span>
       </div>
 
       {/* Spinner */}
-      <div style={{ width: 44, height: 44, border: '3px solid rgba(91,82,232,0.15)', borderTopColor: '#5b52e8', borderRadius: '50%', animation: 'spin 0.75s linear infinite', marginBottom: 20 }} />
+      <div style={{ width: 44, height: 44, border: '3px solid rgba(200,169,81,0.15)', borderTopColor: 'var(--accent-primary)', borderRadius: '50%', animation: 'spin 0.75s linear infinite', marginBottom: 20 }} />
 
-      <p style={{ fontFamily: 'Syne, sans-serif', fontSize: 17, fontWeight: 700, color: '#1c1917', margin: '0 0 6px' }}>
+      <p style={{ fontFamily: 'Syne, sans-serif', fontSize: 17, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 6px' }}>
         Signing you in…
       </p>
-      <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 13, color: '#a8a29e', margin: 0, animation: 'pulse 2s ease-in-out infinite' }}>
+      <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 13, color: 'var(--text-muted)', margin: 0, animation: 'pulse 2s ease-in-out infinite' }}>
         Please wait, do not close this tab
       </p>
     </div>
@@ -101,8 +101,8 @@ function ExchangeHandler() {
 export default function AuthExchangePage() {
   return (
     <Suspense fallback={
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#efece7' }}>
-        <div style={{ width: 40, height: 40, border: '3px solid rgba(91,82,232,0.15)', borderTopColor: '#5b52e8', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)' }}>
+        <div style={{ width: 40, height: 40, border: '3px solid rgba(200,169,81,0.15)', borderTopColor: 'var(--accent-primary)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
         <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
       </div>
     }>

@@ -241,8 +241,8 @@ export default function OnboardingTour() {
           }
         }
         @keyframes spotlightPulse {
-          0%, 100% { border-color: rgba(91, 82, 232, 0.8); }
-          50% { border-color: rgba(91, 82, 232, 0.4); }
+          0%, 100% { border-color: rgba(200,169,81,0.8); }
+          50% { border-color: rgba(200,169,81,0.4); }
         }
         @keyframes tooltipFadeIn {
           from { opacity: 0; transform: scale(0.96) translate(-50%, -46%); }
@@ -262,10 +262,10 @@ export default function OnboardingTour() {
           width: 320px;
           background: rgba(255, 255, 255, 0.96);
           backdrop-filter: blur(16px);
-          border: 1px solid rgba(91, 82, 232, 0.22);
+          border: 1px solid rgba(200,169,81,0.22);
           border-radius: 18px;
           padding: 22px;
-          box-shadow: 0 20px 48px rgba(0,0,0,0.18), 0 0 24px rgba(91,82,232,0.1);
+          box-shadow: 0 20px 48px rgba(0,0,0,0.18), 0 0 24px rgba(200,169,81,0.1);
           font-family: 'DM Sans', sans-serif;
           transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
         }
@@ -277,7 +277,7 @@ export default function OnboardingTour() {
         .vw-tour-title {
           font-size: 16px;
           font-weight: 800;
-          color: #1c1917;
+          color: var(--text-primary);
           font-family: 'Syne', sans-serif;
           margin: 0 0 8px;
           display: flex;
@@ -287,7 +287,7 @@ export default function OnboardingTour() {
 
         .vw-tour-desc {
           font-size: 13px;
-          color: #57534e;
+          color: var(--text-secondary);
           line-height: 1.5;
           margin: 0 0 16px;
         }
@@ -301,7 +301,7 @@ export default function OnboardingTour() {
         .vw-tour-btn-skip {
           background: none;
           border: none;
-          color: #a8a29e;
+          color: var(--text-muted);
           font-size: 12px;
           font-weight: 600;
           cursor: pointer;
@@ -321,9 +321,9 @@ export default function OnboardingTour() {
         }
 
         .vw-tour-btn-back {
-          background: #efece7;
-          border: 1px solid #e0dbd3;
-          color: #57534e;
+          background: var(--bg);
+          border: 1px solid var(--border-subtle);
+          color: var(--text-secondary);
           font-size: 12px;
           font-weight: 700;
           cursor: pointer;
@@ -333,25 +333,25 @@ export default function OnboardingTour() {
         }
 
         .vw-tour-btn-back:hover {
-          background: #e0dbd3;
+          background: var(--border-subtle);
         }
 
         .vw-tour-btn-next {
           background: var(--accent);
           border: none;
-          color: white;
+          color: var(--text-primary);
           font-size: 12px;
           font-weight: 700;
           cursor: pointer;
           padding: 8px 16px;
           border-radius: 8px;
-          box-shadow: 0 4px 10px rgba(91,82,232,0.3);
+          box-shadow: 0 4px 10px rgba(200,169,81,0.3);
           transition: all 0.2s;
         }
 
         .vw-tour-btn-next:hover {
           transform: translateY(-1px);
-          box-shadow: 0 6px 14px rgba(91,82,232,0.4);
+          box-shadow: 0 6px 14px rgba(200,169,81,0.4);
           filter: brightness(1.06);
         }
 
@@ -365,7 +365,7 @@ export default function OnboardingTour() {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: #e0dbd3;
+          background: var(--border-subtle);
           transition: background 0.2s, transform 0.2s;
         }
 
@@ -389,7 +389,7 @@ export default function OnboardingTour() {
             height: activeRect.height + 12,
             borderRadius: 16,
             border: '3px solid var(--accent)',
-            boxShadow: '0 0 20px rgba(91, 82, 232, 0.4), 0 0 0 9999px rgba(15, 23, 42, 0.4)',
+            boxShadow: '0 0 20px rgba(200,169,81,0.4), 0 0 0 9999px rgba(15, 23, 42, 0.4)',
             zIndex: 9990,
             pointerEvents: 'none',
             transition: 'all 0.5s cubic-bezier(0.25, 1, 0.5, 1)',
@@ -418,7 +418,7 @@ export default function OnboardingTour() {
             width: 18,
             height: 18,
             borderRadius: '50%',
-            background: 'rgba(91, 82, 232, 0.45)',
+            background: 'rgba(200,169,81,0.45)',
             animation: 'cursorPulse 1s infinite alternate',
             pointerEvents: 'none',
           }} />
@@ -440,7 +440,7 @@ export default function OnboardingTour() {
             <path
               d="M5.5 10V15C5.5 17.5 7.5 19.5 10 19.5H13C15.8 19.5 18 17.3 18 14.5V9C18 8.2 17.3 7.5 16.5 7.5C15.7 7.5 15 8.2 15 9V11H14V5.5C14 4.7 13.3 4 12.5 4C11.7 4 11 4.7 11 5.5V11H10V7.5C10 6.7 9.3 6 8.5 6C7.7 6 7 6.7 7 7.5V11H6V10C6 9.2 5.3 8.5 4.5 8.5C3.7 8.5 3 9.2 3 10C3 10.3 3.1 10.5 3.3 10.7"
               fill="var(--accent)"
-              stroke="white"
+              stroke="var(--text-primary)"
               strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"

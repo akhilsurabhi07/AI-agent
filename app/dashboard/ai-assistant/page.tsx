@@ -180,15 +180,15 @@ export default function AIAssistantPage() {
       <style>{`
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
-        .ai-btn { display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:12px; background:#5b52e8; color:white; border:none; cursor:pointer; box-shadow:0 2px 10px rgba(91,82,232,0.28); transition:all 0.2s; }
-        .ai-btn:hover:not(:disabled) { transform:translateY(-1px); background:#4f47d0; box-shadow:0 4px 14px rgba(91,82,232,0.38); }
+        .ai-btn { display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:12px; background:var(--accent-primary); color:var(--text-primary); border:none; cursor:pointer; box-shadow:0 2px 10px rgba(200,169,81,0.28); transition:all 0.2s; }
+        .ai-btn:hover:not(:disabled) { transform:translateY(-1px); background:var(--accent-secondary); box-shadow:0 4px 14px rgba(200,169,81,0.38); }
         .ai-btn:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
-        .chat-inp { flex:1; padding:14px 18px; border-radius:12px; border:1px solid #cdc8c0; background:#fff; color:#1c1917; font-size:14px; outline:none; resize:none; font-family:'DM Sans',sans-serif; box-shadow:0 1px 4px rgba(0,0,0,0.04); transition:all 0.2s; }
-        .chat-inp:focus { border-color:#5b52e8; box-shadow:0 0 0 3px rgba(91,82,232,0.1); }
-        .qp-btn { padding:8px 14px; border-radius:99px; background:#fff; border:1px solid #cdc8c0; color:#57534e; font-size:13px; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; white-space:nowrap; }
-        .qp-btn:hover { background:#efece7; border-color:#a8a29e; color:#1c1917; }
-        .sb-btn { display:block; width:100%; text-align:left; padding:12px 14px; border-radius:12px; background:#fff; border:1px solid #cdc8c0; color:#57534e; font-size:13px; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; margin-bottom:8px; }
-        .sb-btn:hover { background:#efece7; border-color:#a8a29e; color:#1c1917; }
+        .chat-inp { flex:1; padding:14px 18px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text-primary); font-size:14px; outline:none; resize:none; font-family:'DM Sans',sans-serif; box-shadow:0 1px 4px rgba(0,0,0,0.04); transition:all 0.2s; }
+        .chat-inp:focus { border-color:var(--accent-primary); box-shadow:0 0 0 3px rgba(200,169,81,0.1); }
+        .qp-btn { padding:8px 14px; border-radius:99px; background:var(--card); border:1px solid var(--border); color:var(--text-secondary); font-size:13px; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; var(--text-primary)-space:nowrap; }
+        .qp-btn:hover { background:var(--bg); border-color:var(--text-muted); color:var(--text-primary); }
+        .sb-btn { display:block; width:100%; text-align:left; padding:12px 14px; border-radius:12px; background:var(--card); border:1px solid var(--border); color:var(--text-secondary); font-size:13px; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; margin-bottom:8px; }
+        .sb-btn:hover { background:var(--bg); border-color:var(--text-muted); color:var(--text-primary); }
 
         .chat-messages-container {
           flex: 1;
@@ -200,14 +200,14 @@ export default function AIAssistantPage() {
         }
         .chat-input-area {
           padding: 20px 32px 28px;
-          background: #faf7f4;
-          border-top: 1px solid #cdc8c0;
+          background: var(--card);
+          border-top: 1px solid var(--border);
           box-shadow: 0 -2px 10px rgba(0,0,0,0.02);
         }
         .chat-sidebar {
           width: 280px;
-          border-left: 1px solid #cdc8c0;
-          background: #faf7f4;
+          border-left: 1px solid var(--border);
+          background: var(--card);
           padding: 24px;
           overflow-y: auto;
           box-sizing: border-box;
@@ -233,7 +233,7 @@ export default function AIAssistantPage() {
           display: "flex",
           flexDirection: "column",
           height: "calc(100vh - 0px)",
-          background: "#efece7",
+          background: "var(--bg)",
         }}
       >
         <DashboardHeader title="AI Assistant" subtitle="Powered by Reshire AI" />
@@ -266,14 +266,14 @@ export default function AIAssistantPage() {
                       height: 36,
                       borderRadius: "50%",
                       flexShrink: 0,
-                      background: m.role === "user" ? "#5b52e8" : "#fff",
+                      background: m.role === "user" ? "var(--accent-primary)" : "var(--card)",
                       border:
-                        m.role === "assistant" ? "1px solid #e0dbd3" : "none",
+                        m.role === "assistant" ? "1px solid var(--border-subtle)" : "none",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       fontSize: 16,
-                      color: m.role === "user" ? "white" : "#5b52e8",
+                      color: m.role === "user" ? "var(--text-primary)" : "var(--accent-primary)",
                       boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
                     }}
                   >
@@ -285,10 +285,10 @@ export default function AIAssistantPage() {
                     style={{
                       maxWidth: "75%",
                       padding: "16px 20px",
-                      background: m.role === "user" ? "#5b52e8" : "#fff",
-                      color: m.role === "user" ? "#fff" : "#1c1917",
+                      background: m.role === "user" ? "var(--accent-primary)" : "var(--card)",
+                      color: m.role === "user" ? "var(--card)" : "var(--text-primary)",
                       border:
-                        m.role === "assistant" ? "1px solid #e0dbd3" : "none",
+                        m.role === "assistant" ? "1px solid var(--border-subtle)" : "none",
                       borderRadius:
                         m.role === "user"
                           ? "20px 20px 4px 20px"
@@ -306,7 +306,7 @@ export default function AIAssistantPage() {
                           display: "flex",
                           alignItems: "center",
                           gap: 8,
-                          color: "#a8a29e",
+                          color: "var(--text-muted)",
                           fontSize: 13,
                           fontWeight: 600,
                         }}
@@ -315,8 +315,8 @@ export default function AIAssistantPage() {
                           style={{
                             width: 14,
                             height: 14,
-                            border: "2px solid rgba(91,82,232,0.3)",
-                            borderTopColor: "#5b52e8",
+                            border: "2px solid rgba(200,169,81,0.3)",
+                            borderTopColor: "var(--accent-primary)",
                             borderRadius: "50%",
                             animation: "spin 0.8s linear infinite",
                           }}
@@ -331,7 +331,7 @@ export default function AIAssistantPage() {
                           width: 6,
                           height: 16,
                           marginLeft: 6,
-                          background: "#5b52e8",
+                          background: "var(--accent-primary)",
                           verticalAlign: "middle",
                           animation: "pulse 1s infinite",
                         }}
@@ -415,7 +415,7 @@ export default function AIAssistantPage() {
                         width: 16,
                         height: 16,
                         border: "2px solid rgba(255,255,255,0.4)",
-                        borderTopColor: "white",
+                        borderTopColor: "var(--text-primary)",
                         borderRadius: "50%",
                         animation: "spin 0.8s linear infinite",
                       }}
@@ -439,7 +439,7 @@ export default function AIAssistantPage() {
               <p
                 style={{
                   fontSize: 12,
-                  color: "#a8a29e",
+                  color: "var(--text-muted)",
                   fontFamily: "DM Sans,sans-serif",
                   margin: "10px 0 0",
                   textAlign: "center",
@@ -458,7 +458,7 @@ export default function AIAssistantPage() {
                 style={{
                   fontSize: 11,
                   fontWeight: 700,
-                  color: "#a8a29e",
+                  color: "var(--text-muted)",
                   textTransform: "uppercase",
                   letterSpacing: "0.10em",
                   fontFamily: "DM Sans,sans-serif",
@@ -470,8 +470,8 @@ export default function AIAssistantPage() {
               <div
                 style={{
                   padding: "16px",
-                  background: "#fff",
-                  border: "1px solid #cdc8c0",
+                  background: "var(--card)",
+                  border: "1px solid var(--border)",
                   borderRadius: 14,
                   boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
                 }}
@@ -480,7 +480,7 @@ export default function AIAssistantPage() {
                   style={{
                     fontSize: 14,
                     fontWeight: 700,
-                    color: "#1c1917",
+                    color: "var(--text-primary)",
                     fontFamily: "DM Sans,sans-serif",
                     margin: "0 0 6px",
                   }}
@@ -498,7 +498,7 @@ export default function AIAssistantPage() {
                   <p
                     style={{
                       fontSize: 12,
-                      color: "#57534e",
+                      color: "var(--text-secondary)",
                       fontFamily: "DM Sans,sans-serif",
                       margin: 0,
                     }}
@@ -520,7 +520,7 @@ export default function AIAssistantPage() {
                 <div
                   style={{
                     height: 6,
-                    background: "#efece7",
+                    background: "var(--bg)",
                     borderRadius: 99,
                     overflow: "hidden",
                   }}
@@ -542,7 +542,7 @@ export default function AIAssistantPage() {
                 style={{
                   fontSize: 11,
                   fontWeight: 700,
-                  color: "#a8a29e",
+                  color: "var(--text-muted)",
                   textTransform: "uppercase",
                   letterSpacing: "0.10em",
                   fontFamily: "DM Sans,sans-serif",
@@ -575,8 +575,8 @@ export default function AIAssistantPage() {
             <div
               style={{
                 padding: "16px",
-                background: "rgba(91,82,232,0.06)",
-                border: "1px solid rgba(91,82,232,0.18)",
+                background: "rgba(200,169,81,0.06)",
+                border: "1px solid rgba(200,169,81,0.18)",
                 borderRadius: 14,
               }}
             >
@@ -593,7 +593,7 @@ export default function AIAssistantPage() {
                   style={{
                     fontSize: 13,
                     fontWeight: 700,
-                    color: "#5b52e8",
+                    color: "var(--accent-primary)",
                     fontFamily: "DM Sans,sans-serif",
                   }}
                 >
@@ -603,7 +603,7 @@ export default function AIAssistantPage() {
               <p
                 style={{
                   fontSize: 12,
-                  color: "#57534e",
+                  color: "var(--text-secondary)",
                   fontFamily: "DM Sans,sans-serif",
                   lineHeight: 1.5,
                   margin: 0,
@@ -618,3 +618,4 @@ export default function AIAssistantPage() {
     </>
   );
 }
+
